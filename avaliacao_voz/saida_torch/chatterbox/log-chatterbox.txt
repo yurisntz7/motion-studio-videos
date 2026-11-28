@@ -1,0 +1,22 @@
+pt-br arquivos: ['.gitattributes', 'README.md', 'grapheme_mtl_merged_expanded_v1.json', 's3gen_v3.pt', 's3gen_v3.safetensors', 't3_pt_br.safetensors']
+pt-br falhou: FileNotFoundError(2, 'No such file or directory')
+  ok avaliacao_voz/saida_torch/chatterbox/chatterbox-multi-ref n1 6.44s
+  tempo 40.4
+  ok avaliacao_voz/saida_torch/chatterbox/chatterbox-multi-ref n2 4.08s
+  tempo 24.7
+  ok avaliacao_voz/saida_torch/chatterbox/chatterbox-multi-ref d1 2.82s
+  tempo 18.5
+  ok avaliacao_voz/saida_torch/chatterbox/chatterbox-multi-ref n3 6.44s
+  tempo 31.1
+  ok avaliacao_voz/saida_torch/chatterbox/chatterbox-multi-ref n4 5.24s
+  tempo 29.5
+  ok avaliacao_voz/saida_torch/chatterbox/chatterbox-multi-padrao n1 6.88s
+  tempo 33.2
+  ok avaliacao_voz/saida_torch/chatterbox/chatterbox-multi-padrao n2 3.28s
+  tempo 20.3
+  ok avaliacao_voz/saida_torch/chatterbox/chatterbox-multi-padrao d1 2.84s
+  tempo 18.4
+  ok avaliacao_voz/saida_torch/chatterbox/chatterbox-multi-padrao n3 6.84s
+  tempo 33.7
+  ok avaliacao_voz/saida_torch/chatterbox/chatterbox-multi-padrao n4 5.16s
+  tempo 28.6
