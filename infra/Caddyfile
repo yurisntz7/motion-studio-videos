@@ -1,0 +1,14 @@
+# HTTPS automático e grátis (Let's Encrypt). Exige as portas 80 e 443 abertas
+# na Oracle (Security List + firewall do Ubuntu) e o DuckDNS apontando para o IP.
+{$POSTIZ_DOMINIO} {
+	encode gzip
+	request_body {
+		max_size 200MB
+	}
+	reverse_proxy postiz:5000
+}
+
+{$N8N_DOMINIO} {
+	encode gzip
+	reverse_proxy n8n:5678
+}

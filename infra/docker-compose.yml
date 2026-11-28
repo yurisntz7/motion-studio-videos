@@ -1,0 +1,232 @@
+# Motion Studio IA — servidor de publicação (custo R$ 0)
+# Baseado no compose oficial: https://github.com/gitroomhq/postiz-docker-compose
+# Acrescenta: Caddy (HTTPS grátis), n8n, publicador (fila do GitHub -> Postiz) e backup diário.
+# NÃO TESTADO AINDA EM ARM64: siga a "Validação" do README antes de usar em produção.
+#
+# Subir:   cp .env.example .env  (preencha)  &&  docker compose up -d
+# Logs:    docker compose logs -f publicador
+
+x-postiz-env: &postiz-env
+  MAIN_URL: https://${POSTIZ_DOMINIO}
+  FRONTEND_URL: https://${POSTIZ_DOMINIO}
+  NEXT_PUBLIC_BACKEND_URL: https://${POSTIZ_DOMINIO}/api
+  BACKEND_INTERNAL_URL: http://localhost:3000
+  JWT_SECRET: ${POSTIZ_JWT_SECRET}
+  DATABASE_URL: postgresql://postiz:${POSTIZ_DB_SENHA}@postiz-postgres:5432/postiz
+  REDIS_URL: redis://postiz-redis:6379
+  TEMPORAL_ADDRESS: temporal:7233
+  IS_GENERAL: "true"
+  DISABLE_REGISTRATION: ${POSTIZ_FECHAR_CADASTRO:-false}
+  RUN_CRON: "true"
+  STORAGE_PROVIDER: local
+  UPLOAD_DIRECTORY: /uploads
+  NEXT_PUBLIC_UPLOAD_DIRECTORY: /uploads
+  API_LIMIT: ${POSTIZ_API_LIMIT:-30}
+  # Instagram (login do Instagram, sem página do Facebook)
+  INSTAGRAM_APP_ID: ${INSTAGRAM_APP_ID}
+  INSTAGRAM_APP_SECRET: ${INSTAGRAM_APP_SECRET}
+  # Instagram via Facebook Business (opcional; necessário para áudio em Reels, segundo a doc do Postiz)
+  FACEBOOK_APP_ID: ${FACEBOOK_APP_ID}
+  FACEBOOK_APP_SECRET: ${FACEBOOK_APP_SECRET}
+  # YouTube
+  YOUTUBE_CLIENT_ID: ${YOUTUBE_CLIENT_ID}
+  YOUTUBE_CLIENT_SECRET: ${YOUTUBE_CLIENT_SECRET}
+  # TikTok: etapa separada (deixe vazio por enquanto)
+  TIKTOK_CLIENT_ID: ${TIKTOK_CLIENT_ID:-}
+  TIKTOK_CLIENT_SECRET: ${TIKTOK_CLIENT_SECRET:-}
+  NX_ADD_PLUGINS: "false"
+
+services:
+  caddy:
+    image: caddy:2
+    restart: always
+    ports: ["80:80", "443:443"]
+    environment:
+      POSTIZ_DOMINIO: ${POSTIZ_DOMINIO}
+      N8N_DOMINIO: ${N8N_DOMINIO}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    networks: [web]
+
+  postiz:
+    image: ghcr.io/gitroomhq/postiz-app:${POSTIZ_VERSAO:-latest}
+    restart: always
+    environment: *postiz-env
+    volumes:
+      - postiz-config:/config/
+      - postiz-uploads:/uploads/
+    networks: [web, postiz-network, temporal-network]
+    healthcheck:
+      test: ["CMD", "node", "-e", "const r=require('http').get('http://localhost:5000/',res=>process.exit(res.statusCode<500?0:1));r.on('error',()=>process.exit(1));r.setTimeout(4000,()=>{r.destroy();process.exit(1)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    depends_on:
+      postiz-postgres: {condition: service_healthy}
+      postiz-redis: {condition: service_healthy}
+      temporal: {condition: service_healthy}
+
+  postiz-postgres:
+    image: postgres:17-alpine
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: ${POSTIZ_DB_SENHA}
+      POSTGRES_USER: postiz
+      POSTGRES_DB: postiz
+    volumes: [postgres-volume:/var/lib/postgresql/data]
+    networks: [postiz-network]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postiz -d postiz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postiz-redis:
+    image: redis:7.2
+    restart: always
+    volumes: [postiz-redis-data:/data]
+    networks: [postiz-network]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ----- Temporal (obrigatório desde o Postiz v2.12) — igual ao compose oficial -----
+  temporal-elasticsearch:
+    image: elasticsearch:7.17.27
+    restart: always
+    environment:
+      - cluster.routing.allocation.disk.threshold_enabled=true
+      - cluster.routing.allocation.disk.watermark.low=512mb
+      - cluster.routing.allocation.disk.watermark.high=256mb
+      - cluster.routing.allocation.disk.watermark.flood_stage=128mb
+      - discovery.type=single-node
+      - ES_JAVA_OPTS=-Xms256m -Xmx256m
+      - xpack.security.enabled=false
+    networks: [temporal-network]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS \"http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s\" || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+    volumes: [temporal-elasticsearch-data:/usr/share/elasticsearch/data]
+
+  temporal-postgresql:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: ${TEMPORAL_DB_SENHA}
+      POSTGRES_USER: temporal
+    networks: [temporal-network]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U temporal"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes: [temporal-postgres-data:/var/lib/postgresql/data]
+
+  temporal:
+    image: temporalio/auto-setup:1.28.1
+    restart: always
+    depends_on:
+      temporal-postgresql: {condition: service_healthy}
+      temporal-elasticsearch: {condition: service_healthy}
+    environment:
+      - DB=postgres12
+      - DB_PORT=5432
+      - POSTGRES_USER=temporal
+      - POSTGRES_PWD=${TEMPORAL_DB_SENHA}
+      - POSTGRES_SEEDS=temporal-postgresql
+      - DYNAMIC_CONFIG_FILE_PATH=config/dynamicconfig/development-sql.yaml
+      - ENABLE_ES=true
+      - ES_SEEDS=temporal-elasticsearch
+      - ES_VERSION=v7
+      - TEMPORAL_NAMESPACE=default
+    networks: [temporal-network]
+    healthcheck:
+      test: ["CMD", "temporal", "operator", "cluster", "health", "--address", "temporal:7233"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    volumes: [./dynamicconfig:/etc/temporal/config/dynamicconfig]
+
+  # ----- Automação -----
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:${N8N_VERSAO:-latest}
+    restart: always
+    environment:
+      N8N_HOST: ${N8N_DOMINIO}
+      N8N_PROTOCOL: https
+      WEBHOOK_URL: https://${N8N_DOMINIO}/
+      GENERIC_TIMEZONE: America/Manaus
+      TZ: America/Manaus
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+      N8N_DIAGNOSTICS_ENABLED: "false"
+    volumes: [n8n-data:/home/node/.n8n]
+    networks: [web]
+
+  # Lê publicacao/fila.json no GitHub e agenda no Postiz (sem duplicar, em ordem, com novas tentativas)
+  publicador:
+    image: python:3.12-alpine
+    restart: always
+    working_dir: /app
+    command: ["python", "-u", "publicador.py"]
+    environment:
+      FILA_URL: ${FILA_URL}
+      POSTIZ_API: http://postiz:5000/api/public/v1
+      POSTIZ_API_KEY: ${POSTIZ_API_KEY}
+      POSTIZ_INSTAGRAM_ID: ${POSTIZ_INSTAGRAM_ID}
+      POSTIZ_YOUTUBE_ID: ${POSTIZ_YOUTUBE_ID}
+      INSTAGRAM_TIPO: ${INSTAGRAM_TIPO:-instagram-standalone}
+      YOUTUBE_VISIBILIDADE: ${YOUTUBE_VISIBILIDADE:-public}
+      ALERTA_URL: ${ALERTA_URL}
+      RELATORIO_HORA: ${RELATORIO_HORA:-21}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      GITHUB_REPO: ${GITHUB_REPO:-yurisntz7/motion-studio-videos}
+      ESTADO_ARQUIVO: /data/estado-publicador.json
+      TZ: America/Sao_Paulo
+    volumes:
+      - ../publicador:/app:ro
+      - publicador-data:/data
+    networks: [web]
+    depends_on:
+      postiz: {condition: service_healthy}
+
+  # Backup diário às 03:30 (Brasília), guarda 14 dias em ./backups
+  backup:
+    image: postgres:17-alpine
+    restart: always
+    environment:
+      PGPASSWORD: ${POSTIZ_DB_SENHA}
+      TZ: America/Sao_Paulo
+    entrypoint: ["/bin/sh", "/backup.sh"]
+    volumes:
+      - ./backup.sh:/backup.sh:ro
+      - ./backups:/backups
+      - n8n-data:/fonte/n8n:ro
+      - publicador-data:/fonte/publicador:ro
+      - postiz-uploads:/fonte/uploads:ro
+    networks: [postiz-network]
+    depends_on:
+      postiz-postgres: {condition: service_healthy}
+
+volumes:
+  caddy-data:
+  postgres-volume:
+  postiz-redis-data:
+  postiz-config:
+  postiz-uploads:
+  temporal-postgres-data:
+  temporal-elasticsearch-data:
+  n8n-data:
+  publicador-data:
+
+networks:
+  web:
+  postiz-network:
+  temporal-network:

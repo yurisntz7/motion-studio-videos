@@ -1,0 +1,16 @@
+{
+  "_sobre": "Fila lida pelo publicador do servidor. Os setores do Claude acrescentam um item quando o vídeo é aprovado e o MP4 final já está na branch videos. Nunca apagar itens já enviados: o publicador usa o id para não duplicar.",
+  "_campos": {
+    "id": "único e permanente, ex.: h03-nome-curto (Parte 2: mesmo id + '-p2')",
+    "titulo": "título interno",
+    "titulo_youtube": "até 100 caracteres",
+    "legenda": "legenda do Instagram (as #hashtags viram tags no YouTube)",
+    "descricao_youtube": "opcional; se faltar usa a legenda",
+    "video_url": "raw.githubusercontent.com/.../videos/AAAA-MM/<id>.mp4 (versão FINAL, com voz)",
+    "video_sha256": "sha256 do MP4: impede postar arquivo errado ou repetido",
+    "publicar_em": "ISO com fuso, ex.: 2026-12-01T15:00:00-03:00 (Brasília)",
+    "redes": "['instagram','youtube'] — tiktok é ignorado por enquanto",
+    "depende_de": "id do episódio que precisa sair antes (Parte 1), ou null"
+  },
+  "itens": []
+}
