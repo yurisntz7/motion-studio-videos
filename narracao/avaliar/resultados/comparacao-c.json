@@ -1,0 +1,176 @@
+{
+  "piper-cadu": {
+    "wer": 0.1212,
+    "cer": 0.0323,
+    "rtf": 0.098,
+    "duracao_s": 92.3,
+    "palavras_por_s": 2.53,
+    "pico": 0.727,
+    "lufs": -23.6,
+    "erros_por_linha": [
+      {
+        "ref": "Este é o Davi. Ele mora em Manaus, quase em cima da linha do Equador.",
+        "asr": "Esse é o Davi, ele mora em Manaus, quase em cima da linha do Equador.",
+        "wer": 0.07
+      },
+      {
+        "ref": "Agora mesmo, sem sentir nada, ele está a 1.670 quilômetros por hora.",
+        "asr": "Agora mesmo, sem sentir nada, ele está 1670 km/h.",
+        "wer": 0.07
+      },
+      {
+        "ref": "O problema: se a Terra para, o Davi não para junto.",
+        "asr": "O problema se a terra para ou da vinhão para junto.",
+        "wer": 0.27
+      },
+      {
+        "ref": "Um. Tudo voa.",
+        "asr": "Hum, tudo boa.",
+        "wer": 0.67
+      },
+      {
+        "ref": "O chão freia. Mas o Davi, os carros e tudo o que está solto continuam indo para o leste.",
+        "asr": "O chão feia, mas o Davi, os carros e tudo o que está solto continuando para o leste.",
+        "wer": 0.16
+      },
+      {
+        "ref": "Dois. O vento.",
+        "asr": "Pois o vento.",
+        "wer": 0.33
+      },
+      {
+        "ref": "Um furacão de categoria 5 começa em 252.",
+        "asr": "Um foracão de categoria 5 começa em 252.",
+        "wer": 0.08
+      },
+      {
+        "ref": "A água continua andando e vira tsunamis gigantes.",
+        "asr": "A água continua andando e vira a tsunami gigantes.",
+        "wer": 0.25
+      },
+      {
+        "ref": "Quatro. O dia.",
+        "asr": "Quatro podia.",
+        "wer": 0.67
+      },
+      {
+        "ref": "Sem girar, só a volta ao redor do Sol mexe no céu.",
+        "asr": "Sem girar, só a voca ao redor do sol mexe no céu.",
+        "wer": 0.08
+      },
+      {
+        "ref": "Um dia passa a durar um ano: seis meses de sol, seis meses de noite.",
+        "asr": "Um dia passar a durar um ano, seis meses de sol, seis meses de noite.",
+        "wer": 0.07
+      },
+      {
+        "ref": "Nos polos, a velocidade da rotação é quase zero. Lá, quase nada voa.",
+        "asr": "Os polos, a velocidade da rotação é quase zero. O lá, quase nada, vou.",
+        "wer": 0.23
+      },
+      {
+        "ref": "Calma: a Terra gira há 4,5 bilhões de anos. E está freando só uns 2 milésimos de segundo por século.",
+        "asr": "Calma, a Terra agirá 4,5 bilhões de anos, e está feando só uns 2.012 de segundo por século.",
+        "wer": 0.27
+      },
+      {
+        "ref": "E VOCÊ? Onde estaria nesse segundo? Comenta o nome da sua cidade.",
+        "asr": "E você, onde estaria nesse segundo, comentam o nome da sua cidade.",
+        "wer": 0.08
+      }
+    ]
+  },
+  "piper-jeff": {
+    "wer": 0.1688,
+    "cer": 0.0614,
+    "rtf": 0.094,
+    "duracao_s": 92.2,
+    "palavras_por_s": 2.53,
+    "pico": 0.784,
+    "lufs": -23.9,
+    "erros_por_linha": [
+      {
+        "ref": "E se a Terra parasse de girar... em 1 segundo?",
+        "asr": "Isso até parasse de gerar em um segundo.",
+        "wer": 0.5
+      },
+      {
+        "ref": "Este é o Davi. Ele mora em Manaus, quase em cima da linha do Equador.",
+        "asr": "Este é o Davi, ele mora em Manaus, quase em cima da linha do Ecuador.",
+        "wer": 0.07
+      },
+      {
+        "ref": "O problema: se a Terra para, o Davi não para junto.",
+        "asr": "O problema é se a Terra para ou o Davi não para junto.",
+        "wer": 0.18
+      },
+      {
+        "ref": "Um. Tudo voa.",
+        "asr": "Tudo voo",
+        "wer": 0.67
+      },
+      {
+        "ref": "O chão freia. Mas o Davi, os carros e tudo o que está solto continuam indo para o leste.",
+        "asr": "Picham fe, mas o Davi, os carros e tudo que está solto continuando para o leche.",
+        "wer": 0.37
+      },
+      {
+        "ref": "São 465 metros a cada segundo.",
+        "asr": "São 4, 165 metros a cada segundo.",
+        "wer": 0.2
+      },
+      {
+        "ref": "Dois. O vento.",
+        "asr": "Pois por vento.",
+        "wer": 0.67
+      },
+      {
+        "ref": "Um furacão de categoria 5 começa em 252.",
+        "asr": "Um foracão de categoria 5 começa em 252.",
+        "wer": 0.08
+      },
+      {
+        "ref": "Três. Os oceanos.",
+        "asr": "Fez os oceanos.",
+        "wer": 0.33
+      },
+      {
+        "ref": "A água continua andando e vira tsunamis gigantes.",
+        "asr": "A água continua andando e vira a sombra de miante.",
+        "wer": 0.5
+      },
+      {
+        "ref": "Depois, sem a rotação, os oceanos escorrem para os polos. E no meio do mundo aparece um continente seco.",
+        "asr": "E pois, sem a rotação, os oceanos escorrem para os pólos e no meio do mundo aparece um continente seco.",
+        "wer": 0.11
+      },
+      {
+        "ref": "Sem girar, só a volta ao redor do Sol mexe no céu.",
+        "asr": "Sem girar, só volta ao redor do som mexe no céu.",
+        "wer": 0.17
+      },
+      {
+        "ref": "Um dia passa a durar um ano: seis meses de sol, seis meses de noite.",
+        "asr": "Um dia pasta adorou um ano, seis meses de só, seis meses de noite.",
+        "wer": 0.27
+      },
+      {
+        "ref": "Nos polos, a velocidade da rotação é quase zero. Lá, quase nada voa.",
+        "asr": "Os polos, a velocidade da rotação é quase zero. Lá, quase nada voa.",
+        "wer": 0.08
+      },
+      {
+        "ref": "Calma: a Terra gira há 4,5 bilhões de anos. E está freando só uns 2 milésimos de segundo por século.",
+        "asr": "Calma, a Terra gira 4,5 bilhões de anos, e está freando só uns 2000 décimos de segundo por século.",
+        "wer": 0.14
+      }
+    ]
+  },
+  "referencia-elevenlabs": {
+    "wer": 0.0087,
+    "cer": 0.0032,
+    "duracao_s": 94.9,
+    "lufs": -22.1,
+    "asr": "E se a Terra parasse de girar em um segundo? Este é o Davi. Ele mora em Manaus, quase em cima da linha do Equador. Agora mesmo, sem sentir nada, ele está a 1670 km/h. O problema? Se a Terra para, o Davi não para junto. 1. Tudo voa. O chão freia, mas o Davi, os carros e tudo o que está solto continuam indo para o leste. São 465 metros a cada segundo. 2. O vento. O ar também não para. A atmosfera inteira vira um vento de mais de 1600 km/h. Um furacão de categoria 5 começa em 252. 3. Os oceanos. A água continua andando e vira de tsunamis gigantes. Depois, sem a rotação, os oceanos escorrem para os polos e no meio do mundo aparece um continente seco. 4. O dia Sem girar, só a volta ao redor do sol mexe no céu. Um dia passa a durar um ano. Seis meses de sol, seis meses de noite. Mas existe um lugar quase seguro. Nos polos, a velocidade da rotação é quase zero. Lá, quase nada voa. Calma, a Terra gira a 4,5 bilhões de anos e está freando só uns dois milésimos de segundo por século. E você, onde estaria nesse segundo? Comenta o nome da sua cidade."
+  }
+}

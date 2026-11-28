@@ -1,0 +1,120 @@
+{
+ "texto_inteiro": {
+  "wer": 0.0346,
+  "cer": 0.0097,
+  "asr": "E se a Terra parasse de girar? Em um segundo. Este é o Davi. Ele mora em Manaus, quase em cima da linha do Equador. Agora mesmo, sem sentir nada, ele está a 1670 km/h. O problema é se a Terra para o Davi não para junto. Tudo voa. O chão freia. Mas o Davi, os carros e tudo o que está solto continuam indo para o leste. São 465 metros a cada segundo. Dois. O vento. O ar também não para. A atmosfera inteira vira um vento de mais de 1600 km/h. Um furacão de categoria 5 começa em 252. Trezo. Os oceanos. A água continua andando e vira tsunamis gigantes. Depois, sem a rotação, os oceanos escorrem para os polos. E no meio do mundo aparece um continente seco. Quatro. O dia. Sem girar, sua volta ao redor do sol mexe no céu. Um dia passa a durar um ano. Sais meses de sol, saís meses de noite. Mas existe um lugar quase seguro. Nos polos, a velocidade da rotação é quase zero. Lá, quase nada voa. Calma! A Terra gira a 4,5 bilhões de anos. e está freando só uns dois milésimos de segundo por século. E você, onde estaria nesse segundo? Comenta o nome da sua cidade."
+ },
+ "linhas": {
+  "wer_medio": 0.0685,
+  "perfeitas": 15,
+  "total": 20,
+  "com_erro": [
+   {
+    "linha": 3,
+    "ref": "O problema: se a Terra para, o Davi não para junto.",
+    "asr": "O Problemas Se a Terra para o Davi não para junto.",
+    "wer": 0.091
+   },
+   {
+    "linha": 4,
+    "ref": "Um. Tudo voa.",
+    "asr": "Trumont, tu duvola.",
+    "wer": 1.0
+   },
+   {
+    "linha": 14,
+    "ref": "Sem girar, só a volta ao redor do Sol mexe no céu.",
+    "asr": "Sem girar, só volta ao redor do sol e mexe no céu.",
+    "wer": 0.167
+   },
+   {
+    "linha": 15,
+    "ref": "Um dia passa a durar um ano: seis meses de sol, seis meses de noite.",
+    "asr": "Um dia passa a durar um ano. Sais meses de sol, seis meses de noite.",
+    "wer": 0.067
+   },
+   {
+    "linha": 18,
+    "ref": "Calma: a Terra gira há 4,5 bilhões de anos. E está freando só uns 2 milésimos de segundo por século.",
+    "asr": "Calma! A Terra gira a 4,5 bilhões de anos e está freando só uns dois milésimos de segundo por século.",
+    "wer": 0.045
+   }
+  ]
+ },
+ "blocos_legenda": {
+  "total": 91,
+  "cer_medio": 0.2561,
+  "ok_cer_ate_20pct": 63,
+  "piores": [
+   {
+    "ref": "para,",
+    "asr": "[Som de futebol]",
+    "ini": 18.875,
+    "fim": 19.15,
+    "wer": 3.0,
+    "cer": 3.0
+   },
+   {
+    "ref": "Um.",
+    "asr": "Não vamo.",
+    "ini": 21.375,
+    "fim": 21.8,
+    "wer": 2.0,
+    "cer": 3.0
+   },
+   {
+    "ref": "E se a",
+    "asr": "e se apresenta.",
+    "ini": 0.525,
+    "fim": 0.8,
+    "wer": 0.333,
+    "cer": 2.0
+   },
+   {
+    "ref": "céu.",
+    "asr": "[Música]",
+    "ini": 69.415,
+    "fim": 69.74,
+    "wer": 1.0,
+    "cer": 2.0
+   },
+   {
+    "ref": "hora.",
+    "asr": "[Música]",
+    "ini": 15.66,
+    "fim": 15.96,
+    "wer": 1.0,
+    "cer": 1.25
+   },
+   {
+    "ref": "hora.",
+    "asr": "[Música]",
+    "ini": 43.935,
+    "fim": 44.235,
+    "wer": 1.0,
+    "cer": 1.25
+   },
+   {
+    "ref": "leste.",
+    "asr": "Móvel Este.",
+    "ini": 29.58,
+    "fim": 30.055,
+    "wer": 2.0,
+    "cer": 0.8
+   },
+   {
+    "ref": "andando e vira",
+    "asr": "e vira",
+    "ini": 53.76,
+    "fim": 54.585,
+    "wer": 0.333,
+    "cer": 0.583
+   }
+  ]
+ },
+ "pausas": {
+  "rms_fala_db": -25.4,
+  "rms_pausa_pior_db": -180.0,
+  "n": 19
+ }
+}

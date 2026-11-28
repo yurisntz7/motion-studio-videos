@@ -1,0 +1,133 @@
+{
+ "episodio": "h02-terra-parou",
+ "personagem_narrador": "narrador",
+ "duracao_animacao": 80,
+ "linhas": [
+  {
+   "texto": "E se a Terra parasse de girar... em 1 segundo?",
+   "anim_ini": 0.2,
+   "anim_fim": 3.0,
+   "emocao": "suspense",
+   "pausa_depois": 0.5
+  },
+  {
+   "texto": "Este é o Davi. Ele mora em Manaus, quase em cima da linha do Equador.",
+   "anim_ini": 3.0,
+   "anim_fim": 8.0,
+   "emocao": "calmo"
+  },
+  {
+   "texto": "Agora mesmo, sem sentir nada, ele está a 1.670 quilômetros por hora.",
+   "anim_ini": 8.0,
+   "anim_fim": 12.0,
+   "emocao": "curioso"
+  },
+  {
+   "texto": "O problema: se a Terra para, o Davi não para junto.",
+   "anim_ini": 12.0,
+   "anim_fim": 15.5,
+   "emocao": "preocupado"
+  },
+  {
+   "texto": "Um. Tudo voa.",
+   "anim_ini": 15.5,
+   "anim_fim": 17.0,
+   "emocao": "impacto",
+   "pausa_depois": 0.45
+  },
+  {
+   "texto": "O chão freia. Mas o Davi, os carros e tudo o que está solto continuam indo para o leste.",
+   "anim_ini": 17.0,
+   "anim_fim": 22.3,
+   "emocao": "tensao"
+  },
+  {
+   "texto": "São 465 metros a cada segundo.",
+   "anim_ini": 22.3,
+   "anim_fim": 25.0,
+   "emocao": "impacto"
+  },
+  {
+   "texto": "Dois. O vento.",
+   "anim_ini": 25.0,
+   "anim_fim": 27.0,
+   "emocao": "impacto",
+   "pausa_depois": 0.45
+  },
+  {
+   "texto": "O ar também não para. A atmosfera inteira vira um vento de mais de 1.600 quilômetros por hora.",
+   "anim_ini": 27.0,
+   "anim_fim": 32.0,
+   "emocao": "tensao"
+  },
+  {
+   "texto": "Um furacão de categoria 5 começa em 252.",
+   "anim_ini": 32.0,
+   "anim_fim": 36.0,
+   "emocao": "neutro"
+  },
+  {
+   "texto": "Três. Os oceanos.",
+   "anim_ini": 36.0,
+   "anim_fim": 38.0,
+   "emocao": "impacto",
+   "pausa_depois": 0.45
+  },
+  {
+   "texto": "A água continua andando e vira tsunamis gigantes.",
+   "anim_ini": 38.0,
+   "anim_fim": 42.0,
+   "emocao": "tensao"
+  },
+  {
+   "texto": "Depois, sem a rotação, os oceanos escorrem para os polos. E no meio do mundo aparece um continente seco.",
+   "anim_ini": 42.0,
+   "anim_fim": 49.0,
+   "emocao": "neutro"
+  },
+  {
+   "texto": "Quatro. O dia.",
+   "anim_ini": 49.0,
+   "anim_fim": 51.0,
+   "emocao": "impacto",
+   "pausa_depois": 0.45
+  },
+  {
+   "texto": "Sem girar, só a volta ao redor do Sol mexe no céu.",
+   "anim_ini": 51.0,
+   "anim_fim": 54.6,
+   "emocao": "curioso"
+  },
+  {
+   "texto": "Um dia passa a durar um ano: seis meses de sol, seis meses de noite.",
+   "anim_ini": 54.6,
+   "anim_fim": 58.0,
+   "emocao": "neutro"
+  },
+  {
+   "texto": "Mas existe um lugar quase seguro.",
+   "anim_ini": 58.0,
+   "anim_fim": 61.0,
+   "emocao": "suspense",
+   "pausa_depois": 0.5
+  },
+  {
+   "texto": "Nos polos, a velocidade da rotação é quase zero. Lá, quase nada voa.",
+   "anim_ini": 61.0,
+   "anim_fim": 67.5,
+   "emocao": "alivio"
+  },
+  {
+   "texto": "Calma: a Terra gira há 4,5 bilhões de anos. E está freando só uns 2 milésimos de segundo por século.",
+   "anim_ini": 67.5,
+   "anim_fim": 74.0,
+   "emocao": "calmo"
+  },
+  {
+   "texto": "E VOCÊ? Onde estaria nesse segundo? Comenta o nome da sua cidade.",
+   "anim_ini": 74.0,
+   "anim_fim": 80.0,
+   "emocao": "empolgado"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "blocos": 36,
+ "deslocamento_s": 0.3,
+ "cer_medio": {
+  "0": 0.1824,
+  "-": 0.4546,
+  "+": 0.7002
+ },
+ "tempo_calculado_e_o_melhor_em": 33
+}

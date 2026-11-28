@@ -1,0 +1,89 @@
+{
+  "kokoro-pm_alex": {
+    "wer": 0.0173,
+    "cer": 0.0054,
+    "rtf": 0.406,
+    "duracao_s": 82.4,
+    "palavras_por_s": 2.86,
+    "pico": 0.631,
+    "lufs": -26.0,
+    "erros_por_linha": [
+      {
+        "ref": "Um. Tudo voa.",
+        "asr": "Um estudo boa.",
+        "wer": 0.67
+      },
+      {
+        "ref": "Sem girar, só a volta ao redor do Sol mexe no céu.",
+        "asr": "Sem girar, só volta ao redor do sol mexe no céu.",
+        "wer": 0.08
+      },
+      {
+        "ref": "Calma: a Terra gira há 4,5 bilhões de anos. E está freando só uns 2 milésimos de segundo por século.",
+        "asr": "Calma, a Terra gira a 4,5 bilhões de anos, e está freando só uns dois milésimos de segundo por século.",
+        "wer": 0.05
+      }
+    ]
+  },
+  "piper-faber": {
+    "wer": 0.0649,
+    "cer": 0.0237,
+    "rtf": 0.096,
+    "duracao_s": 73.0,
+    "palavras_por_s": 3.27,
+    "pico": 0.716,
+    "lufs": -21.4,
+    "erros_por_linha": [
+      {
+        "ref": "Este é o Davi. Ele mora em Manaus, quase em cima da linha do Equador.",
+        "asr": "Estel Davi, ele mora em Manaus, quase em cima da linha do Equador.",
+        "wer": 0.2
+      },
+      {
+        "ref": "Um. Tudo voa.",
+        "asr": "com tudo voa.",
+        "wer": 0.33
+      },
+      {
+        "ref": "O chão freia. Mas o Davi, os carros e tudo o que está solto continuam indo para o leste.",
+        "asr": "chão freia, mas o Davi, os carros e tudo que está solto continuam indo para o leste.",
+        "wer": 0.11
+      },
+      {
+        "ref": "Um furacão de categoria 5 começa em 252.",
+        "asr": "Um furacão de categorias 5 começa em 252.",
+        "wer": 0.08
+      },
+      {
+        "ref": "A água continua andando e vira tsunamis gigantes.",
+        "asr": "A água continua andando e vira tisunomas gigantes.",
+        "wer": 0.12
+      },
+      {
+        "ref": "Quatro. O dia.",
+        "asr": "4 do dia.",
+        "wer": 0.33
+      },
+      {
+        "ref": "Sem girar, só a volta ao redor do Sol mexe no céu.",
+        "asr": "Sem girar, só volta ao redor do sol e mexe no céu.",
+        "wer": 0.17
+      },
+      {
+        "ref": "Mas existe um lugar quase seguro.",
+        "asr": "Às vezes existe um lugar quase seguro.",
+        "wer": 0.33
+      },
+      {
+        "ref": "Nos polos, a velocidade da rotação é quase zero. Lá, quase nada voa.",
+        "asr": "Os polos, a velocidade da rotação é quase zero. Lá, quase nada voa.",
+        "wer": 0.08
+      },
+      {
+        "ref": "Calma: a Terra gira há 4,5 bilhões de anos. E está freando só uns 2 milésimos de segundo por século.",
+        "asr": "Calma, a Terra gira 4,5 bilhões de anos, e está freando só uns 2 milésimos de segundo por século.",
+        "wer": 0.05
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "_sobre": "Voz fixa de cada personagem. Não mude 'voz' de um personagem que já apareceu: é o que mantém a mesma voz em todos os episódios. 'voz' pode ser uma voz do Kokoro ou uma mistura, ex.: {\"pm_alex\": 0.7, \"pm_santa\": 0.3}. Vozes pt-BR do Kokoro: pm_alex, pm_santa (masculinas), pf_dora (feminina).",
+  "narrador": {"voz": "pm_alex", "velocidade": 1.0, "tom": 0.0},
+  "davi": {"voz": {"pm_alex": 0.6, "pm_santa": 0.4}, "velocidade": 1.05, "tom": 1.0},
+  "narradora": {"voz": "pf_dora", "velocidade": 1.0, "tom": 0.0}
+}

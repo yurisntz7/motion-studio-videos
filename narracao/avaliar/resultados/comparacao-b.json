@@ -1,0 +1,80 @@
+{
+  "kokoro-pm_santa": {
+    "wer": 0.0173,
+    "cer": 0.0043,
+    "rtf": 0.389,
+    "duracao_s": 83.6,
+    "palavras_por_s": 2.82,
+    "pico": 0.603,
+    "lufs": -25.9,
+    "erros_por_linha": [
+      {
+        "ref": "Quatro. O dia.",
+        "asr": "4 dias",
+        "wer": 0.67
+      },
+      {
+        "ref": "Sem girar, só a volta ao redor do Sol mexe no céu.",
+        "asr": "Sem girar, só volta ao redor do sol mexe no céu.",
+        "wer": 0.08
+      },
+      {
+        "ref": "Calma: a Terra gira há 4,5 bilhões de anos. E está freando só uns 2 milésimos de segundo por século.",
+        "asr": "Calma, a Terra gira a 4,5 bilhões de anos e está freando só uns dois milésimos de segundo por século.",
+        "wer": 0.05
+      }
+    ]
+  },
+  "kokoro-pf_dora": {
+    "wer": 0.0303,
+    "cer": 0.0086,
+    "rtf": 0.396,
+    "duracao_s": 81.6,
+    "palavras_por_s": 2.89,
+    "pico": 0.631,
+    "lufs": -26.7,
+    "erros_por_linha": [
+      {
+        "ref": "Agora mesmo, sem sentir nada, ele está a 1.670 quilômetros por hora.",
+        "asr": "Agora mesmo, sem sentir nada, ele está 1670 km/h.",
+        "wer": 0.07
+      },
+      {
+        "ref": "Sem girar, só a volta ao redor do Sol mexe no céu.",
+        "asr": "Sem girar, sua volta ao redor do sol mexe no céu.",
+        "wer": 0.17
+      },
+      {
+        "ref": "Calma: a Terra gira há 4,5 bilhões de anos. E está freando só uns 2 milésimos de segundo por século.",
+        "asr": "Calma, a Terra gira a 4,5 bilhões de anos e está freando só uns 2.010 de segundo por século.",
+        "wer": 0.18
+      }
+    ]
+  },
+  "kokoro-pm_alex-int8": {
+    "wer": 0.0173,
+    "cer": 0.0054,
+    "rtf": 2.073,
+    "duracao_s": 82.3,
+    "palavras_por_s": 2.87,
+    "pico": 0.537,
+    "lufs": -26.3,
+    "erros_por_linha": [
+      {
+        "ref": "Um. Tudo voa.",
+        "asr": "Um estudo voa.",
+        "wer": 0.33
+      },
+      {
+        "ref": "Sem girar, só a volta ao redor do Sol mexe no céu.",
+        "asr": "Sem girar, só volta ao redor do sol e mexe no céu.",
+        "wer": 0.17
+      },
+      {
+        "ref": "Calma: a Terra gira há 4,5 bilhões de anos. E está freando só uns 2 milésimos de segundo por século.",
+        "asr": "Calma, a Terra gira a 4,5 bilhões de anos, e está freando só uns dois milésimos de segundo por século.",
+        "wer": 0.05
+      }
+    ]
+  }
+}

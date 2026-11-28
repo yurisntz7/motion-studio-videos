@@ -1,0 +1,4 @@
+narracao/bin/
+narracao/modelos/
+__pycache__/
+*.pyc

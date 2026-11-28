@@ -1,0 +1,14 @@
+{
+ "episodio": "h02-terra-parou",
+ "narracao_s": 100.835,
+ "geracao_voz_s": 36.9,
+ "mix": {
+  "lufs_mix": -14.1,
+  "pico_dbtp": -1.8,
+  "voz_acima_da_musica_db_mediana": 11.2,
+  "voz_acima_da_musica_db_p10": -0.8,
+  "musica_na_fala_db": -36.2,
+  "musica_nas_pausas_db": -21.2
+ },
+ "total_s": 53.0
+}
