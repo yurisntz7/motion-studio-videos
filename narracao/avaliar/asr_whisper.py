@@ -124,14 +124,18 @@ def por_extenso(n: int) -> str:
 
 
 def normalizar(s: str) -> list[str]:
-    s = s.lower().replace('km/h', ' quilômetros por hora ')
+    s = s.lower().replace('km/h', ' quilômetros por hora ').replace('%', ' por cento ')
     s = re.sub(r'(\d)\.(\d{3})\b', r'\1\2', s)                       # 1.670 -> 1670
     s = re.sub(r'(\d+),(\d+)', lambda m: f'{m[1]} vírgula {m[2]}', s)  # 4,5
     s = re.sub(r'\d+', lambda m: ' ' + por_extenso(int(m[0])) + ' ', s)
     s = unicodedata.normalize('NFKD', s)
     s = ''.join(c for c in s if not unicodedata.combining(c))
     s = re.sub(r"[^\w\s]", ' ', s)
-    return s.split()
+    return [HOMOFONOS.get(w, w) for w in s.split()]
+
+
+# palavras que soam iguais em pt-BR (não contam como erro de pronúncia)
+HOMOFONOS = {'ha': 'a', 'à': 'a', 'uff': 'ufa', 'ufaa': 'ufa'}
 
 
 def _ed(a, b):

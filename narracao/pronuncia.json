@@ -1,0 +1,4 @@
+{
+  "_sobre": "Pronúncias fixas (IPA no formato do espeak-ng) para nomes e termos que o espeak lê errado. Chave: a palavra em minúsculas, sem pontuação. Teste com: python -m narracao.ouvir 'frase'",
+  "ufa": "ˈufa"
+}

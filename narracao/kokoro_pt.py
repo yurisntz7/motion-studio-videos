@@ -52,6 +52,7 @@ class Palavra:
 class Trecho:
     audio: np.ndarray
     palavras: list[Palavra] = field(default_factory=list)
+    fonemas: list = field(default_factory=list)   # [(fonema, ini, fim)] para sincronização labial
 
 
 class KokoroPT:
@@ -66,6 +67,8 @@ class KokoroPT:
         self.vozes = dict(np.load(modelos / 'voices-v1.0.bin'))
         self.vocab = json.loads((AQUI / 'kokoro_vocab.json').read_text())
         self.espeak, self.dados = achar_espeak()
+        lx = AQUI / 'pronuncia.json'
+        self.lexico = {k.lower(): v for k, v in json.loads(lx.read_text()).items() if not k.startswith('_')} if lx.exists() else {}
 
     # ---------- fonemas ----------
     def _espeak(self, linhas: list[str]) -> list[str]:
@@ -97,12 +100,31 @@ class KokoroPT:
                 ponts[-1] += p
         ipa = []
         for seg in segs:  # um segmento por chamada: o espeak quebra linhas em vírgulas
-            ipa.append(' '.join(x for x in self._espeak([seg]) if x))
+            ipa.append(self._segmento(seg))
         out = ' '.join(self._limpar(s) + p for s, p in zip(ipa, ponts))
         return ''.join(c for c in out if c in self.vocab).strip()
 
+    def _segmento(self, seg: str) -> str:
+        """Fonemas de um trecho sem pontuação, usando o dicionário de pronúncia quando houver."""
+        if not self.lexico:
+            return ' '.join(x for x in self._espeak([seg]) if x)
+        partes, buf = [], []
+        for w in seg.split():
+            chave = re.sub(r'[^\wÀ-ÿ-]', '', w.lower())
+            if chave in self.lexico:
+                if buf:
+                    partes.append(' '.join(x for x in self._espeak([' '.join(buf)]) if x)); buf = []
+                partes.append(self.lexico[chave])
+            else:
+                buf.append(w)
+        if buf:
+            partes.append(' '.join(x for x in self._espeak([' '.join(buf)]) if x))
+        return ' '.join(partes)
+
     def _fonemas_palavra(self, w: str) -> str:
         base = re.sub(r'[^\wÀ-ÿ,.]', '', w.lower()).strip(',.')
+        if base in self.lexico:
+            return ''.join(c for c in self._limpar(self.lexico[base]) if c in self.vocab)
         if base in SOZINHA:
             return unicodedata.normalize('NFD', SOZINHA[base])
         ps = ' '.join(x for x in self._espeak([base]) if x) if base else ''
@@ -128,7 +150,11 @@ class KokoroPT:
         saidas = self.sess.run(None, ent)
         audio = np.asarray(saidas[0], dtype=np.float32).ravel()
         dur = np.asarray(saidas[1]).ravel().astype(np.float64) if len(saidas) > 1 else None
-        return Trecho(audio, self._tempos_palavras(texto, ps, dur, len(audio)))
+        fon = []
+        if dur is not None:
+            q = np.concatenate([[0], np.cumsum(dur)]) * (len(audio) / max(1e-9, np.sum(dur))) / SR
+            fon = [(c, float(q[j + 1]), float(q[j + 2])) for j, c in enumerate(ps) if j + 2 < len(q)]
+        return Trecho(audio, self._tempos_palavras(texto, ps, dur, len(audio)), fon)
 
     def _tempos_palavras(self, texto, ps, dur, n_amostras) -> list[Palavra]:
         palavras = texto.split()

@@ -82,3 +82,11 @@ PyPI não).
 - `personagens.json` — voz fixa de cada personagem
 - `avaliar/` — Whisper em numpy (inteligibilidade), comparação de vozes, testes de tempo
 - `preparar.sh` — instalação sem pip
+
+## Novidades na branch motor-cinematografico-v3
+
+- `pronuncia.json`: dicionário de pronúncia (IPA) para nomes e termos científicos.
+- `--verificar`: cada fala é ouvida pelo Whisper; se passar de 12% de erro, é gerada de novo com variações
+  moderadas de ritmo/tom (até 4 tentativas) e fica a melhor. O resultado vai para `tempos.json → verificacao`.
+- Fonemas com tempo para personagens em cena (`tempos.json → linhas[].fonemas`) → sincronização labial.
+- `--voz-narrador pm_santa`: gera a mesma narração com outra voz para comparação A/B.

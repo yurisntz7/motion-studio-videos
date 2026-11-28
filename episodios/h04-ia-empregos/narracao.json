@@ -1,0 +1,106 @@
+{
+ "episodio": "h04-ia-empregos",
+ "personagem_narrador": "narrador",
+ "linhas": [
+  {
+   "id": "abertura",
+   "texto": "E se a inteligência artificial substituísse todos os empregos amanhã?",
+   "emocao": "suspense",
+   "pausa_depois": 0.8
+  },
+  {
+   "id": "acorda",
+   "texto": "Segunda-feira, sete da manhã. O Davi acorda para trabalhar, e o celular avisa: a vaga dele agora é de uma IA.",
+   "emocao": "curioso"
+  },
+  {
+   "id": "davi_demitido",
+   "texto": "Como assim? Trocado por um robô?",
+   "emocao": "surpresa",
+   "personagem": "davi",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "todos",
+   "texto": "E não é só ele. Motoristas, caixas, médicos, programadores. Todo mundo, ao mesmo tempo.",
+   "emocao": "tensao",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "fmi",
+   "texto": "Hoje, o FMI calcula que a inteligência artificial pode afetar uns quarenta por cento dos empregos do mundo.",
+   "emocao": "neutro"
+  },
+  {
+   "id": "hipotese",
+   "texto": "Na nossa hipótese, são todos. E aí surgem três perguntas.",
+   "emocao": "suspense",
+   "pausa_depois": 0.6
+  },
+  {
+   "id": "p1",
+   "texto": "Pergunta número um: como você ganharia dinheiro?",
+   "emocao": "curioso",
+   "pausa_depois": 0.4
+  },
+  {
+   "id": "renda",
+   "texto": "A ideia mais discutida é uma renda básica: cobrar impostos de quem usa as máquinas e dividir com todo mundo.",
+   "emocao": "neutro",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "p2",
+   "texto": "Pergunta número dois: quem seria rico?",
+   "emocao": "curioso",
+   "pausa_depois": 0.4
+  },
+  {
+   "id": "donos",
+   "texto": "Quem é dono das inteligências artificiais, dos servidores, da energia e da terra.",
+   "emocao": "tensao",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "p3",
+   "texto": "Pergunta número três: e quem não tem nada?",
+   "emocao": "suspense",
+   "pausa_depois": 0.4
+  },
+  {
+   "id": "nada",
+   "texto": "Sem emprego e sem posses, essa pessoa dependeria totalmente dessa divisão. Se ela não acontecer, a desigualdade explode.",
+   "emocao": "tensao",
+   "pausa_depois": 0.6
+  },
+  {
+   "id": "virada",
+   "texto": "Mas tem uma virada: com máquinas fazendo tudo, comida, transporte e remédios poderiam ficar muito mais baratos.",
+   "emocao": "alivio"
+  },
+  {
+   "id": "tempo",
+   "texto": "E com tanto tempo livre, talvez a gente valorizasse o que só gente faz: cuidar, criar e conversar.",
+   "emocao": "calmo",
+   "pausa_depois": 0.6
+  },
+  {
+   "id": "real",
+   "texto": "Por enquanto, a inteligência artificial muda tarefas. Ela não acaba com todos os empregos de uma vez.",
+   "emocao": "calmo",
+   "pausa_depois": 0.4
+  },
+  {
+   "id": "davi_fim",
+   "texto": "Então dá tempo de aprender a usar a IA a meu favor!",
+   "emocao": "empolgado",
+   "personagem": "davi",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "cta",
+   "texto": "E você? Trocaria seu emprego por uma renda básica? Comenta: sim ou não.",
+   "emocao": "empolgado"
+  }
+ ]
+}

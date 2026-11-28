@@ -1,0 +1,21 @@
+// ===== Efeitos especiais =====
+// linhas de velocidade, onda de choque (estrondo sônico), rastro de movimento, faíscas, distorção de calor,
+// efeito de "pausar a simulação" e de rebobinar.
+function linhasVelocidade(T, k, dir = 1, cor = 'rgba(255,255,255,.7)') { if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0, 0); X.strokeStyle = cor; X.lineCap = 'round'; for (let i = 0; i < 46; i++) { const y = hash(i * 9) * H, l = (200 + hash(i) * 500) * k, x = ((hash(i * 3) * W * 2 + T * 3800 * dir) % (W * 2)) - W * .5; X.lineWidth = 2 + hash(i + 4) * 5; X.globalAlpha = .25 + .5 * hash(i + 2); X.beginPath(); X.moveTo(x, y); X.lineTo(x - l * dir, y); X.stroke() } X.globalAlpha = 1 }
+function ondaChoque(x, y, d, cor = '255,255,255') { if (d < 0 || d > 1.4) return; const r = 40 + d * 1500, a = cl(1 - d / 1.4); X.lineWidth = 30 * a + 4; X.strokeStyle = `rgba(${cor},${a * .7})`; X.beginPath(); X.ellipse(x, y, r, r * .55, 0, 0, TAU); X.stroke(); X.lineWidth = 6; X.strokeStyle = `rgba(${cor},${a})`; X.beginPath(); X.ellipse(x, y, r * .92, r * .5, 0, 0, TAU); X.stroke() }
+// rastro: desenha a função f(dt) algumas vezes no passado, com transparência crescente
+function rastro(f, n = 4, passo = .018) { for (let i = n; i >= 1; i--) { X.save(); X.globalAlpha = .12 * (n - i + 1) / n; f(-i * passo); X.restore() } f(0) }
+function calor(T, y0, y1, a = .25) { X.setTransform(1, 0, 0, 1, 0, 0); X.strokeStyle = `rgba(255,240,210,${a})`; X.lineWidth = 3; for (let i = 0; i < 30; i++) { const y = lerp(y0, y1, hash(i)); X.beginPath(); for (let x = 0; x <= W; x += 30) { const yy = y + Math.sin(x * .03 + T * 4 + i) * 6 - ((T * 60 + i * 37) % 200); x ? X.lineTo(x, yy) : X.moveTo(x, yy) } X.stroke() } }
+// moldura de "simulação pausada": bordas, ícone de pausa e linhas de varredura
+function interfacePausa(T, k) { if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = k; X.strokeStyle = 'rgba(255,255,255,.85)'; X.lineWidth = 6; const m = 70, L = 90;
+  for (const [x, y, sx, sy] of [[m, 300, 1, 1], [W - m, 300, -1, 1], [m, H - 520, 1, -1], [W - m, H - 520, -1, -1]]) { X.beginPath(); X.moveTo(x, y + sy * L); X.lineTo(x, y); X.lineTo(x + sx * L, y); X.stroke() }
+  rr(W / 2 - 46, 330, 30, 90, 8, 'rgba(255,255,255,.9)', 0); rr(W / 2 + 16, 330, 30, 90, 8, 'rgba(255,255,255,.9)', 0);
+  X.globalAlpha = k * .08; for (let y = (T * 120) % 8; y < H; y += 8) { X.fillStyle = '#fff'; X.fillRect(0, y, W, 2) } X.globalAlpha = 1 }
+function rebobinar(T, k) { if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = k * .5; for (let i = 0; i < 6; i++) { const y = ((hash(i) * H + T * 900) % H); X.fillStyle = 'rgba(255,255,255,.18)'; X.fillRect(0, y, W, 10 + hash(i + 3) * 30) } X.globalAlpha = k;
+  poly([[W / 2 + 40, 360], [W / 2 - 20, 400], [W / 2 + 40, 440]], 'rgba(255,255,255,.9)', 0); poly([[W / 2 - 20, 360], [W / 2 - 80, 400], [W / 2 - 20, 440]], 'rgba(255,255,255,.9)', 0); X.globalAlpha = 1 }
+// cartão de texto cinematográfico (títulos curtos, não diagramas)
+function titulo(T, a, b, linhas, y, tam = 64, cor = '#ffffff') { const k = inv(a, a + .35, T) * (1 - inv(b - .35, b, T)); if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = k;
+  linhas.forEach((l, i) => { const partes = Array.isArray(l) ? l : [[l, cor]]; X.font = `${tam}px "Archivo Black"`; const ws = partes.map(p => X.measureText(p[0]).width), tw = ws.reduce((s, v) => s + v, 0); let x = W / 2 - tw / 2 + (1 - E.out(k)) * 30;
+    partes.forEach((p, j) => { txt(p[0], x + ws[j] / 2, y + i * tam * 1.15, tam, p[1], { lw: 12, stroke: 'rgba(15,10,25,.85)' }); x += ws[j] }) }); X.globalAlpha = 1 }
+// selo pequeno (hipótese, local) no canto superior esquerdo, dentro da área segura
+function selo(T, a, b, texto, cor = '#ffffff', fundo = 'rgba(20,14,34,.72)') { const k = inv(a, a + .3, T) * (1 - inv(b - .3, b, T)); if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = k; X.font = '34px "Archivo Black"'; const w = X.measureText(texto).width + 60; rr(80, 300, w, 70, 20, fundo, 0); txt(texto, 80 + w / 2, 337, 34, cor); X.globalAlpha = 1 }

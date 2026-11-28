@@ -1,0 +1,105 @@
+{
+ "episodio": "h03-sol-sumiu",
+ "personagem_narrador": "narrador",
+ "linhas": [
+  {
+   "id": "abertura",
+   "texto": "E se o Sol sumisse agora?",
+   "emocao": "suspense",
+   "pausa_depois": 0.8
+  },
+  {
+   "id": "domingo",
+   "texto": "Domingo, uma da tarde, em Manaus. Trinta e quatro graus na sombra.",
+   "emocao": "calmo"
+  },
+  {
+   "id": "davi_sol",
+   "texto": "Que sol forte, hein!",
+   "emocao": "empolgado",
+   "personagem": "davi",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "hipotese",
+   "texto": "Agora, a hipótese: o Sol desaparece por inteiro, de uma vez.",
+   "emocao": "suspense",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "nada",
+   "texto": "E nada acontece.",
+   "emocao": "impacto",
+   "pausa_depois": 0.6
+  },
+  {
+   "id": "luz",
+   "texto": "A luz do Sol leva oito minutos e vinte segundos para chegar até aqui. Então, por oito minutos, o céu continua igualzinho.",
+   "emocao": "curioso"
+  },
+  {
+   "id": "gravidade",
+   "texto": "A gravidade também viaja na velocidade da luz. A Terra segue girando em volta de um Sol que já não existe.",
+   "emocao": "neutro",
+   "pausa_depois": 0.6
+  },
+  {
+   "id": "apaga",
+   "texto": "Até que, de repente, tudo escurece.",
+   "emocao": "impacto",
+   "pausa_depois": 0.7
+  },
+  {
+   "id": "lua",
+   "texto": "Logo depois, a Lua some também, porque ela só brilha refletindo a luz do Sol.",
+   "emocao": "tensao"
+  },
+  {
+   "id": "tangente",
+   "texto": "E a Terra sai em linha reta pelo espaço, a 107 mil quilômetros por hora.",
+   "emocao": "tensao",
+   "pausa_depois": 0.6
+  },
+  {
+   "id": "frio",
+   "texto": "Sem Sol, começa o frio.",
+   "emocao": "suspense",
+   "pausa_depois": 0.4
+  },
+  {
+   "id": "graus",
+   "texto": "Em uma semana, a média do planeta cai para uns dezoito graus negativos. Em um ano, setenta e três negativos.",
+   "emocao": "tensao",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "oceano",
+   "texto": "Os oceanos congelam por cima. Mas lá no fundo, o calor do próprio planeta mantém a água líquida.",
+   "emocao": "neutro"
+  },
+  {
+   "id": "vida",
+   "texto": "E perto das fontes quentes do fundo do mar, a vida poderia continuar no escuro.",
+   "emocao": "alivio",
+   "pausa_depois": 0.6
+  },
+  {
+   "id": "calma",
+   "texto": "Calma: o Sol não vai sumir. Ele ainda tem combustível para uns cinco bilhões de anos.",
+   "emocao": "calmo",
+   "pausa_depois": 0.4
+  },
+  {
+   "id": "davi_fim",
+   "texto": "Ainda bem! Vou voltar para a sombra.",
+   "emocao": "alivio",
+   "personagem": "davi",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "cta",
+   "texto": "E você? Ia perceber na hora? Comenta: sim ou não.",
+   "emocao": "empolgado"
+  }
+ ]
+}

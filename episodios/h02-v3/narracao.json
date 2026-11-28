@@ -1,0 +1,159 @@
+{
+ "episodio": "h02-terra-parou-v3",
+ "personagem_narrador": "narrador",
+ "linhas": [
+  {
+   "id": "cena_abertura",
+   "texto": "E se a Terra parasse de girar... em um segundo?",
+   "emocao": "suspense",
+   "pausa_depois": 0.9
+  },
+  {
+   "id": "cidade",
+   "texto": "Esse é o Davi. Sábado de manhã, em Manaus, quase em cima da linha do Equador.",
+   "emocao": "calmo"
+  },
+  {
+   "id": "cumprimento",
+   "texto": "Bom dia, dona Rosa!",
+   "emocao": "empolgado",
+   "personagem": "davi",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "rotacao",
+   "texto": "Ele não sente nada, mas agora mesmo está girando junto com a Terra a 1.670 quilômetros por hora.",
+   "emocao": "curioso"
+  },
+  {
+   "id": "tudo_gira",
+   "texto": "A rua, os carros, o ar, a água do rio. Tudo gira junto.",
+   "emocao": "neutro",
+   "pausa_depois": 0.6
+  },
+  {
+   "id": "hipotese",
+   "texto": "Agora, a hipótese: o planeta freia em um segundo e fica parado.",
+   "emocao": "suspense",
+   "pausa_depois": 0.4
+  },
+  {
+   "id": "parada",
+   "texto": "O chão para.",
+   "emocao": "impacto",
+   "pausa_depois": 0.7
+  },
+  {
+   "id": "inercia",
+   "texto": "Mas tudo o que está solto continua indo para o leste, a 465 metros por segundo.",
+   "emocao": "tensao"
+  },
+  {
+   "id": "som",
+   "texto": "Mais rápido que o som.",
+   "emocao": "impacto",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "congela",
+   "texto": "Para o Davi, o tempo para aqui. Melhor assim.",
+   "emocao": "calmo",
+   "pausa_depois": 0.6
+  },
+  {
+   "id": "ar",
+   "texto": "Porque o ar também não para.",
+   "emocao": "suspense"
+  },
+  {
+   "id": "vento",
+   "texto": "A atmosfera inteira vira um vento de mais de 1.600 quilômetros por hora.",
+   "emocao": "tensao"
+  },
+  {
+   "id": "furacao",
+   "texto": "O furacão mais forte já medido teve ventos de 345 quilômetros por hora. Esse vento seria quase cinco vezes mais rápido.",
+   "emocao": "neutro"
+  },
+  {
+   "id": "destruicao",
+   "texto": "Telhados, árvores, carros. Nada fica no lugar.",
+   "emocao": "impacto",
+   "pausa_depois": 0.6
+  },
+  {
+   "id": "oceanos",
+   "texto": "E os oceanos?",
+   "emocao": "curioso",
+   "pausa_depois": 0.3
+  },
+  {
+   "id": "onda",
+   "texto": "A água também segue para o leste e invade as costas viradas para o oeste, em ondas gigantes.",
+   "emocao": "tensao"
+  },
+  {
+   "id": "polos_agua",
+   "texto": "Com o tempo, sem a força da rotação, a água escorre para os polos.",
+   "emocao": "neutro"
+  },
+  {
+   "id": "continente",
+   "texto": "E surge um continente seco ao redor de todo o Equador.",
+   "emocao": "neutro",
+   "pausa_depois": 0.6
+  },
+  {
+   "id": "dia",
+   "texto": "E como ficaria o dia?",
+   "emocao": "curioso",
+   "pausa_depois": 0.3
+  },
+  {
+   "id": "ano",
+   "texto": "Sem girar, só a volta ao redor do Sol muda o céu. Um dia passaria a durar um ano.",
+   "emocao": "neutro"
+  },
+  {
+   "id": "sol_noite",
+   "texto": "Seis meses de sol queimando de um lado. Seis meses de noite congelando do outro.",
+   "emocao": "tensao",
+   "pausa_depois": 0.6
+  },
+  {
+   "id": "seguro",
+   "texto": "Mas existe um lugar quase seguro.",
+   "emocao": "suspense",
+   "pausa_depois": 0.4
+  },
+  {
+   "id": "polos",
+   "texto": "Nos polos, a rotação quase não tem velocidade. Lá, quase nada voa.",
+   "emocao": "alivio",
+   "pausa_depois": 0.6
+  },
+  {
+   "id": "calma",
+   "texto": "Calma: isso não vai acontecer.",
+   "emocao": "calmo"
+  },
+  {
+   "id": "real",
+   "texto": "A Terra gira há quatro bilhões e meio de anos. E a cada século, ela freia só uns dois milésimos de segundo.",
+   "emocao": "calmo",
+   "pausa_depois": 0.4
+  },
+  {
+   "id": "ufa",
+   "texto": "Ainda bem, que alívio!",
+   "emocao": "alivio",
+   "personagem": "davi",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "cta",
+   "texto": "E você? Onde estaria nesse segundo? Comenta o nome da sua cidade.",
+   "emocao": "empolgado"
+  }
+ ]
+}
