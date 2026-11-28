@@ -96,3 +96,55 @@ function fazenda(T) { return cache('fazenda', 3000, 1400, () => { X.translate(15
   for (let x = -1450; x < 1500; x += 140) { line(x, -120, x, -40, 8, '#f4f4f4') } line(-1500, -100, 1500, -100, 6, '#f4f4f4'); line(-1500, -70, 1500, -70, 6, '#f4f4f4');
   rr(500, -330, 260, 80, 10, '#f4efe6', 5); line(630, -250, 630, -110, 10, '#8a5a3a'); txt('PROPRIEDADE', 630, -290, 30, '#6b4a2a');
   rr(-900, -380, 360, 240, 8, '#c4553a', 5); poly([[-930, -380], [-720, -520], [-510, -380]], '#9a3f2a', 5); rr(-760, -260, 80, 120, 6, '#f4efe6', 4) }) }
+
+// ---------- quarto detalhado (abertura cinematográfica) ----------
+// origem: piso; cama de x -560 a 60 (beira em 0 no referencial do personagem, deslocada por ox no episódio)
+function quartoDetalhado() {
+  return cache('quarto2', 3000, 1500, () => { X.translate(1500, 1200);
+    rr(-1500, -1200, 3000, 1200, 0, '#3b3550', 0);                          // parede (escura: a luz vem da janela)
+    X.globalAlpha = .12; for (let x = -1500; x < 1500; x += 70) line(x, -1200, x, 0, 3, '#000'); X.globalAlpha = 1;
+    rr(-1500, 0, 3000, 300, 0, '#5a4636', 0); X.globalAlpha = .3; for (let x = -1500; x < 1500; x += 150) line(x, 0, x + 60, 300, 4, '#2e2219'); X.globalAlpha = 1;
+    rr(-1500, -36, 3000, 36, 0, '#4a3f5e', 3);
+    // janela com persiana (a luz é desenhada por cima, dinâmica)
+    rr(-1080, -1000, 520, 600, 10, '#2b2540', 6); rr(-1060, -980, 480, 560, 4, '#ffd9a0', 0);
+    for (let i = 0; i < 14; i++) rr(-1062, -976 + i * 40, 484, 22, 3, '#c9b8a0', 2);
+    // pôster, foto com a dona Rosa, calendário
+    rr(-420, -940, 240, 320, 8, '#1d1830', 5); ci(-300, -830, 60, '#ff7a3d', 0); poly([[-400, -660], [-300, -760], [-200, -660]], '#ffd23f', 0);
+    rr(-120, -860, 150, 120, 8, '#f4efe6', 5); rr(-108, -848, 126, 96, 4, '#9fd3f2', 0); ci(-70, -805, 18, '#c98d62', 0); ci(-20, -800, 16, '#e8b48f', 0); ci(-70, -828, 18, '#1a1320', 0); ci(-20, -820, 14, '#c9c3cf', 0);
+    rr(-140, -700, 150, 170, 8, '#ffffff', 5); rr(-140, -700, 150, 46, 8, '#e8484a', 0); txt('SEG', -65, -677, 28, '#fff'); txt('30', -65, -592, 62, '#2b2240');
+    // TV na parede (a imagem da TV é dinâmica)
+    // escrivaninha, notebook (tela dinâmica), cadeira com uniforme e crachá
+    rr(560, -330, 700, 36, 8, '#7a5a3a', 5); rr(580, -294, 26, 294, 6, '#5a3f28', 4); rr(1214, -294, 26, 294, 6, '#5a3f28', 4);
+    poly([[700, -330], [980, -330], [1010, -310], [670, -310]], '#9aa6b2', 4); rr(720, -560, 240, 230, 10, '#2a3348', 5);
+    copoVazio(1110, -330);
+    rr(330, -520, 160, 26, 8, '#3a3048', 4); rr(340, -494, 20, 494, 6, '#2b2438', 3); rr(460, -494, 20, 494, 6, '#2b2438', 3); rr(330, -260, 160, 22, 6, '#3a3048', 4);
+    rr(320, -500, 180, 230, 30, '#2f8fd0', 5); rr(380, -470, 60, 80, 8, '#ffffff', 3); txt('DAVI', 410, -448, 16, '#2b2240'); txt('ATEND.', 410, -420, 12, '#7a6a8a');
+    rr(-1300, -120, 160, 120, 12, '#7a3a8a', 4); rr(-1280, -150, 120, 40, 14, '#5e2a6e', 4);   // mochila
+  });
+}
+function copoVazio(x, y) { X.save(); X.translate(x, y); poly([[-22, -70], [22, -70], [16, 0], [-16, 0]], '#f6f2fb', 4); rr(-24, -80, 48, 12, 5, '#6e3a86', 4); line(6, -80, 16, -118, 5, '#e8484a'); X.restore() }
+function camaV2(x, y) { X.save(); X.translate(x, y); rr(-580, -170, 640, 170, 18, '#6b4a32', 5); rr(-600, -330, 40, 330, 10, '#5a3f28', 5); rr(-570, -196, 630, 36, 16, '#efe9df', 4); rr(-555, -236, 170, 56, 24, '#ffffff', 4); X.restore() }
+function cobertor(x, y, k) { // k: 1 cobrindo; 0 afastado
+  X.save(); X.translate(x, y); X.beginPath(); X.moveTo(-380 + (1 - k) * 260, -200); X.quadraticCurveTo(-120, -260 + (1 - k) * 40, 70, -206); X.lineTo(70, -150); X.lineTo(-380 + (1 - k) * 260, -150); X.closePath(); fs('#5a8fd0', 5); X.restore() }
+function criadoMudo(x, y) { X.save(); X.translate(x, y); rr(-90, -230, 180, 230, 10, '#6b4a32', 5); rr(-80, -150, 160, 50, 6, '#5a3f28', 3); ci(0, -125, 6, '#f2c230', 2); X.restore() }
+function relogio(x, y, T, pisca) { X.save(); X.translate(x, y); rr(-70, -70, 140, 70, 14, '#1d1428', 4); const on = !pisca || Math.floor(T * 2) % 2 === 0; if (on) txt('07:00', 0, -34, 40, '#ff5a5a', { font: '"Archivo Black",monospace' }); X.restore() }
+function celularMesa(x, y, T, vibra, brilho) { const dx = vibra ? Math.sin(T * 90) * 4 : 0; X.save(); X.translate(x + dx, y); X.rotate(-.04); rr(-46, -16, 92, 16, 6, '#1d1428', 3);
+  if (brilho > 0) { X.globalAlpha = brilho; rr(-40, -14, 80, 10, 4, '#bfe4ff', 0); X.globalAlpha = 1 }
+  if (vibra) { X.strokeStyle = 'rgba(255,255,255,.7)'; X.lineWidth = 3; for (const s of [-1, 1]) { X.beginPath(); X.arc(0, -10, 60 + Math.sin(T * 30) * 4, s > 0 ? -.5 : PI - .5, s > 0 ? .5 - .9 : PI + .5 - .9, false); X.stroke() } } X.restore() }
+function telaTV(x, y, T, k) { // telejornal genérico com faixa de urgente
+  rr(x - 320, y - 190, 640, 380, 14, '#15121d', 6); X.save(); X.translate(x, y); X.beginPath(); X.rect(-300, -170, 600, 340); X.clip();
+  const g = X.createLinearGradient(0, -170, 0, 170); g.addColorStop(0, '#1f3a6e'); g.addColorStop(1, '#0d1a36'); X.fillStyle = g; X.fillRect(-300, -170, 600, 340);
+  robo(120, 150, .45, T, { dir: -1 }); rr(-270, -140, 230, 150, 10, '#2a4f8e', 0); txt('IA', -155, -64, 70, '#7fe0a8');
+  rr(-300, 70, 600, 60, 0, '#e8484a', 0); txt('URGENTE', -230, 100, 26, '#ffffff'); X.save(); X.beginPath(); X.rect(-150, 70, 450, 60); X.clip();
+  txt('IA ASSUME EMPREGOS EM TODO O PAÍS · EMPRESAS DISPENSAM EQUIPES · ', 200 - ((T * 140) % 1300), 101, 24, '#ffffff', { align: 'left' }); X.restore();
+  rr(-300, 130, 600, 40, 0, '#0b1020', 0); txt('TV NOTÍCIAS · 07:00', -150, 150, 20, '#cfd8ff'); X.restore();
+  X.globalAlpha = .12 * k; X.globalCompositeOperation = 'screen'; ci(x, y, 520, '#6fa8ff', 0); X.globalCompositeOperation = 'source-over'; X.globalAlpha = 1 }
+function telaNotebook(x, y, T) { X.save(); X.translate(x, y); rr(-110, -100, 220, 200, 6, '#eef3fb', 0); rr(-110, -100, 220, 34, 6, '#7a3fb0', 0); txt('E-mail', -50, -82, 18, '#fff');
+  for (let i = 0; i < 4; i++) { rr(-96, -54 + i * 38, 192, 30, 5, i === 0 ? '#ffe2e2' : '#ffffff', 2); X.fillStyle = '#2b2240'; X.fillRect(-84, -46 + i * 38, 90 - i * 10, 6) } X.restore() }
+// feixes de luz pela persiana + poeira suspensa (iluminação marcante)
+function luzPersiana(T, ox, oy, k = 1) {
+  X.save(); X.globalCompositeOperation = 'screen';
+  for (let i = 0; i < 12; i++) { const y0 = oy + i * 40; X.globalAlpha = .13 * k; poly([[ox, y0], [ox + 480, y0], [ox + 1380, y0 + 1000], [ox + 900, y0 + 1000]], '#ffcf8a', 0) }
+  X.globalAlpha = .28 * k; for (let i = 0; i < 40; i++) { const x = ox + 300 + ((hash(i) * 900 + T * 14 * (hash(i + 3) - .5)) % 900), y = oy + 200 + ((hash(i + 7) * 700 + T * 10) % 700); ci(x, y, 2 + hash(i) * 2.5, '#fff1cf', 0) }
+  X.restore();
+}

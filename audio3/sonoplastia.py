@@ -149,6 +149,16 @@ def violao_som(d, raiz=52):
         t0 += 1.1; b += 1
     return y
 
+def sonho_som(d):
+    t = t_(d); y = sum(np.sin(2 * np.pi * f * t + np.sin(2 * np.pi * .3 * t) * 2) for f in (523.3, 659.3, 784, 1046.5)) * .08
+    return (y + filtro(rosa(d), 'band', [2000, 8000]) * .05) * env(len(t), .8, 1.0)
+def vibracao(d):
+    t = t_(d); on = (np.floor(t / .45) % 2 == 0).astype(float); return np.sin(2 * np.pi * 150 * t) * (.6 + .4 * np.sign(np.sin(2 * np.pi * 30 * t))) * on * .35
+def queda_som(): d = 1.3; t = t_(d); s = whoosh(d, 900, .8) * np.linspace(.3, 1, len(t)); return s + riser(d) * .2
+def tv_som(d):
+    t = t_(d); voz = filtro(rosa(d), 'band', [300, 2500]) * (.5 + .5 * np.abs(np.sin(2 * np.pi * 3.3 * t) * np.sin(2 * np.pi * .7 * t)))
+    return filtro(voz, 'low', 2200) * env(len(t), .3, .5) * .25
+
 def gerar_efeitos(cues, dur):
     p = Pista(dur); rev = Pista(dur)
     for c in cues:
@@ -191,7 +201,7 @@ def gerar_efeitos(cues, dur):
         elif k == 'relogio_lento': p.add(relogio(d, .7), t, .5)
         elif k == 'calor': p.add(filtro(rosa(d), 'band', [80, 300]) * env(int(SR * d), .5, .5), t, .35)
         elif k in ('vento_gelado', 'vento_suave'): p.add(vento(d, 700, 2200, .4, .45 if k == 'vento_suave' else .7), t, .6)
-        elif k == 'despertador': p.add(despertador(), t, .5, .2)
+        elif k == 'despertador': p.add(despertador(d), t, .35, .2)
         elif k == 'notificacao': p.add(notificacao(), t, .6)
         elif k in ('bip_caixa', 'bip_monitor'): p.add(bip(2400 if k == 'bip_caixa' else 1000, .15, .5), t, .6); p.add(bip(2400 if k == 'bip_caixa' else 1000, .15, .5), t + (.2 if k == 'bip_caixa' else .6), .5)
         elif k == 'teclado': p.add(teclado(d), t, .5)
@@ -203,6 +213,10 @@ def gerar_efeitos(cues, dur):
         elif k == 'chuva': p.add(chuva_som(d), t, .5)
         elif k == 'caixa_registradora': p.add(caixa_reg(), t, .5)
         elif k == 'violao': p.add(violao_som(d), t, .45, .3)
+        elif k == 'sonho': p.add(sonho_som(d), t, .5); rev.add(sonho_som(d), t, .4)
+        elif k == 'vibracao': p.add(vibracao(d), t, .45, .3)
+        elif k == 'queda': p.add(queda_som(), t, .8)
+        elif k == 'tv_noticias': p.add(tv_som(d), t, .2, .4)
         else: print('cue sem som:', k, file=sys.stderr)
     out = p.stereo(); ir = ir_sala(1.6, 3500, 3.5)
     wet = np.stack([fftconvolve(rev.L, ir[:, 0])[:p.n], fftconvolve(rev.Rr, ir[:, 1])[:p.n]], 1)

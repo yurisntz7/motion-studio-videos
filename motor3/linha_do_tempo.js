@@ -13,7 +13,7 @@ function musica(a, b, clima, intens = .5) { MUSICA.push({ a: +a.toFixed(3), b: +
 const _ta = tela(W, H);
 function _desenhaPlano(p, T) {
   X = G0; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.filter = 'none'; X.fillStyle = '#000'; X.fillRect(0, 0, W, H);
-  camSet({}); posReset(); REG.rostos = []; LUZ.dx = -1; LUZ.dy = -1;
+  camSet({}); posReset(); REG.rostos = []; REG.corpo = []; LUZ.dx = -1; LUZ.dy = -1;
   X.save(); p.desenha(T, T - p.a); X.restore(); X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1;
   posProcessar(T);
 }
@@ -44,5 +44,6 @@ window.STUDIO = {
   cues: () => CUES.slice().sort((a, b) => a.t - b.t), musica: () => MUSICA.slice(), pausas: () => PAUSAS.slice(),
   planos: () => PLANOS.map(p => ({ id: p.id, a: +p.a.toFixed(3), b: +p.b.toFixed(3), trans: p.trans })),
   layout: t => { renderAt(t); return { legenda: LEG_CAIXA, rostos: REG.rostos.map(r => ({ ...r })), segura: SEGURA } },
+  corpo: t => { renderAt(t); return REG.corpo.map(c => ({ ...c })) },
   personagens: () => Object.fromEntries(Object.entries(REG.personagens).map(([k, v]) => [k, Object.keys(v)]))
 };

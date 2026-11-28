@@ -142,6 +142,50 @@ def t_legendas(html, tempos):
             item('página do episódio sem erros', not erros, erros[:3] or 'sem erros', 'nenhum')]
 
 
+async def _corpo(html, dur, passo=.1):
+    from playwright.async_api import async_playwright
+    async with async_playwright() as p:
+        b = await p.chromium.launch(); pg = await b.new_page()
+        await pg.goto('file://' + os.path.abspath(html)); await pg.wait_for_function('window.STUDIO && document.fonts.status==="loaded"', timeout=60000)
+        amostras = []
+        t = .05
+        while t < dur - .05:
+            a = await pg.evaluate(f'STUDIO.corpo({t:.4f})'); b2 = await pg.evaluate(f'STUDIO.corpo({t + 1 / 60:.4f})')
+            amostras.append((round(t, 3), a, b2)); t += passo
+        await b.close(); return amostras
+
+
+ISENTOS = {'voando', 'sonho', 'caindo', 'correndo'}
+def t_fisica_corporal(html, dur, planos=()):
+    """Pés no apoio, equilíbrio, sem patinar e joelhos no sentido anatômico (amostras a cada 0,1 s + quadro seguinte)."""
+    am = asyncio.run(_corpo(html, dur)); flutua, desequil, patina, joelho, n = [], [], [], [], 0
+    corte = lambda t: any(p['a'] - ((p.get('trans') or {}).get('d') or 0) / 2 - .02 <= t + 1 / 60 and t <= p['a'] + ((p.get('trans') or {}).get('d') or 0) / 2 + .02 for p in planos)
+    for t, A, B in am:
+        for i, c in enumerate(A):
+            if c['estado'] in ISENTOS or abs(c.get('rot') or 0) > .05: continue
+            n += 1; s = c['s']
+            contato = [k for k, y in enumerate(c['contato']) if y >= -3 or c['estado'] in ('subindo',)]
+            if c['estado'] in ('em_pe', 'andando', 'agachado', 'levantando', 'subindo'):
+                if not contato: flutua.append((t, c['nome'], 'nenhum pé no chão'))
+                elif any(c['gap'][k] > 6 for k in contato): flutua.append((t, c['nome'], f"pé não alcança o apoio ({max(c['gap'][k] for k in contato):.0f} px)"))
+            if c['estado'] in ('em_pe', 'agachado') and contato:
+                xs = [c['pes'][k][0] for k in contato]; marg = 60 * s
+                if not (min(xs) - marg <= c['com'][0] <= max(xs) + marg): desequil.append((t, c['nome'], round(c['com'][0] - sum(xs) / len(xs))))
+            if c['estado'] in ('sentado', 'deitado'):
+                ap = c['apoios'].get('assento', c['apoios'].get('cama'))
+                if ap is None: flutua.append((t, c['nome'], f"{c['estado']} sem apoio declarado"))
+            if not all(c['joelhos']): joelho.append((t, c['nome']))
+            if c['estado'] in ('em_pe', 'andando', 'subindo') and i < len(B) and B[i]['nome'] == c['nome'] and not corte(t):
+                for k in contato:
+                    if c['contato'][k] >= -1 and B[i]['contato'][k] >= -1:
+                        d = abs(B[i]['pes'][k][0] - c['pes'][k][0])
+                        if d > 4 * s: patina.append((t, c['nome'], round(d, 1)))
+    return [item('física corporal: pés apoiados (sem flutuar)', not flutua, {'amostras': n, 'falhas': flutua[:6], 'total': len(flutua)}, 'pé de apoio a ≤ 6 px do chão/degrau; sentado/deitado com apoio'),
+            item('física corporal: equilíbrio (centro de massa sobre a base)', not desequil, {'falhas': desequil[:6], 'total': len(desequil)}, 'em pé/agachado: centro de massa dentro da base dos pés ± margem'),
+            item('física corporal: pé de apoio não desliza', not patina, {'falhas': patina[:6], 'total': len(patina)}, '≤ 4 px por quadro com o pé no chão'),
+            item('física corporal: articulações no sentido anatômico', not joelho, {'falhas': joelho[:6], 'total': len(joelho)}, 'joelho dobra para a frente')]
+
+
 ARTISTICO = ['Identidade visual (meta 9)', 'Personagens: anatomia, expressões, continuidade (meta 9)', 'Cenários e profundidade (meta 9)', 'Dinamismo e câmera (meta 9)',
              'Legendas: leitura e estética (meta 9)', 'Narrativa visual e ritmo (meta 9)', 'Estética cinematográfica (meta 9)', 'Naturalidade vocal — escuta comparativa pm_alex × pm_santa (meta 9)',
              'Precisão científica percebida (revisar a lista de fatos)', 'Aprovação final para publicar']
@@ -160,6 +204,7 @@ def main():
     rel['tecnico'] += t_audio(a.mp4)
     r, rel['narracao_por_linha'] = t_narracao(a.mp4, tempos, a.modelos); rel['tecnico'] += r
     rel['tecnico'] += t_legendas(a.html, tempos)
+    rel['tecnico'] += t_fisica_corporal(a.html, dur, ev['planos'])
     bloq = [t for t in rel['tecnico'] if not t['ok'] and t['bloqueia']]
     rel['resultado_tecnico'] = 'APROVADO' if not bloq else 'REPROVADO'
     rel['resultado_final'] = 'AGUARDANDO APROVAÇÃO HUMANA' if not bloq else 'REPROVADO — corrigir e renderizar de novo'

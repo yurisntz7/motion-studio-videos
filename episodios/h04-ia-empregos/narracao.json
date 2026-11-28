@@ -39,7 +39,7 @@
   },
   {
    "id": "p1",
-   "texto": "Pergunta número um: como você ganharia dinheiro?",
+   "texto": "Primeira pergunta: como você ganharia dinheiro?",
    "emocao": "curioso",
    "pausa_depois": 0.4
   },
@@ -51,7 +51,7 @@
   },
   {
    "id": "p2",
-   "texto": "Pergunta número dois: quem seria rico?",
+   "texto": "Segunda pergunta: quem seria rico?",
    "emocao": "curioso",
    "pausa_depois": 0.4
   },
@@ -63,7 +63,7 @@
   },
   {
    "id": "p3",
-   "texto": "Pergunta número três: e quem não tem nada?",
+   "texto": "Terceira pergunta: e quem não tem nada?",
    "emocao": "suspense",
    "pausa_depois": 0.4
   },

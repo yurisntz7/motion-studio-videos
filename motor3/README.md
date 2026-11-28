@@ -22,6 +22,7 @@ render 1080×1920 a 60 FPS → auditoria técnica. Se reprovar, sai com código 
 | Câmera | `motor3/camera.js` | câmera 2.5D por profundidade (paralaxe e dolly reais, não só zoom), foco/desfoque por camada, tremor por impacto, transições (corte, fusão, chicote, flash, preto) |
 | Iluminação | `motor3/luz.js` | paletas por clima/hora, sombras de contato, gradação de cor, bloom, raios de luz, vinheta, grão, dessaturação |
 | Personagens | `motor3/personagens.js` | esqueleto com IK, 4 vistas contínuas, olhos com piscada, respiração, 10 expressões, mãos com dedos (6 formas), bocas por fonema (sincronização labial), cabelo/roupa com vento |
+| Ações com física corporal | `motor3/acoes.js` | andar sem patinar (pêndulo invertido), correr, sentar, levantar (tronco à frente antes de subir), acordar e sair da cama em etapas, pegar objeto agachando, abrir porta, subir escada; regras em `EXIGENCIAS.md` |
 | Cenários | `motor3/cenarios.js` | céu e nuvens, Manaus ao fundo (rio, ponte, cúpula genérica), prédios intermediários, casas destrutíveis, árvores que dobram, carros/ônibus/moto, fios, mar e onda gigante, planeta com lado noturno, deserto, cidade congelada, polo |
 | Física | `motor3/fisica.js` | corpos rígidos (gravidade, arrasto do vento, turbulência, colisão e atrito com o chão), partículas (poeira, fumaça, folhas, detritos, gotas), campo de vento com rajadas, chuva |
 | Efeitos | `motor3/efeitos.js` | linhas de velocidade, onda de choque, rastro, calor, "simulação pausada", rebobinar, títulos e selos |
@@ -30,7 +31,7 @@ render 1080×1920 a 60 FPS → auditoria técnica. Se reprovar, sai com código 
 | Narração | `narracao/` | Kokoro pt-BR, voz fixa por personagem, dicionário de pronúncia, verificação Whisper com regeneração, fonemas para a boca |
 | Áudio | `audio3/` | efeitos e trilha sintetizados por código, reverb, mixagem em 3 grupos com ducking |
 | Renderizador | `motor/render.py` | quadro a quadro em t = n/60, H.264 + AAC |
-| Auditor | `auditor/` | testes técnicos automáticos + checklist humano; comparação antes/depois |
+| Auditor | `auditor/` | testes técnicos automáticos (inclui física corporal: pés apoiados, equilíbrio, sem patinar, joelhos) + checklist humano; comparação antes/depois |
 
 Por que Canvas 2D e não 3D/WebGL: o ambiente do Claude não tem GPU; WebGL cairia em renderização por software
 (lenta em 1080×1920) e personagens 3D procedurais sem arquivos de modelo ficariam piores que o 2D estilizado.

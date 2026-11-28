@@ -11,7 +11,7 @@ def mixar(voz, musica, efeitos, saida, dur, pasta):
     g = (f'[0:a]apad,atrim=0:{dur:.3f},{VOZ},aformat=channel_layouts=stereo,asplit=4[v][sc1][sc2][vst];'
          f'[1:a]apad,atrim=0:{dur:.3f},volume=-3dB[m];[2:a]apad,atrim=0:{dur:.3f},volume=1dB[e];'
          f'[m][sc1]sidechaincompress=threshold=0.015:ratio=6:attack=25:release=450:knee=4,asplit=2[md][mst];'
-         f'[e][sc2]sidechaincompress=threshold=0.02:ratio=3:attack=10:release=250:knee=4,asplit=2[ed][est];'
+         f'[e][sc2]sidechaincompress=threshold=0.015:ratio=5:attack=8:release=300:knee=4,asplit=2[ed][est];'
          f'[v][md][ed]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.89:level=false,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[out]')
     ff('-i', str(voz), '-i', str(musica), '-i', str(efeitos), '-filter_complex', g, '-map', '[out]', '-c:a', 'pcm_s16le', str(saida),
        '-map', '[vst]', '-c:a', 'pcm_s16le', str(pasta / 'stem-voz.wav'), '-map', '[mst]', '-c:a', 'pcm_s16le', str(pasta / 'stem-musica.wav'),

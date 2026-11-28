@@ -8,8 +8,9 @@ const DAVI_CASA = { ...DAVI, camisa: '#5a8fd0', camisaS: '#3f6fae', gola: '#4a7f
 const DONO = NPC('Executivo', '#e2b08a', '#3a2a20', '#2b2f3a', '#1f2230', { gola: '#f4f4f4' });
 const POVO = [NPCS0('Ana', '#8d5a3b', '#2a1d16', '#e05a7a', '#3a3f6a'), NPCS0('Beto', '#e2b08a', '#6b3f22', '#36a46a', '#2d2d3a'), NPCS0('Cida', '#b98060', '#cfcfcf', '#f2c230', '#6b5a3a'), NPCS0('Duda', '#6b4430', '#1a1320', '#ff7a3d', '#30406a')];
 function NPCS0(n, p, c, ca, cal) { return NPC(n, p, c, ca, cal) }
-function andar(C, T, x, dir, s, y = 40, ex = EXP.neutro, extra = {}) { const g = cicloAndar(T * 1.1 + hash(x * .01) * 3); pessoa(C, { x, y, s, yaw: .85, dir, t: T, ex, piscar: piscada(T, hash(x) * 9), bob: g.bob, inclina: g.lean, pes: g.feet, maos: g.hands, ...extra }) }
+function andar(C, T, x0, vel, s, y = 40, ex = EXP.neutro, extra = {}, t0 = 0) { const g = andarFisico(T - t0, x0, vel); pessoa(C, { y, s, t: T, ex, piscar: piscada(T, hash(x0) * 9), ...g, ...extra }) }
 
+function palMix2(a, b, k) { return { ceu: a.ceu.map((c, i) => mixc(c, b.ceu[i], k)) } }
 // ---------- rua genérica da cidade (reuso da cena de Manaus, com ajustes) ----------
 function rua(T, o = {}) {
   const pal = o.pal || PALETAS.manha; desenhaCeu(pal, o.sol === undefined ? [820 - CAM.x * .02, 330, 70] : o.sol);
@@ -22,46 +23,72 @@ function rua(T, o = {}) {
   if (o.planta) camada(1.6, () => primeiroPlano(T, o.planta, 0));
 }
 
-// ================= abertura: cidade onde só robôs trabalham (flash-forward) =================
-plano({ id: 'abertura', a: 0, b: LF('abertura') + .5, desenha(T, tl) {
-  CAM.x = lerp(-200, 120, E.sine(tl / 5)); CAM.y = -420; CAM.z = lerp(1.05, 1.18, tl / 5); CAM.ab = 8;
-  rua(T, { pal: palMix2(PALETAS.manha, PALETAS.tensao, .5),
-    p1: () => { robo(-600 + tl * 60, 40, .95, T, { dir: 1, bracos: [[80, -250], [-70, -210]] }); robo(350 - tl * 40, 40, .9, T + 2, { dir: -1, cor: '#7fe0a8', bracos: [[70, -330], [-70, -210]], item: () => { X.translate(70, -330); copoAcai(.8) } });
-      pessoa(DAVI_CASA, { x: -60, y: 40, s: 1, yaw: .1, t: T, ex: expEm(tl, [[0, 'curioso'], [2.4, 'medo']]), piscar: piscada(T, 2), olhar: [lerp(-.5, .5, cl(tl / 4)), 0] }) },
-    rua: () => { carroAutonomo(-1400 + tl * 420, 470, .95, tl * 9) } });
-  POS.desat = .25; POS.tinta = PALETAS.tensao.tinta; POS.vinheta = .45; rebobinar(T, inv(this.b - .6, this.b, T));
+// ================= abertura: SONHO (metáfora de liberdade) que vira pesadelo de notificações =================
+const T_SONHO_FIM = LF('abertura') + .5;
+const ICONES = [['✉', '#5a8fd0'], ['$', '#36a46a'], ['💬', '#7a3fb0'], ['💼', '#e8622c'], ['★', '#f2c230']];
+function iconeApp(x, y, s, i, alerta) { X.save(); X.translate(x, y); X.scale(s, s); X.globalAlpha *= .9; rr(-46, -46, 92, 92, 24, alerta ? '#e8484a' : ICONES[i % 5][1], 4); txt(alerta ? '!' : ICONES[i % 5][0], 0, 4, 46, '#fff', { font: 'Inter, "Noto Color Emoji", sans-serif', weight: '900' }); if (alerta) { ci(36, -36, 18, '#ffffff', 3); txt(String(1 + (i * 7) % 9), 36, -34, 20, '#e8484a') } X.restore() }
+plano({ id: 'sonho', a: 0, b: T_SONHO_FIM, leg: { y: 1330, alt: 1330 }, desenha(T, tl) {
+  const pesadelo = inv(3.4, 4.4, tl), queda = E.in(inv(4.3, T_SONHO_FIM, tl));
+  CAM.x = lerp(-120, 120, E.sine(cl(tl / 4.4))); CAM.y = lerp(-420, -380, tl / 5) + queda * 900; CAM.z = lerp(1.0, 1.15, tl / 4.4); CAM.r = Math.sin(tl * .7) * .02; CAM.ab = 6;
+  camShake(T, [[4.3, .6, 1.5]]);
+  const ceuS = { ceu: [mixc('#ff9e6b', '#5a3f6e', pesadelo), mixc('#ffc98a', '#7a5a7a', pesadelo), mixc('#fff0d0', '#c9a0a0', pesadelo)] };
+  desenhaCeu(ceuS, [760, 560, 110, 1 - pesadelo * .5]);
+  camada(.15, () => nuvens(T, 8, -1400, 900, 18 + queda * 900, 1.6, '#fff4ea', '#f2c8b0', .95));
+  camada(.5, () => { for (let i = 0; i < 9; i++) { const x = -900 + i * 230 + Math.sin(T * .6 + i) * 40, y = -1200 + ((i * 290 + T * (40 + i * 6) - queda * 1600) % 1700 + 1700) % 1700; X.globalAlpha = .55 + .45 * pesadelo; iconeApp(x, y, .9 + hash(i) * .5, i, pesadelo > hash(i + 3)) } X.globalAlpha = 1 });
+  camada(1, () => {
+    const voo = { x: 0, y: -60 + Math.sin(T * 1.6) * 30, s: 1, yaw: .2, t: T, estado: queda > .05 ? 'caindo' : 'sonho', rot: lerp(1.15, -.4, queda) + Math.sin(T * 1.2) * .05, semSombra: true, vento: .7 + queda * .3,
+      ex: expEm(tl, [[0, 'alivio'], [1.2, 'alegria'], [3.5, 'curioso'], [4.2, 'susto']]), piscar: tl < 3.5 ? piscada(T, 2) : 0, maos: queda > .05 ? [[170, -760], [-170, -760]] : [[230, -420 + Math.sin(T * 2) * 20], [-230, -420 + Math.cos(T * 2) * 20]], formaMaos: ['aberta', 'aberta'], olhar: [0, -.2] };
+    pessoa({ ...DAVI_CASA, calcado: 'descalco' }, voo) });
+  camada(1.6, () => nuvens(T + 9, 3, -300, 600, 40 + queda * 1800, 2.2, '#fff4ea', '#f2c8b0', .5));
+  if (queda > 0) linhasVelocidade(T, queda * .8, -1, 'rgba(255,255,255,.6)');
+  POS.bloom = .45; POS.sat = 1.08; POS.raios = [760, 560, .5 * (1 - pesadelo), '#ffe2b8']; POS.vinheta = .4 + pesadelo * .2; POS.aberr = pesadelo * 4;
+  POS.flash = inv(T_SONHO_FIM - .25, T_SONHO_FIM, T);
 } });
-musica(0, LF('abertura') + .5, 'suspense', .45); cue(.05, 'drone_suspense', { dur: LF('abertura') }); cue(.3, 'carro_passa', { perto: .4 }); cue(LF('abertura') + .1, 'rebobinar');
-function palMix2(a, b, k) { return { ceu: a.ceu.map((c, i) => mixc(c, b.ceu[i], k)) } }
+musica(0, 3.6, 'maravilha', .5); musica(3.6, T_SONHO_FIM, 'suspense', .5);
+cue(.05, 'sonho', { dur: 3.8 }); cue(3.5, 'vibracao', { dur: 1.2 }); cue(3.7, 'notificacao'); cue(4.0, 'notificacao'); cue(4.3, 'queda');
 
-// ================= acorda: quarto, despertador, notificação =================
-const PA = LF('abertura') + .5, T_NOTIF = PW('acorda', 13);
-plano({ id: 'acorda', a: PA, b: LI('davi_demitido') - .2, trans: { tipo: 'flash', d: .35 }, desenha(T, tl) {
-  const d = this.b - this.a, levanta = E.inOut(cl((tl - .8) / 1.4)), k = cl(tl / d);
-  CAM.x = lerp(-120, 60, E.inOut(k)); CAM.y = -430; CAM.z = lerp(1.05, 1.3, E.inOut(k)); CAM.f = 1; CAM.ab = 10;
-  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#f2d9b8'; X.fillRect(0, 0, W, H);
-  camada(.95, () => X.drawImage(quarto(T, 1), -1200, -1100));
-  camada(1, () => { cama(-360, 40, 1); const sentado = levanta;
-    pessoa(DAVI_CASA, { x: lerp(-520, -80, sentado), y: lerp(-150, 40, sentado), s: 1, rot: lerp(-1.45, 0, sentado), yaw: lerp(.6, .15, sentado), t: T, semSombra: sentado < .7,
-      ex: expEm(T, [[0, 'tristeza'], [PA + 1.2, 'neutro'], [T_NOTIF, 'surpresa']]), piscar: tl < 1 ? .9 : piscada(T, 3), olhar: T > T_NOTIF - .3 ? [.2, .5] : [0, 0],
-      maos: T > PW('acorda', 8) - .2 ? [[70, -330], [-86, -203]] : undefined, formaMaos: ['segura', 'relaxada'],
-      item: [T > PW('acorda', 8) - .2 ? () => { X.rotate(-.5); celular(6, -30, .5, 0, '', inv(T_NOTIF - .3, T_NOTIF, T)) } : null, null] }) });
-  // feixe de luz pela janela
-  X.setTransform(1, 0, 0, 1, 0, 0); X.globalCompositeOperation = 'screen'; X.globalAlpha = .18; poly([[640, 300], [900, 300], [700, 1500], [260, 1500]], '#ffe7b8', 0); X.globalAlpha = 1; X.globalCompositeOperation = 'source-over';
-  notificacao(T, T_NOTIF - .1, 'Sua vaga agora é de uma IA', 'Obrigado pelos serviços prestados.', 400);
-  POS.tinta = [255, 230, 190, .06]; POS.raios = [760, 380, .25];
+// ================= QUARTO: despertar real, celular, notificações e levantar (plano-sequência) =================
+// Origem do personagem = beira da cama. O corpo segue acordarLevantar() (física corporal do motor).
+const QA = T_SONHO_FIM, T_ACORDA = PW('acorda', 6), T0_CAMA = T_ACORDA - ETAPAS_CAMA.desperta;      // olhos abrem em "acorda"
+const T_PEGA = PW('acorda', 11) + .1, T_LE = T_PEGA + .9, T_LEVANTA = LI('davi_demitido') - .25;       // pega o celular / lê / levanta
+const NOTIFS = [[PW('acorda', 14), 'Sua vaga agora é de uma IA', 'IA · Recursos Humanos', '#7a3fb0'], [PW('acorda', 16), 'Grupo do trabalho: 47 mensagens', 'Equipe Atendimento', '#36a46a'],
+  [PW('acorda', 18) + .1, 'Último salário depositado', 'Banco', '#2f7fd0'], [PW('acorda', 20) - .1, 'IA assume empregos no país', 'TV Notícias', '#e8484a']];
+function bolhaNotif(T, t0, i, titulo, sub, cor) { const k = E.back(inv(t0, t0 + .28, T)); if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0, 0); X.save(); X.translate(W / 2, 330 + i * 124 * E.out(cl((T - t0) / .3))); X.scale(.92 + .08 * k, .92 + .08 * k); X.globalAlpha = cl(k);
+  X.shadowColor = 'rgba(10,6,20,.45)'; X.shadowBlur = 24; rr(-410, -54, 820, 108, 26, 'rgba(255,255,255,.97)', 0); X.shadowColor = 'transparent';
+  rr(-390, -36, 72, 72, 18, cor, 0); txt(sub, 30, -20, 26, '#6a5f80', { font: 'Inter,sans-serif', weight: '800' }); txt(titulo, 30, 18, 38, '#1d1428'); X.restore() }
+plano({ id: 'quarto', a: QA, b: LF('davi_demitido') + .4, trans: { tipo: 'flash', d: .3 }, leg: { y: 1380, alt: 560 }, desenha(T, tl) {
+  const tc = T - T0_CAMA, lendo = T >= T_LE, levantando = T >= T_LEVANTA;
+  // tempo do corpo: até sentar (2,9 s) segue a cama; parado sentado lendo; depois termina de levantar
+  let tCorpo = cl(tc, 0, ETAPAS_CAMA.giraIni); if (levantando) tCorpo = lerp(ETAPAS_CAMA.giraIni, ETAPAS_CAMA.fim, cl((T - T_LEVANTA) / 3.2));
+  const p = acordarLevantar(Math.max(0, tCorpo));
+  // pegar o celular da coberta (inclina e alcança), trazer ao peito, segurar enquanto levanta
+  const cel = [-120, -198], pega = inv(T_PEGA, T_PEGA + .55, T), traz = inv(T_PEGA + .55, T_LE, T);
+  if (T >= T_PEGA && !levantando) { p.inclTronco = (p.inclTronco || 0) + .38 * Math.sin(pega * PI / 2) * (1 - traz); p.maosMundo = [traz < 1 ? [lerp(lerp(30, cel[0], E.inOut(pega)), -40, E.inOut(traz)), lerp(lerp(-300, cel[1], E.inOut(pega)), -520, E.inOut(traz))] : null, p.maosMundo ? p.maosMundo[1] : null]; if (traz >= 1) p.maos = [[96, -420], p.maos ? p.maos[1] : undefined] }
+  if (levantando) { p.maosMundo = [null, p.maosMundo ? p.maosMundo[1] : null]; p.maos = [[96, -420], p.maos ? p.maos[1] : undefined] }
+  const segura = T >= T_PEGA + .45;
+  // câmera: rosto dormindo -> relógio -> rosto -> recua ao sentar -> aproxima no celular -> acompanha o levantar
+  const cam = kf(T, [[QA, [-430, -300, 2.0]], [QA + .45, [-420, -300, 2.05]], [PW('acorda', 0) + .5, [320, -330, 2.15], 'inOut'], [PW('acorda', 3) + .45, [330, -335, 2.2]], [T_ACORDA - .35, [-420, -310, 1.9], 'inOut'],
+    [T_PEGA, [-260, -420, 1.35], 'inOut'], [T_LE + .3, [-170, -520, 1.7], 'inOut'], [T_LEVANTA, [-150, -540, 1.75]], [T_LEVANTA + 3.2, [40, -560, 1.35], 'inOut'], [T_LEVANTA + 5, [60, -560, 1.3]]]);
+  CAM.x = cam[0] + noise1(T * .7) * 8; CAM.y = cam[1] + noise1(T * .6 + 9) * 6; CAM.z = cam[2]; CAM.f = T > PW('acorda', 0) && T < T_ACORDA - .8 ? 1.02 : 1; CAM.ab = 18; camShake(T, [[QA + .05, .25, 3], [PW('acorda', 20), .2, 3]]);
+  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#2b263a'; X.fillRect(0, 0, W, H);
+  camada(.95, () => { X.drawImage(quartoDetalhado(), -1500, -1200); telaTV(330, -820, T, 1); X.save(); X.translate(840, -445); X.scale(.95, .95); telaNotebook(0, 0, T); X.restore(); luzPersiana(T, -1060, -980, 1) });
+  camada(1, () => {
+    camaV2(0, 0); criadoMudo(330, 0); relogio(330, -230, T, T > PW('acorda', 0) - .3 && T < T_ACORDA + 1);
+    if (!segura) celularMesa(cel[0], cel[1] + 2, T, T > PW('acorda', 0) - .2 && T < T_PEGA + .4, T > PW('acorda', 0) ? 1 : 0);
+    pessoa(DAVI_CASA, { x: 0, y: 0, s: 1, yaw: .85, dir: 1, t: T, ...p,
+      ex: levantando ? expEm(T, [[T_LEVANTA, 'surpresa'], [PW('davi_demitido', 2) - .2, 'desespero']]) : lendo ? expEm(T, [[T_LE, 'curioso'], [NOTIFS[0][0] + .4, 'surpresa'], [NOTIFS[3][0], 'susto']]) : (EXP[p.ex] || EXP.neutro),
+      piscar: tc < ETAPAS_CAMA.desperta ? 1 : (p.piscar ?? piscada(T, 3)), boca: bocaFala(T, fon('davi_demitido')), olhar: lendo ? [.4, .5] : [0, 0],
+      formaMaos: segura ? ['segura', (p.formaMaos || [])[1] || 'relaxada'] : p.formaMaos, item: [segura ? () => { X.rotate(-.9); celular(4, -24, .42, 0, '', 1) } : null, null] });
+    if (tc < ETAPAS_CAMA.giraIni) cobertor(0, 0, 1 - inv(ETAPAS_CAMA.sentaIni, ETAPAS_CAMA.giraIni, tc) * .9);
+  });
+  // luz da TV pulsando no rosto e foco nas notificações
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalCompositeOperation = 'soft-light'; X.fillStyle = `rgba(90,140,255,${.12 + .06 * Math.sin(T * 7)})`; X.fillRect(0, 0, W, H); X.globalCompositeOperation = 'source-over';
+  NOTIFS.forEach(([t0, a1, b1, c1], i) => { if (!levantando || T < T_LEVANTA + 1.2) bolhaNotif(T, t0, i, a1, b1, c1) });
+  POS.tinta = [255, 200, 150, .07]; POS.vinheta = .55; POS.bloom = .28; POS.contraste = 1.05;
 } });
-cue(PA + .1, 'despertador'); cue(T_NOTIF - .1, 'notificacao'); musica(PA, LI('davi_demitido'), 'manha', .3);
-
-// ================= "Como assim? Trocado por um robô?" =================
-plano({ id: 'davi_demitido', a: LI('davi_demitido') - .2, b: LF('davi_demitido') + .4, trans: { tipo: 'corte', d: 0 }, leg: { y: 1340, alt: 560 }, desenha(T, tl) {
-  CAM.x = -40 + tl * 8; CAM.y = -520; CAM.z = 1.85; CAM.f = 1; CAM.ab = 20;
-  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#f2d9b8'; X.fillRect(0, 0, W, H); camada(.95, () => X.drawImage(quarto(T, 1), -1200, -1100));
-  camada(1, () => pessoa(DAVI_CASA, { x: -60, y: 40, s: 1, yaw: .1, t: T, ex: expEm(tl, [[0, 'surpresa'], [1.4, 'desespero']]), piscar: piscada(T, 4), boca: bocaFala(T, fon('davi_demitido')),
-    maos: [[70, -330], [-190, -620 + Math.sin(T * 9) * 14]], formaMaos: ['segura', 'aberta'], item: [() => { X.rotate(-.5); celular(6, -30, .5, 0, '', 1) }, null] }));
-  POS.tinta = [255, 230, 190, .06];
-} });
-musica(LI('davi_demitido') - .2, LF('davi_demitido') + .4, 'suspense', .3); cue(LI('davi_demitido'), 'whoosh');
+cue(QA, 'impacto_suave'); cue(PW('acorda', 0) - .3, 'despertador', { dur: 1.4 }); cue(PW('acorda', 0) - .2, 'vibracao', { dur: T_PEGA - PW('acorda', 0) + .3 });
+NOTIFS.forEach(([t0]) => cue(t0, 'notificacao')); cue(T_LE, 'tv_noticias', { dur: LI('davi_demitido') - T_LE }); cue(PWF('davi_demitido', 1) + .15, 'whoosh');
+musica(QA, PW('acorda', 14) - .1, 'silencio', 0); musica(PW('acorda', 14) - .1, LF('davi_demitido') + .4, 'suspense', .4);
 
 // ================= todos: montagem por profissão (palavra a palavra) =================
 const PT = LF('davi_demitido') + .4;
@@ -69,9 +96,9 @@ plano({ id: 'todos', a: PT, b: LF('todos') + .3, trans: { tipo: 'chicote', d: .3
   const w = [PW('todos', 5), PW('todos', 6), PW('todos', 7), PW('todos', 8), PW('todos', 9)].map(x => x - .08);
   const seg = T < w[0] ? 0 : T < w[1] ? 1 : T < w[2] ? 2 : T < w[3] ? 3 : T < w[4] ? 4 : 5, u = T - [PT, ...w][seg];
   X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#000'; X.fillRect(0, 0, W, H);
-  if (seg === 0) { CAM.x = -100 + tl * 60; CAM.y = -480; CAM.z = 1; rua(T, { p1: () => { andar(POVO[0], T, -700 + tl * 90, 1, .95); andar(POVO[1], T, 600 - tl * 80, -1, .95); andar(DAVI, T, -200 + tl * 70, 1, 1, 40, EXP.tristeza) } }) }
+  if (seg === 0) { CAM.x = -100 + tl * 60; CAM.y = -480; CAM.z = 1; rua(T, { p1: () => { andar(POVO[0], T, -700, 90, .95, 40, EXP.neutro, {}, PT); andar(POVO[1], T, 600, -80, .95, 40, EXP.neutro, {}, PT); andar(DAVI, T, -200, 70, 1, 40, EXP.tristeza, {}, PT) } }) }
   else if (seg === 1) { CAM.x = -300 + u * 900; CAM.y = 200; CAM.z = 1.4; CAM.f = 1.08; CAM.ab = 14; rua(T, { rua: () => rastro(dt => carroAutonomo(-500 + (u + dt) * 900, 470, 1, (u + dt) * 20, '#e8484a'), 3, .02) }) }
-  else if (seg === 2) { CAM.x = 0; CAM.y = -420; CAM.z = 1.2 + u * .05; CAM.ab = 10; X.setTransform(1, 0, 0, 1, 0, 0); camada(.95, () => X.drawImage(mercado(), -1200, -1100)); camada(1, () => { caixaMercado(80, 40, 1); robo(200, 40, .9, T, { dir: -1, bracos: [[110, -300 + Math.sin(T * 8) * 30], [-60, -220]] }); andar(POVO[2], T, -600 + u * 120, 1, .95) }) }
+  else if (seg === 2) { CAM.x = 0; CAM.y = -420; CAM.z = 1.2 + u * .05; CAM.ab = 10; X.setTransform(1, 0, 0, 1, 0, 0); camada(.95, () => X.drawImage(mercado(), -1200, -1100)); camada(1, () => { caixaMercado(80, 40, 1); robo(200, 40, .9, T, { dir: -1, bracos: [[110, -300 + Math.sin(T * 8) * 30], [-60, -220]] }); andar(POVO[2], T, -600, 120, .95, 40, EXP.neutro, {}, T - u) }) }
   else if (seg === 3) { CAM.x = 0; CAM.y = -420; CAM.z = 1.15 + u * .05; CAM.ab = 10; camada(.95, () => X.drawImage(consultorio(), -1200, -1100)); camada(1, () => { robo(-120, 40, .95, T, { dir: 1, bracos: [[120, -360], [-60, -220]] }); pessoa(POVO[3], { x: 420, y: 40, s: .95, yaw: .4, dir: -1, t: T, ex: EXP.surpresa, piscar: piscada(T, 5) }) }) }
   else { CAM.x = 0; CAM.y = -300; CAM.z = 1.3 + u * .06; CAM.ab = 14; X.setTransform(1, 0, 0, 1, 0, 0); camada(.95, () => X.drawImage(dataCenter(T), -1300, -1100)); camada(1, () => { notebook(-160, -60, 1.0, T); robo(300, 40, .8, T, { dir: -1, bracos: [[150, -250], [-60, -210]] }) }) ; X.setTransform(1, 0, 0, 1, 0, 0); camLayer(.95); X.translate(220, 0); luzesServidor(T); X.setTransform(1, 0, 0, 1, 0, 0) }
 } });
@@ -83,8 +110,8 @@ const PF = LF('todos') + .3;
 plano({ id: 'fmi', a: PF, b: LF('fmi') + .3, trans: { tipo: 'fusao', d: .4 }, desenha(T, tl) {
   const k40 = E.inOut(inv(PW('fmi', 10) - .2, PW('fmi', 13), T));
   CAM.x = lerp(-150, 150, tl / 7); CAM.y = -1000; CAM.z = .62; CAM.ab = 3;
-  rua(T, { p1: () => { for (let i = 0; i < 20; i++) { const C = POVO[i % 4], x = -1700 + i * 175 + ((T * (40 + 30 * hash(i)) * (i % 2 ? 1 : -1)) % 175); const acesa = hash(i * 7) < .4 && k40 > hash(i * 3) * .9;
-        if (acesa) { X.save(); X.globalAlpha = .55 * k40; ci(x, -260, 130, '#b98cff', 0); X.restore() } andar(C, T, x, i % 2 ? 1 : -1, .8, 40) } } });
+  rua(T, { p1: () => { for (let i = 0; i < 20; i++) { const C = POVO[i % 4], v = (40 + 30 * hash(i)) * (i % 2 ? 1 : -1), x0 = -1700 + i * 175 - v * PF, x = x0 + v * T; const acesa = hash(i * 7) < .4 && k40 > hash(i * 3) * .9;
+        if (acesa) { X.save(); X.globalAlpha = .55 * k40; ci(x, -260, 130, '#b98cff', 0); X.restore() } andar(C, T, x0, v, .8, 40) } } });
   titulo(T, PW('fmi', 10) - .2, this.b + .2, [[['~40%', '#ffb36b']], [['dos empregos podem ser afetados', '#ffffff']], [['(FMI, 2024)', '#cfc6e6']]], 380, 46);
 } });
 musica(PF, LF('fmi') + .3, 'tensao', .4); cue(PW('fmi', 10), 'brilho');
@@ -94,7 +121,7 @@ const PH = LF('fmi') + .3;
 plano({ id: 'hipotese', a: PH, b: LF('hipotese') + .55, trans: { tipo: 'corte', d: 0 }, desenha(T, tl) {
   const kall = E.out(inv(PW('hipotese', 4) - .2, PW('hipotese', 4) + .6, T));
   CAM.x = 0; CAM.y = lerp(-1000, -1150, tl / 5); CAM.z = lerp(.62, .55, tl / 5); CAM.ab = 3;
-  rua(T, { pal: palMix2(PALETAS.manha, PALETAS.tensao, kall * .6), p1: () => { for (let i = 0; i < 20; i++) { const x = -1700 + i * 175 + ((T * (40 + 30 * hash(i)) * (i % 2 ? 1 : -1)) % 175); X.save(); X.globalAlpha = .55 * kall; ci(x, -260, 130, '#b98cff', 0); X.restore(); andar(POVO[i % 4], T, x, i % 2 ? 1 : -1, .8, 40, kall > .5 ? EXP.surpresa : EXP.neutro) } } });
+  rua(T, { pal: palMix2(PALETAS.manha, PALETAS.tensao, kall * .6), p1: () => { for (let i = 0; i < 20; i++) { const v = (40 + 30 * hash(i)) * (i % 2 ? 1 : -1), x0 = -1700 + i * 175 - v * PF, x = x0 + v * T; X.save(); X.globalAlpha = .55 * kall; ci(x, -260, 130, '#b98cff', 0); X.restore(); andar(POVO[i % 4], T, x0, v, .8, 40, kall > .5 ? EXP.surpresa : EXP.neutro) } } });
   selo(T, PH + .1, this.b, 'HIPÓTESE: 100% dos empregos', '#ffe08a'); titulo(T, PW('hipotese', 7), this.b + .2, [['3 PERGUNTAS']], 760, 84, '#ffffff'); POS.tinta = PALETAS.tensao.tinta;
 } });
 cue(PW('hipotese', 4), 'impacto_suave'); cue(PW('hipotese', 7), 'riser', { dur: 1.2 }); musica(PH, LF('hipotese') + .55, 'suspense', .45);
@@ -120,7 +147,7 @@ plano({ id: 'renda', a: LI('renda') - .1, b: LF('renda') + .4, trans: { tipo: 'c
     for (const b of MR.moedas) { if (T < b.solto) continue; const [x, y, a] = MR.estado(b, T); moeda(x, y, a, 1) } });
   titulo(T, PW('renda', 5) - .1, this.b + .2, [[['RENDA BÁSICA', '#7fe0a8']]], 380, 64);
 } });
-cue(P1a, 'flash_som'); cue(PW('renda', 12), 'moedas', { dur: 3.5 }); musica(P1a, LF('renda') + .4, 'esperanca', .4);
+cue(P1a - .25, 'flash_som'); cue(PW('renda', 12), 'moedas', { dur: 3.5 }); musica(P1a, LI('renda') - .1, 'silencio', 0); musica(LI('renda') - .1, LF('renda') + .4, 'esperanca', .4);
 
 // ================= P2: quem seria rico — donos das máquinas, servidores, energia e terra =================
 const P2a = LF('renda') + .4;
@@ -139,7 +166,7 @@ plano({ id: 'donos', a: LI('donos') - .1, b: LF('donos') + .45, trans: { tipo: '
   else { CAM.x = -150 + u * 120; CAM.y = -300; CAM.z = .95; CAM.ab = 4; desenhaCeu(PALETAS.tarde, [300, 640, 90]); camada(.1, () => nuvens(T, 5, -1200, 500, 20, 1.3)); camada(1, () => { X.drawImage(fazenda(T), -1500, -1100); robo(100 + u * 60, 120, .7, T, { dir: 1, bracos: [[90, -150], [-60, -210]] }) }) }
   POS.tinta = PALETAS.tarde.tinta;
 } });
-cue(P2a, 'flash_som'); cue(PW('donos', 7), 'zumbido_servidor', { dur: 1.2 }); cue(PW('donos', 9), 'vento_suave', { dur: 1.4 }); musica(P2a, LF('donos') + .45, 'tensao', .4);
+cue(P2a - .25, 'flash_som'); cue(PW('donos', 7), 'zumbido_servidor', { dur: 1.2 }); cue(PW('donos', 9), 'vento_suave', { dur: 1.4 }); musica(P2a, LI('donos') - .1, 'silencio', 0); musica(LI('donos') - .1, LF('donos') + .45, 'tensao', .4);
 
 // ================= P3: quem não tem nada — contraste e chuva =================
 const P3a = LF('donos') + .45;
@@ -156,7 +183,7 @@ plano({ id: 'nada', a: LI('nada') - .1, b: LF('nada') + .55, trans: { tipo: 'cor
   if (split > 0) { X.setTransform(1, 0, 0, 1, 0, 0); X.save(); X.beginPath(); X.rect(W * (1 - split * .5), 0, W, H); X.clip(); desenhaCeu(PALETAS.tarde, [800, 500, 80]); X.translate(W * .78, 1500); torreVidro(0, 0, .9, 1500); X.restore(); line(W * (1 - split * .5), 0, W * (1 - split * .5), H, 8, '#ffffff') }
   POS.desat = .3; POS.vinheta = .5;
 } });
-cue(P3a, 'chuva', { dur: LF('nada') - P3a + .6 }); cue(PW('nada', 12), 'impacto_suave'); musica(P3a, LF('nada') + .55, 'suspense', .5);
+cue(P3a, 'chuva', { dur: LF('nada') - P3a + .6 }); cue(PW('nada', 12), 'impacto_suave'); musica(P3a, LI('nada') - .1, 'silencio', 0); musica(LI('nada') - .1, LF('nada') + .55, 'suspense', .5);
 
 // ================= virada: preços despencam, entregas por drone =================
 const PV = LF('nada') + .55;

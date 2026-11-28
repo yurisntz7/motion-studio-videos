@@ -164,39 +164,63 @@ function cabelo(C, phi, back, vento, t) {
   X.strokeStyle = C.cabeloL; X.lineWidth = 6; X.lineCap = 'round'; for (const p of pts.slice(2, 6)) { X.beginPath(); X.arc(p[0] - 5, p[1] - 10, 11, PI * 1.1, PI * 1.6); X.stroke() }
 }
 
-// ---------- corpo inteiro ----------
-// o: {x,y,s,dir,yaw(0 frente..1 perfil),costas,rot,inclina,bob,respira,yawCab,incCab,olhar,ex,boca,maos,formaMaos,pes,vento,item(i),piscar,t}
+// ---------- corpo inteiro (com física corporal) ----------
+// Os pés vivem no referencial do chão (y = 0 é o piso sob o personagem; valores > 0 descem, ex.: cama
+// mais baixa que a câmera; < 0 sobem, ex.: degrau). O quadril se move SOBRE os pés (o.pelve e o.bob);
+// o tronco gira no quadril (o.inclina + o.inclTronco) sem arrastar as pernas. As mãos podem ser dadas no
+// referencial do tronco (o.maos) ou presas a pontos do mundo (o.maosMundo), ex.: colchão, joelho, maçaneta.
+// o.estado: 'em_pe' | 'andando' | 'correndo' | 'sentado' | 'deitado' | 'agachado' | 'levantando' |
+// 'subindo' | 'voando' | 'caindo' | 'sonho' — usado pelo auditor de física corporal.
+// o.apoios: alturas de apoio extra no referencial local (ex.: {assento: -170} para cadeira/cama).
+const LEG = CORPO.coxa + CORPO.canela - 14;          // alcance útil da perna (quadril -> alvo do pé)
+REG.corpo = [];
 function pessoa(C, o) {
   const t = o.t || 0, yaw = cl(o.yaw || 0), back = !!o.costas, dir = o.dir || 1, s = o.s || 1, ex = o.ex || EXP.neutro;
   REG.personagens[C.nome] = REG.personagens[C.nome] || {}; REG.personagens[C.nome][C.pele + '|' + C.cabelo + '|' + C.iris] = 1;
+  const pv = o.pelve || [0, 0], hipXc = pv[0], hipY = CORPO.quad + (o.bob || 0) + pv[1];
+  const lean = (o.inclina || 0) + (o.inclTronco || 0), estado = o.estado || (o.rot ? 'voando' : 'em_pe');
   X.save(); X.translate(o.x, o.y);
-  if (!o.semSombra) sombraChao(0, 0, 105 * s, .3, o.alt || 0);
+  if (!o.semSombra) sombraChao(hipXc * s * dir, 0, 105 * s, .3, o.alt || 0);
   X.translate(0, -(o.alt || 0));
-  if (o.rot) { X.translate(0, -300 * s); X.rotate(o.rot); X.translate(0, 300 * s) }
-  X.scale(s * dir, s); X.translate(0, o.bob || 0);
+  if (o.rot) { X.translate(hipXc * s * dir, hipY * s); X.rotate(o.rot); X.translate(-hipXc * s * dir, -hipY * s) }
+  X.scale(s * dir, s);
   const br = Math.sin(t * TAU * .28) * (o.respira ?? 1);
-  X.translate(0, -CORPO.quad); X.rotate(o.inclina || 0); X.translate(0, CORPO.quad);
   const ombL = lerp(80, 16, yaw), quadL = lerp(54, 40, yaw), hipX = lerp(30, 8, yaw), vento = o.vento || 0;
-  // pernas (IK)
-  const pes = o.pes || [[hipX * 1.15, 0], [-hipX * 1.15, 0]];
-  const pernas = [0, 1].map(i => { const hx = i === 0 ? hipX : -hipX, f = pes[i]; return { c: ik(hx, CORPO.quad, f[0], f[1] - 14, CORPO.coxa, CORPO.canela, [yaw > .35 ? 1 : 0.05 * Math.sign(hx), yaw > .35 ? 0 : -.02]), f } });
+  // referencial do tronco: origem no quadril, girado por lean, coordenadas-padrão (quadril em y = CORPO.quad)
+  const cs_ = Math.cos(lean), sn_ = Math.sin(lean);
+  const paraTronco = ([x, y]) => { const dx = x - hipXc, dy = y - hipY; return [cs_ * dx + sn_ * dy, -sn_ * dx + cs_ * dy + CORPO.quad] };
+  const doTronco = ([x, y]) => { const dy = y - CORPO.quad; return [hipXc + cs_ * x - sn_ * dy, hipY + sn_ * x + cs_ * dy] };
+  const emTronco = f => { X.save(); X.translate(hipXc, hipY); X.rotate(lean); X.translate(0, -CORPO.quad); f(); X.restore() };
+  // pernas (IK no referencial do chão)
+  const pes = o.pes || [[hipXc + hipX * 1.15, 0], [hipXc - hipX * 1.15, 0]];
+  const quadris = [0, 1].map(i => doTronco([i === 0 ? hipX : -hipX, CORPO.quad]));
+  const pernas = [0, 1].map(i => { const [hx, hy] = quadris[i], f = pes[i]; const c = ik(hx, hy, f[0], f[1] - 14, CORPO.coxa, CORPO.canela, [yaw > .35 ? 1 : 0.05 * (i ? -1 : 1), yaw > .35 ? 0 : -.02]);
+    const gap = Math.hypot(c[2][0] - f[0], c[2][1] - (f[1] - 14)); const kx = c[1][0], ex_ = (c[0][0] + c[2][0]) / 2;
+    return { c, f, gap, joelhoFrente: yaw > .35 ? kx >= ex_ - 2 : true } });
+  // registro para o auditor (coordenadas do mundo da camada)
+  const W_ = ([x, y]) => [o.x + x * s * dir, o.y - (o.alt || 0) + y * s];
+  const com = doTronco([0, CORPO.quad - 170]);                  // centro de massa aproximado (tronco + cabeça)
+  REG.corpo.push({ nome: C.nome, estado, pes: pes.map(W_), gap: pernas.map(l => +(l.gap * s).toFixed(1)), contato: pes.map(f => f[1]),
+    apoios: o.apoios || {}, com: W_(com), quadril: W_([hipXc, hipY]), joelhos: pernas.map(l => l.joelhoFrente), rot: o.rot || 0, s });
   const perna = (L, longe) => {
     const sk = longe ? C.peleS : C.pele, cal = longe ? C.calcaS : C.calca;
     if (C.vestido) { limb(L.c, 34, longe ? C.peleS : C.pele, 5, 28) }
     else if (C.bermuda) { limb(L.c, 40, sk, 5, 32); const h = L.c[0], k = L.c[1]; limb([h, [lerp(h[0], k[0], 1.12), lerp(h[1], k[1], 1.12)]], 54, cal, 5) }
     else limb(L.c, 50, cal, 5, 44);
-    const f = L.f, len = lerp(62, 92, yaw), fw = lerp(0, 22, yaw); X.save(); X.translate(f[0] + fw, f[1] - 12);
+    const f = L.c[2], len = lerp(62, 92, yaw), fw = lerp(0, 22, yaw); X.save(); X.translate(f[0] + fw, f[1] + 2);
     if (C.calcado === 'chinelo') { rr(-len / 2 - 4, 2, len + 8, 12, 6, longe ? C.sapatoS : C.sapato, 4); el(lerp(0, len * .16, yaw), -6, len * .3, 12, sk, 4); X.beginPath(); X.moveTo(-len * .1, 4); X.lineTo(lerp(0, len * .2, yaw), -8); X.lineTo(len * .18, 4); X.lineWidth = 5; X.strokeStyle = longe ? C.sapatoS : C.sapato; X.stroke() }
     else if (C.calcado === 'bota') { rr(-len / 2, -34, len, 48, 14, longe ? C.sapatoS : C.sapato, 5); rr(-len / 2, 6, len, 10, 4, '#2a1d17', 4) }
+    else if (C.calcado === 'descalco') { el(lerp(0, len * .2, yaw), 4, len * .42, 13, sk, 4) }
     else { rr(-len / 2, -18, len, 32, 14, longe ? C.sapatoS : C.sapato, 5); if (C.calcado === 'tenis') rr(-len / 2, 4, len, 9, 4, '#ffffff', 4) }
     X.restore();
   };
-  // braços (IK) com mãos
+  // braços (IK no referencial do tronco); mãos presas ao mundo são convertidas
   const shX = lerp(ombL * .86, 6, yaw), shY = CORPO.omb + 6 - br * 2;
-  const maos = o.maos || [[shX + 14, -203], [-shX - 14, -203]], formas = o.formaMaos || ['relaxada', 'relaxada'];
+  const maosBase = o.maos || [[shX + 14, -203], [-shX - 14, -203]], formas = o.formaMaos || ['relaxada', 'relaxada'];
+  const maos = maosBase.map((m, i) => (o.maosMundo && o.maosMundo[i]) ? paraTronco(o.maosMundo[i]) : (m || [i ? -shX - 14 : shX + 14, -203]));
   const bracos = [0, 1].map(i => { const sx = i === 0 ? shX : -shX, h = maos[i]; return { c: ik(sx, shY, h[0], h[1], CORPO.braco, CORPO.antebraco, [yaw > .5 ? -.7 : (i === 0 ? .35 : -.35), yaw > .5 ? .1 : .05]), i } });
   const braco = (A, longe) => {
-    const c = A.c, cs = longe ? C.camisaS : C.camisa, sk = C.luva || (longe ? C.peleS : C.pele);
+    const c = A.c, cs = longe ? C.camisaS : C.camisa;
     const fl = vento * Math.sin(t * 15 + A.i) * 6;
     limb(c, 30, longe ? C.peleS : C.pele, 5, 24);
     if (C.mangaLonga) limb(c, 40, cs, 5, 32); else { const m = [lerp(c[0][0], c[1][0], .62), lerp(c[0][1], c[1][1], .62) + fl]; limb([c[0], m], 46, cs, 5) }
@@ -205,32 +229,30 @@ function pessoa(C, o) {
     if (o.item && o.item[A.i]) { X.save(); X.translate(c[2][0], c[2][1]); X.scale(dir, 1); o.item[A.i](); X.restore() }
   };
   const longeAntes = yaw > .3 && !back;
-  if (longeAntes) braco(bracos[1], true);
+  if (longeAntes) emTronco(() => braco(bracos[1], true));
   perna(pernas[1], yaw > .3); perna(pernas[0], false);
-  // tronco
-  const tronco = () => {
-    const sw = ombL * (1 + br * .012), hw = quadL; const y0 = CORPO.omb - 6 - br * 2.5, y1 = C.vestido ? CORPO.cint + 10 : CORPO.quad + 18;
-    X.moveTo(-sw + 18, y0); X.lineTo(sw - 18, y0); X.quadraticCurveTo(sw, y0, sw + 2, y0 + 26); X.lineTo(hw + 6, y1 - 14); X.quadraticCurveTo(hw + 6, y1, hw - 10, y1);
-    X.lineTo(-hw + 10, y1); X.quadraticCurveTo(-hw - 6, y1, -hw - 6, y1 - 14); X.lineTo(-sw - 2, y0 + 26); X.quadraticCurveTo(-sw, y0, -sw + 18, y0);
-  };
-  if (C.vestido) { // saia
-    const sk = () => { X.moveTo(-quadL - 4, CORPO.cint + 4); X.lineTo(quadL + 4, CORPO.cint + 4); X.lineTo(quadL + 30 + vento * 14, -150 + Math.sin(t * 12) * vento * 6); X.quadraticCurveTo(0, -136, -quadL - 30 + vento * 14, -150); X.closePath() };
-    shaded(sk, C.vestido, C.vestidoS, 12 * dir, 0, 5);
-    X.save(); X.beginPath(); sk(); X.clip(); for (let i = 0; i < 9; i++) ci(-60 + (i % 3) * 52 + (i > 2 ? 18 : 0), CORPO.cint + 40 + Math.floor(i / 3) * 40, 6, C.estampa, 0); X.restore();
-  } else { rr(-quadL, CORPO.quad - 26, quadL * 2, 46, 18, C.calca, 5) }
-  if (o.inclTronco) { X.translate(0, CORPO.quad); X.rotate(o.inclTronco); X.translate(0, -CORPO.quad) }
-  shaded(tronco, C.vestido ? C.camisa : C.camisa, C.camisaS, 14 * dir, 0, 5);
-  // dobras do tecido e vento na barra
-  if (!back && vento > .05) { X.strokeStyle = C.camisaS; X.lineWidth = 4; for (let i = 0; i < 3; i++) { const yy = -350 + i * 26; X.beginPath(); X.moveTo(-30 + Math.sin(t * 11 + i) * 6, yy); X.quadraticCurveTo(0, yy + 10, 34, yy - 4); X.stroke() } }
-  const cx = back ? 0 : Math.sin(yaw * PI / 2) * ombL * .5;
-  if (!back) { if (C.capuz) { el(cx, CORPO.omb + 4, 44, 16, C.gola, 5) } else { X.beginPath(); X.moveTo(cx - 30, CORPO.omb - 4); X.quadraticCurveTo(cx, CORPO.omb + 26, cx + 30, CORPO.omb - 4); X.lineWidth = 9; X.strokeStyle = C.gola; X.stroke(); X.lineWidth = 3; X.strokeStyle = OL; X.stroke() } }
-  // pescoço e cabeça
-  X.save(); X.translate(0, CORPO.pesc + 8); rr(-19, -30, 38, 40, 10, C.peleS, 4); X.restore();
-  X.save(); X.translate(0, CORPO.cab - br * 3); X.rotate(o.incCab || 0);
-  regRosto(0, 0, CORPO.R * 1.35, C.nome);
-  cabeca(C, { ...o, yaw, costas: back, dir }, ex, t); X.restore();
-  if (!longeAntes) braco(bracos[1], false);
-  braco(bracos[0], false);
+  emTronco(() => {
+    const tronco = () => {
+      const sw = ombL * (1 + br * .012), hw = quadL; const y0 = CORPO.omb - 6 - br * 2.5, y1 = C.vestido ? CORPO.cint + 10 : CORPO.quad + 18;
+      X.moveTo(-sw + 18, y0); X.lineTo(sw - 18, y0); X.quadraticCurveTo(sw, y0, sw + 2, y0 + 26); X.lineTo(hw + 6, y1 - 14); X.quadraticCurveTo(hw + 6, y1, hw - 10, y1);
+      X.lineTo(-hw + 10, y1); X.quadraticCurveTo(-hw - 6, y1, -hw - 6, y1 - 14); X.lineTo(-sw - 2, y0 + 26); X.quadraticCurveTo(-sw, y0, -sw + 18, y0);
+    };
+    if (C.vestido) {
+      const sk = () => { X.moveTo(-quadL - 4, CORPO.cint + 4); X.lineTo(quadL + 4, CORPO.cint + 4); X.lineTo(quadL + 30 + vento * 14, -150 + Math.sin(t * 12) * vento * 6); X.quadraticCurveTo(0, -136, -quadL - 30 + vento * 14, -150); X.closePath() };
+      shaded(sk, C.vestido, C.vestidoS, 12 * dir, 0, 5);
+      X.save(); X.beginPath(); sk(); X.clip(); for (let i = 0; i < 9; i++) ci(-60 + (i % 3) * 52 + (i > 2 ? 18 : 0), CORPO.cint + 40 + Math.floor(i / 3) * 40, 6, C.estampa, 0); X.restore();
+    } else { rr(-quadL, CORPO.quad - 26, quadL * 2, 46, 18, C.calca, 5) }
+    shaded(tronco, C.camisa, C.camisaS, 14 * dir, 0, 5);
+    if (!back && vento > .05) { X.strokeStyle = C.camisaS; X.lineWidth = 4; for (let i = 0; i < 3; i++) { const yy = -350 + i * 26; X.beginPath(); X.moveTo(-30 + Math.sin(t * 11 + i) * 6, yy); X.quadraticCurveTo(0, yy + 10, 34, yy - 4); X.stroke() } }
+    const cx = back ? 0 : Math.sin(yaw * PI / 2) * ombL * .5;
+    if (!back) { if (C.capuz) { el(cx, CORPO.omb + 4, 44, 16, C.gola, 5) } else { X.beginPath(); X.moveTo(cx - 30, CORPO.omb - 4); X.quadraticCurveTo(cx, CORPO.omb + 26, cx + 30, CORPO.omb - 4); X.lineWidth = 9; X.strokeStyle = C.gola; X.stroke(); X.lineWidth = 3; X.strokeStyle = OL; X.stroke() } }
+    X.save(); X.translate(0, CORPO.pesc + 8); rr(-19, -30, 38, 40, 10, C.peleS, 4); X.restore();
+    X.save(); X.translate(0, CORPO.cab - br * 3); X.rotate(o.incCab || 0);
+    regRosto(0, 0, CORPO.R * 1.35, C.nome);
+    cabeca(C, { ...o, yaw, costas: back, dir }, ex, t); X.restore();
+    if (!longeAntes) braco(bracos[1], false);
+    braco(bracos[0], false);
+  });
   X.restore();
 }
 // objetos de mão
