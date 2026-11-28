@@ -42,8 +42,8 @@ sílaba nasal sozinha, que o ouvinte confunde). Regra para os roteiros: evitar f
 uma sílaba só ("Um."); usar "Primeiro:" ou "Número um:".
 
 Naturalidade e "cara de cinema" não têm medida automática confiável aqui: os arquivos
-de comparação estão em `avaliar/resultados/` para ouvir. O ElevenLabs ainda soa mais
-humano; o Kokoro é claro e estável, com entonação mais "de locutor".
+de comparação estão em `avaliar/resultados/` para ouvir. A decisão sobre naturalidade
+(Kokoro × ElevenLabs) precisa de ouvido humano: só a clareza foi medida.
 
 ## Requisitos atendidos (medidos no h02)
 
