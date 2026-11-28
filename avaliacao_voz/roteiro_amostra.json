@@ -1,0 +1,26 @@
+{
+  "_sobre": "Roteiro único das amostras de voz (≈25 s). Todos os modelos leem exatamente estas falas, com as mesmas pausas.",
+  "linhas": [
+    {"id": "n1", "quem": "narrador", "emocao": "suspense", "pausa_depois": 0.5,
+     "texto": "Segunda-feira. Sete da manhã. O Davi acorda, pega o celular... e lê a mensagem."},
+    {"id": "n2", "quem": "narrador", "emocao": "grave", "pausa_depois": 0.6,
+     "texto": "A vaga dele agora é de uma inteligência artificial."},
+    {"id": "d1", "quem": "davi", "emocao": "surpresa", "pausa_depois": 0.5,
+     "texto": "Como assim? Trocado por um robô?"},
+    {"id": "n3", "quem": "narrador", "emocao": "tensao", "pausa_depois": 0.7,
+     "texto": "E não foi só ele. Motorista, caixa, médico, programador... Todo mundo. No mesmo dia."},
+    {"id": "n4", "quem": "narrador", "emocao": "intimo", "pausa_depois": 0.0,
+     "texto": "Agora pensa comigo: se ninguém mais trabalha... de onde vem o seu dinheiro?"}
+  ],
+  "direcao": {
+    "narrador": "Homem brasileiro adulto, voz grave e quente, narrador de documentário com suspense, ritmo pausado",
+    "davi": "Homem brasileiro jovem, uns vinte e cinco anos, surpreso e indignado"
+  },
+  "estilo_por_emocao": {
+    "suspense": "tom de suspense, devagar, quase sussurrando",
+    "grave": "tom sério e pesado, revelando algo chocante",
+    "surpresa": "chocado e indignado, falando rápido",
+    "tensao": "tensão crescente, ritmo acelerando",
+    "intimo": "conversando de perto com o espectador, curioso e provocador"
+  }
+}
