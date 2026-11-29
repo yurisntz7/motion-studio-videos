@@ -470,7 +470,7 @@ function cabeca(C, o = {}, ex = EXP.neutro, t = 0) {
   orelha(orelhaX, 12, 13, 19);
 
   if (yaw < .65 || back) {
-    const vis = back ? 1 : 1 - sm(cl(yaw / .65));
+    const vis = back ? 1 : 1 - sm(cl(yaw / .3));   // Claude: a orelha de trás some antes (aparecia como mancha fora do rosto em 3/4)
 
     X.save();
     X.globalAlpha *= vis;
@@ -539,10 +539,10 @@ function cabeca(C, o = {}, ex = EXP.neutro, t = 0) {
       lado: -1
     },
     {
-      x: vista(27, 46, 58),
+      x: vista(27, 50, 84),
       y: vista(-1, -3, -3),
-      rx: vista(18, 9, 2),
-      vis: 1 - sm(cl((yaw - .48) / .32)),
+      rx: vista(18, 10, 6),
+      vis: 1 - sm(cl((yaw - .6) / .07)),   // Claude: o olho de trás fica opaco e é escondido pelo contorno do rosto ao girar (antes ficava transparente, "fantasma")
       lado: 1
     }
   ];
@@ -557,6 +557,7 @@ function cabeca(C, o = {}, ex = EXP.neutro, t = 0) {
 
     X.save();
     X.globalAlpha *= p.vis;
+    if (i === 1 && !back) { X.beginPath(); contorno(); X.closePath(); X.clip() }   // Claude: o olho de trás nunca passa do contorno do rosto
 
     const ox = p.x;
     const oy = p.y;
@@ -713,9 +714,9 @@ function cabeca(C, o = {}, ex = EXP.neutro, t = 0) {
 
   // Nariz frontal e diagonal.
   // No perfil, o contorno já contém todo o nariz.
-  if (yaw < .88) {
+  if (yaw < .52) {
     const nx = vista(0, 34, 58);
-    const vis = 1 - sm(cl((yaw - .65) / .23));
+    const vis = 1 - sm(cl((yaw - .3) / .22));   // Claude: o nariz frontal some quando o nariz do contorno aparece (antes eram "dois narizes")
 
     X.save();
     X.globalAlpha *= vis;
