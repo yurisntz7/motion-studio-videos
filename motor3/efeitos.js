@@ -8,7 +8,8 @@ function rastro(f, n = 4, passo = .018) { for (let i = n; i >= 1; i--) { X.save(
 function calor(T, y0, y1, a = .25) { X.setTransform(1, 0, 0, 1, 0, 0); X.strokeStyle = `rgba(255,240,210,${a})`; X.lineWidth = 3; for (let i = 0; i < 30; i++) { const y = lerp(y0, y1, hash(i)); X.beginPath(); for (let x = 0; x <= W; x += 30) { const yy = y + Math.sin(x * .03 + T * 4 + i) * 6 - ((T * 60 + i * 37) % 200); x ? X.lineTo(x, yy) : X.moveTo(x, yy) } X.stroke() } }
 // moldura de "simulação pausada": bordas, ícone de pausa e linhas de varredura
 function interfacePausa(T, k) { if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = k; X.strokeStyle = 'rgba(255,255,255,.85)'; X.lineWidth = 6; const m = 70, L = 90;
-  for (const [x, y, sx, sy] of [[m, 300, 1, 1], [W - m, 300, -1, 1], [m, H - 520, 1, -1], [W - m, H - 520, -1, -1]]) { X.beginPath(); X.moveTo(x, y + sy * L); X.lineTo(x, y); X.lineTo(x + sx * L, y); X.stroke() }
+  const yT = HORIZ ? 110 : 300, yB = HORIZ ? H - 110 : H - 520;
+  for (const [x, y, sx, sy] of [[m, yT, 1, 1], [W - m, yT, -1, 1], [m, yB, 1, -1], [W - m, yB, -1, -1]]) { X.beginPath(); X.moveTo(x, y + sy * L); X.lineTo(x, y); X.lineTo(x + sx * L, y); X.stroke() }
   rr(W / 2 - 46, 330, 30, 90, 8, 'rgba(255,255,255,.9)', 0); rr(W / 2 + 16, 330, 30, 90, 8, 'rgba(255,255,255,.9)', 0);
   X.globalAlpha = k * .08; for (let y = (T * 120) % 8; y < H; y += 8) { X.fillStyle = '#fff'; X.fillRect(0, y, W, 2) } X.globalAlpha = 1 }
 function rebobinar(T, k) { if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = k * .5; for (let i = 0; i < 6; i++) { const y = ((hash(i) * H + T * 900) % H); X.fillStyle = 'rgba(255,255,255,.18)'; X.fillRect(0, y, W, 10 + hash(i + 3) * 30) } X.globalAlpha = k;
@@ -19,7 +20,7 @@ function titulo(T, a, b, linhas, y, tam = 64, cor = '#ffffff') { const k = inv(a
   linhas.forEach((l, i) => { const partes = (Array.isArray(l) ? l : [[l, cor]]).map(q => typeof q === 'string' ? [q, cor] : q); X.font = `${tam}px "Archivo Black"`; const ws = partes.map(p => X.measureText(p[0]).width), tw = ws.reduce((s, v) => s + v, 0); let x = W / 2 - tw / 2 + (1 - E.out(k)) * 30;
     partes.forEach((p, j) => { txt(p[0], x + ws[j] / 2, y + i * tam * 1.15, tam, p[1], { lw: 12, stroke: 'rgba(15,10,25,.85)' }); x += ws[j] }) }); X.globalAlpha = 1 }
 // selo pequeno (hipótese, local) no canto superior esquerdo, dentro da área segura
-function selo(T, a, b, texto, cor = '#ffffff', fundo = 'rgba(20,14,34,.72)') { const k = inv(a, a + .3, T) * (1 - inv(b - .3, b, T)); if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = k; X.font = '34px "Archivo Black"'; const w = X.measureText(texto).width + 60; rr(80, 300, w, 70, 20, fundo, 0); txt(texto, 80 + w / 2, 337, 34, cor); X.globalAlpha = 1 }
+function selo(T, a, b, texto, cor = '#ffffff', fundo = 'rgba(20,14,34,.72)') { const k = inv(a, a + .3, T) * (1 - inv(b - .3, b, T)); if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = k; X.font = '34px "Archivo Black"'; const w = X.measureText(texto).width + 60; const sx = HORIZ ? SEGURA.x0 : 80, sy = HORIZ ? SEGURA.y0 : 300; rr(sx, sy, w, 70, 20, fundo, 0); txt(texto, sx + w / 2, sy + 37, 34, cor); X.globalAlpha = 1 }
 
 // Notificações de celular na tela: texto medido (encolhe e corta com "…" se precisar), cartões que nunca se
 // sobrepõem (posição fixa por índice), entrada progressiva e registro em REG.areas (a legenda desvia delas).

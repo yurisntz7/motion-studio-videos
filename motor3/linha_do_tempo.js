@@ -7,7 +7,7 @@ const LI = id => LT(id).ini, LF = id => LT(id).fim;
 const PW = (id, k) => { const li = TEMPOS.linhas.indexOf(LT(id)); const ws = TEMPOS.palavras.filter(p => p.linha === li); return ws[Math.min(k, ws.length - 1)].ini };
 const PWF = (id, k) => { const li = TEMPOS.linhas.indexOf(LT(id)); const ws = TEMPOS.palavras.filter(p => p.linha === li); return ws[Math.min(k, ws.length - 1)].fim };
 const PLANOS = [], CUES = [], MUSICA = [], PAUSAS = [];
-function plano(p) { PLANOS.push(Object.assign({ leg: { y: 1300, alt: 560 }, trans: null }, p)); return p }
+function plano(p) { PLANOS.push(Object.assign({ leg: { ...LEG_PADRAO }, trans: null }, p)); return p }
 function cue(t, tipo, p = {}) { CUES.push({ t: +t.toFixed(3), tipo, ...p }) }
 function musica(a, b, clima, intens = .5) { MUSICA.push({ a: +a.toFixed(3), b: +b.toFixed(3), clima, intens }) }
 const _ta = tela(W, H);

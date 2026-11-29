@@ -2,7 +2,7 @@
 """Motion Studio IA — renderizador determinístico.
 
 Abre um episódio em HTML que expõe window.STUDIO.renderAt(t, opcoes), calcula cada
-quadro pelo tempo exato t = inicio + n / fps, e codifica em MP4 (H.264, 1080x1920).
+quadro pelo tempo exato t = inicio + n / fps, e codifica em MP4 (H.264; 1080x1920 ou 1920x1080, conforme o canvas do episódio).
 Não usa requestAnimationFrame: o quadro n sempre sai igual, em qualquer máquina.
 
 Exemplos:

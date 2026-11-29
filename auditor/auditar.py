@@ -34,7 +34,7 @@ def t_ffprobe(mp4):
     r = json.loads(sh('ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', str(mp4)).stdout)
     v = next(s for s in r['streams'] if s['codec_type'] == 'video'); a = next(s for s in r['streams'] if s['codec_type'] == 'audio')
     dv, da = float(v['duration']), float(a['duration']); nb = int(v.get('nb_frames', 0))
-    return [item('resolução nativa 1080x1920', v['width'] == 1080 and v['height'] == 1920, f"{v['width']}x{v['height']}", '1080x1920'),
+    return [item('resolução nativa (1080x1920 vertical ou 1920x1080 horizontal)', (v['width'], v['height']) in ((1080, 1920), (1920, 1080)), f"{v['width']}x{v['height']}", '1080x1920 ou 1920x1080'),
             item('60 FPS reais (r e avg)', v['r_frame_rate'] == '60/1' and v['avg_frame_rate'] == '60/1', f"{v['r_frame_rate']} / {v['avg_frame_rate']}", '60/1'),
             item('codecs H.264 + AAC', v['codec_name'] == 'h264' and a['codec_name'] == 'aac', f"{v['codec_name']} + {a['codec_name']}", 'h264 + aac'),
             item('quadros = duração × 60', abs(nb - round(dv * 60)) <= 1, f'{nb} quadros / {dv:.3f} s', '±1 quadro'),
@@ -136,7 +136,7 @@ def t_legendas(html, tempos):
     ident = {k: len(v) for k, v in pers.items()}
     return [item('legenda = texto narrado, palavra por palavra', texto_ok, f'{len(words)} palavras', 'igual ao roteiro'),
             item('sincronia legenda x fala', dev <= .01, f'desvio máximo {dev * 1000:.1f} ms', '≤ 10 ms'),
-            item('legendas dentro da área segura (Reels/TikTok/Shorts)', not fora, {'amostras': len(lay), 'fora': fora[:5]}, 'x 90–900, y 260–1480'),
+            item('legendas dentro da área segura (Reels/TikTok/Shorts)', not fora, {'amostras': len(lay), 'fora': fora[:5]}, 'área segura do formato (vertical: x 90–900, y 260–1480; horizontal: x 160–1760, y 90–990)'),
             item('legenda não cobre rosto', not cobre, cobre[:5] or 'nenhum', 'nenhum rosto coberto'),
             item('consistência visual dos personagens', all(v == 1 for v in ident.values()), ident, '1 identidade (pele/cabelo/olhos) por personagem em todos os planos'),
             item('página do episódio sem erros', not erros, erros[:3] or 'sem erros', 'nenhum')]

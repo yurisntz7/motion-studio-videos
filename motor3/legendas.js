@@ -3,7 +3,8 @@
 // Área segura para Reels/TikTok/Shorts: x entre 90 e 900 (botões à direita), y entre 260 e 1480
 // (topo com perfil/abas e rodapé com legenda/música da plataforma). Fonte grossa, caixa clara com
 // contorno, destaque só na palavra falada e cor apenas em palavras-chave escolhidas.
-const SEGURA = { x0: 90, x1: 900, y0: 260, y1: 1480 };
+const SEGURA = HORIZ ? { x0: 160, x1: 1760, y0: 90, y1: 990 } : { x0: 90, x1: 900, y0: 260, y1: 1480 };   // 16:9: margens de título/ação do YouTube
+const LEG_PADRAO = HORIZ ? { y: 900, alt: 170 } : { y: 1300, alt: 560 };
 let PAL_LEG = [], BLOCOS = [], CHAVES = {};
 function prepararLegendas(tempos, chaves = {}) {
   PAL_LEG = tempos.palavras.map(p => ({ w: p.texto, s: p.ini, e: p.fim, li: p.linha, brk: /[.,:?!…]$/.test(p.texto) }));
@@ -14,7 +15,7 @@ function prepararLegendas(tempos, chaves = {}) {
 const chaveDe = w => w.toLowerCase().replace(/[.,:?!…]/g, '');
 let LEG_CAIXA = null;
 // y preferido; se a caixa cobrir um rosto registrado neste quadro, troca para a posição alternativa
-function legenda(T, yPref = 1300, yAlt = 560) {
+function legenda(T, yPref = LEG_PADRAO.y, yAlt = LEG_PADRAO.alt) {
   LEG_CAIXA = null; const bl = BLOCOS.find(b => T >= b.a && T < b.b); if (!bl) return;
   X.setTransform(1, 0, 0, 1, 0, 0); const tam = 66, esp = 26; X.font = `${tam}px "Archivo Black"`;
   const ws = bl.ix.map(i => PAL_LEG[i].w), wd = ws.map(w => X.measureText(w).width), tot = wd.reduce((a, b) => a + b, 0) + esp * (ws.length - 1);

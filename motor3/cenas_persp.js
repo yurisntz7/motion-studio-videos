@@ -4,8 +4,8 @@
 // Dependem de perspectiva.js, moveis_persp.js (C7.1), moveis_persp_c72.js (C7.2) e cenarios2.js.
 
 // C8.1: áreas reservadas declaradas ANTES do desenho (mesmo formato de REG.areas). A legenda fica em y≈1300 (±56).
-const AREA_LEG = (y = 1300) => ({ x0: 90, y0: y - 60, x1: 990, y1: y + 60 });
-const AREA_TIT = (a, b, y, tam, linhas = 1) => ({ a, b, x0: 120, y0: y - tam * .6, x1: 960, y1: y + tam * .6 + (linhas - 1) * tam * 1.15 });
+const AREA_LEG = (y = LEG_PADRAO.y) => HORIZ ? { x0: SEGURA.x0, y0: y - 60, x1: SEGURA.x1, y1: y + 60 } : { x0: 90, y0: y - 60, x1: 990, y1: y + 60 };
+const AREA_TIT = (a, b, y, tam, linhas = 1) => ({ a, b, x0: HORIZ ? SEGURA.x0 : 120, y0: y - tam * .6, x1: HORIZ ? SEGURA.x1 : 960, y1: y + tam * .6 + (linhas - 1) * tam * 1.15 });
 
 // ================= QUARTO ÚNICO (C7.1): o mesmo ambiente nos planos quarto, real e davi_fim =================
 // Mundo do quarto: x para a direita, y para baixo (piso y = 0), z = profundidade. A frente da cama, do criado-mudo,

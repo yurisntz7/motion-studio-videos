@@ -1,7 +1,9 @@
 // ===== Motor Cinematográfico V3 — núcleo =====
-// Canvas 2D nativo 1080x1920. Tudo é função do tempo t (determinístico): o quadro n
+// Canvas 2D nativo, vertical 1080x1920 (padrão) ou horizontal 1920x1080 (window.FORMATO, injetado pelo montar.py).
+// Tudo é função do tempo t (determinístico): o quadro n
 // sempre sai igual em qualquer processo de render.
-const W = 1080, H = 1920;
+const FORMATO = (typeof window !== 'undefined' && window.FORMATO) || { w: 1080, h: 1920 };
+const W = FORMATO.w, H = FORMATO.h, HORIZ = W > H;   // HORIZ: 16:9 (YouTube longo)
 const CV = document.getElementById('c'), G0 = CV.getContext('2d');
 let X = G0;
 const PI = Math.PI, TAU = PI * 2;
