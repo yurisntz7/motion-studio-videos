@@ -40,6 +40,11 @@ EXP.preocupado = { brow: .95, browY: -5, lid: .91, pup: .94, sorri: -.85, boca: 
 EXP.medo = { brow: 1.1, browY: -10, lid: 1.09, pup: .74, sorri: 0, boca: 'o', abre: .38, rubor: 0, suor: .45 };
 EXP.desespero = { brow: 1.2, browY: -13, lid: 1.10, pup: .72, sorri: 0, boca: 'o', abre: .98, rubor: .10, suor: .6, lagrima: 1 };
 EXP.tristeza = { brow: 1.05, browY: -3, lid: .72, pup: 1.02, sorri: -.90, boca: 'fechada', abre: 0, rubor: .08 };
+// C5 — ajustes de expressão (ChatGPT, etapa 6)
+Object.assign(EXP.susto, { boca: 'o', abre: .95, sorri: 0, brow: 1.15, browY: -19, lid: 1.25, pup: .62 });
+Object.assign(EXP.choque, { boca: 'tensa', abre: .38, sorri: -.9, brow: 1.18, browY: -12, lid: 1.17, pup: .68, tensao: .85, larguraTensa: .82, dentes: .12 });
+Object.assign(EXP.medo, { boca: 'tensa', abre: .22, sorri: -1, brow: 1.1, browY: -10, lid: 1.09, pup: .74, tensao: 1, larguraTensa: 1, dentes: .75, suor: .45 });
+Object.assign(EXP.desespero, { boca: 'tensa', abre: .93, sorri: -1, brow: 1.2, browY: -13, lid: 1.10, pup: .72, tensao: .9, larguraTensa: .95, dentes: .35, suor: .6, lagrima: 1 });
 
 function mixExp(a, b, k) { const r = {}; for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) { const va = a[key] ?? (typeof b[key] === 'number' ? 0 : b[key]), vb = b[key] ?? (typeof a[key] === 'number' ? 0 : a[key]); r[key] = typeof va === 'number' ? lerp(va, vb, k) : (k < .5 ? va : vb) } return r }
 // sequência de expressões no tempo: [[t, 'nome'], ...] com transição de 0,25 s
@@ -97,6 +102,53 @@ function mao(x, y, ang, forma, cor, s = 1) {
   if (m.dobra > .6) { dedos(); el(4, 0, 18, 16, cor, 3.5); pol() } else { el(4, 0, 18, 16, cor, 3.5); dedos(); pol() }
   X.restore();
 }
+// C5 — boca tensa escrita pelo ChatGPT (etapa 6); integrada pelo Claude sem alterações.
+function desenharBocaTensa(C, yaw, ex, mx, my) {
+  const abertura = cl(ex.abre ?? .35);
+  const tensao = cl(ex.tensao ?? .8);
+  const largura = cl(ex.larguraTensa ?? .85, .45, 1.1);
+  const dentes = cl(ex.dentes ?? .2);
+  const perspectiva = yaw <= .5 ? lerp(1, .78, yaw * 2) : lerp(.78, .48, (yaw - .5) * 2);
+  const mw = (10 + largura * 13) * perspectiva;
+  const mh = 2.5 + abertura * 15;
+  const queda = 3 + tensao * 6;
+  const assimetria = (ex.assim || 0) * 1.8;
+  const esquerda = mx - mw;
+  const direita = mx + mw;
+  X.save();
+  X.lineCap = 'round';
+  X.lineJoin = 'round';
+  function formaTensa() {
+    X.moveTo(esquerda, my + queda + assimetria);
+    X.bezierCurveTo(mx - mw * .68, my - 2, mx + mw * .52, my - 4, direita, my + queda - assimetria);
+    X.quadraticCurveTo(direita - mw * .12, my + queda + mh * .4, mx + mw * .63, my + mh);
+    X.bezierCurveTo(mx + mw * .23, my + mh * .73, mx - mw * .31, my + mh * .76, mx - mw * .66, my + mh);
+    X.quadraticCurveTo(esquerda + mw * .10, my + queda + mh * .42, esquerda, my + queda + assimetria);
+    X.closePath();
+  }
+  X.beginPath(); formaTensa(); X.fillStyle = '#43202c'; X.fill();
+  X.save(); X.beginPath(); formaTensa(); X.clip();
+  if (dentes > .05) {
+    const alturaDentes = 2 + dentes * 4;
+    X.beginPath(); X.moveTo(esquerda, my - 5); X.lineTo(direita, my - 5); X.lineTo(direita, my + queda + alturaDentes);
+    X.quadraticCurveTo(mx, my + alturaDentes - 1, esquerda, my + queda + alturaDentes); X.closePath(); X.fillStyle = '#f5eee8'; X.fill();
+  }
+  if (abertura > .55) { el(mx, my + mh * .87, mw * .37, mh * .23, '#b95e72', 0) }
+  if (dentes > .55 && abertura < .45) {
+    X.beginPath(); X.moveTo(esquerda, my + mh + 2); X.quadraticCurveTo(mx, my + mh - 2, direita, my + mh + 2); X.lineTo(direita, my + mh + 8); X.lineTo(esquerda, my + mh + 8); X.closePath(); X.fillStyle = '#f5eee8'; X.fill();
+  }
+  X.restore();
+  X.beginPath(); formaTensa(); X.strokeStyle = OL; X.lineWidth = 3; X.stroke();
+  const corTensao = C.peleS || shade(C.pele, -.18);
+  if (tensao > .5) {
+    X.save(); X.globalAlpha *= tensao * .65;
+    X.beginPath(); X.moveTo(esquerda - 3, my + queda - 2); X.quadraticCurveTo(esquerda - 5, my + queda + 2, esquerda - 2, my + queda + 6); X.strokeStyle = corTensao; X.lineWidth = 2.2; X.stroke();
+    if (yaw < .65) { X.beginPath(); X.moveTo(direita + 2, my + queda - 2); X.quadraticCurveTo(direita + 4, my + queda + 2, direita + 1, my + queda + 6); X.strokeStyle = corTensao; X.lineWidth = 2.2; X.stroke() }
+    X.restore();
+  }
+  X.restore();
+}
+
 // ---------- cabeça ----------
 // C1 — escrita pelo ChatGPT (etapa 3, desenvolvimento compartilhado); integrada pelo Claude sem alterações.
 function cabeca(C, o = {}, ex = EXP.neutro, t = 0) {
@@ -540,7 +592,9 @@ function cabeca(C, o = {}, ex = EXP.neutro, t = 0) {
     1
   );
 
-  if (abertura < .055) {
+  if (!o.boca && ex.boca === 'tensa') {
+    desenharBocaTensa(C, yaw, ex, mx, my);
+  } else if (abertura < .055) {
     traço(OL, 3.5, () => {
       X.moveTo(
         mx - mw,
