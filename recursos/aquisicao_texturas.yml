@@ -1,0 +1,46 @@
+# Workflow de aquisição de texturas (PREPARADO, NÃO ATIVO).
+# Para ativar (somente com autorização do Yuri): copiar para .github/workflows/ na branch padrão e rodar manualmente
+# em Actions → "Aquisição de texturas" → Run workflow. Ele baixa, confere, converte para 2:1, grava o manifesto
+# (fonte, licença, crédito, sha256) e envia para a branch `recursos`. Conferir as URLs nas páginas oficiais antes.
+name: Aquisição de texturas
+on:
+  workflow_dispatch:
+    inputs:
+      url_terra:
+        description: "URL do arquivo Blue Marble Next Generation (conferir em science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/)"
+        required: true
+        default: "https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73909/world.topo.bathy.200412.3x5400x2700.jpg"
+      url_lua:
+        description: "URL do mapa de cor do CGI Moon Kit (conferir em svs.gsfc.nasa.gov/4720/)"
+        required: true
+        default: "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_2k.tif"
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: expansao }
+      - name: Baixar e converter
+        run: |
+          set -e
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick >/dev/null
+          mkdir -p r
+          curl -fL --retry 3 -o r/terra_orig "${{ inputs.url_terra }}"
+          curl -fL --retry 3 -o r/lua_orig "${{ inputs.url_lua }}"
+          convert r/terra_orig -resize 4096x2048! -quality 92 r/terra_bmng_4096.jpg
+          convert r/lua_orig -resize 2048x1024! -quality 92 r/lua_cgimoonkit_2048.jpg
+          python3 - <<'PY'
+          import hashlib, json, os
+          def h(p): return hashlib.sha256(open(p,'rb').read()).hexdigest()
+          m = {"terra_bmng_4096.jpg": {"fonte": os.environ["URL_T"], "credito": "NASA Earth Observatory — Blue Marble Next Generation (Reto Stöckli)", "licenca": "NASA media usage guidelines (sem copyright; crédito; sem endosso)", "sha256_original": h("r/terra_orig"), "sha256": h("r/terra_bmng_4096.jpg")},
+               "lua_cgimoonkit_2048.jpg": {"fonte": os.environ["URL_L"], "credito": "NASA's Scientific Visualization Studio — CGI Moon Kit (dados LRO/LROC)", "licenca": "NASA media usage guidelines (sem copyright; crédito; sem endosso)", "sha256_original": h("r/lua_orig"), "sha256": h("r/lua_cgimoonkit_2048.jpg")}}
+          json.dump(m, open("r/manifesto.json", "w"), ensure_ascii=False, indent=1)
+          PY
+        env: { URL_T: "${{ inputs.url_terra }}", URL_L: "${{ inputs.url_lua }}" }
+      - name: Enviar para a branch recursos
+        run: |
+          cd r && rm -f terra_orig lua_orig && git init -q && git checkout -q -b recursos && git add . \
+          && git -c user.name=actions -c user.email=actions@github.com commit -qm "Texturas NASA (manifesto com fonte, licença e sha256)" \
+          && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" recursos
