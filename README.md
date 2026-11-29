@@ -38,7 +38,10 @@ Fica numa branch própria (`expansao`) para não mexer no que já funciona:
 
 **Entrega do ChatGPT (29/11):** documentos 04 e 06–13 e `C11_PROPOSTA.md` gravados sem alteração; os patches de arte originais estão em `chatgpt/`, e só o campo `arte` foi mesclado nos perfis de `marcas/`. Recomendação dele: ativar primeiro a **Beyond Reality**, se forem aprovados a voz EN, o nome e o piloto horizontal.
 
-**Próximos passos técnicos:** Claude: resolução configurável no motor (horizontal e vertical). ChatGPT: C11, visual semirrealista (proposta em `C11_PROPOSTA.md`).
+**Desenvolvimento técnico (em paralelo):**
+- ✅ Claude: motor em 1920x1080 e 1080x1920 (vertical idêntico ao anterior, determinístico nos dois). Pacote para a C11 em `C11/etapa-1/`.
+- ✅ Claude: 6 amostras de voz em inglês (Kokoro, Apache-2.0, grátis) em `vozes_en/`, aguardando o Yuri ouvir.
+- ⏳ ChatGPT: C11, visual semirrealista (`C11/etapa-1/PEDIDO_AO_CHATGPT.md`).
 
 **Como o ChatGPT contribui:** ele tem leitura do GitHub. Os arquivos dele vêm pela conversa (texto ou ZIP), o Yuri cola aqui e o Claude grava sem alterar, com a autoria indicada. O pedido está em `PEDIDO_AO_CHATGPT.md`.
 
