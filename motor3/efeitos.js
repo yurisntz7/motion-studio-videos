@@ -14,8 +14,9 @@ function interfacePausa(T, k) { if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0
 function rebobinar(T, k) { if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = k * .5; for (let i = 0; i < 6; i++) { const y = ((hash(i) * H + T * 900) % H); X.fillStyle = 'rgba(255,255,255,.18)'; X.fillRect(0, y, W, 10 + hash(i + 3) * 30) } X.globalAlpha = k;
   poly([[W / 2 + 40, 360], [W / 2 - 20, 400], [W / 2 + 40, 440]], 'rgba(255,255,255,.9)', 0); poly([[W / 2 - 20, 360], [W / 2 - 80, 400], [W / 2 - 20, 440]], 'rgba(255,255,255,.9)', 0); X.globalAlpha = 1 }
 // cartão de texto cinematográfico (títulos curtos, não diagramas)
+// linhas: 'TEXTO', ['TEXTO'] ou [['parte', cor], ...] (antes ['TEXTO'] desenhava só a 1ª letra: "A" de "A VIRADA")
 function titulo(T, a, b, linhas, y, tam = 64, cor = '#ffffff') { const k = inv(a, a + .35, T) * (1 - inv(b - .35, b, T)); if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = k;
-  linhas.forEach((l, i) => { const partes = Array.isArray(l) ? l : [[l, cor]]; X.font = `${tam}px "Archivo Black"`; const ws = partes.map(p => X.measureText(p[0]).width), tw = ws.reduce((s, v) => s + v, 0); let x = W / 2 - tw / 2 + (1 - E.out(k)) * 30;
+  linhas.forEach((l, i) => { const partes = (Array.isArray(l) ? l : [[l, cor]]).map(q => typeof q === 'string' ? [q, cor] : q); X.font = `${tam}px "Archivo Black"`; const ws = partes.map(p => X.measureText(p[0]).width), tw = ws.reduce((s, v) => s + v, 0); let x = W / 2 - tw / 2 + (1 - E.out(k)) * 30;
     partes.forEach((p, j) => { txt(p[0], x + ws[j] / 2, y + i * tam * 1.15, tam, p[1], { lw: 12, stroke: 'rgba(15,10,25,.85)' }); x += ws[j] }) }); X.globalAlpha = 1 }
 // selo pequeno (hipótese, local) no canto superior esquerdo, dentro da área segura
 function selo(T, a, b, texto, cor = '#ffffff', fundo = 'rgba(20,14,34,.72)') { const k = inv(a, a + .3, T) * (1 - inv(b - .3, b, T)); if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = k; X.font = '34px "Archivo Black"'; const w = X.measureText(texto).width + 60; rr(80, 300, w, 70, 20, fundo, 0); txt(texto, 80 + w / 2, 337, 34, cor); X.globalAlpha = 1 }

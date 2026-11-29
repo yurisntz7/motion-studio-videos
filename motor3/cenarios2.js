@@ -85,7 +85,12 @@ function painelSolar(x, y, s) { X.save(); X.translate(x, y); X.scale(s, s); poly
 function torreVidro(x, y, s, h = 1400) { X.save(); X.translate(x, y); X.scale(s, s); const g = X.createLinearGradient(-200, 0, 200, 0); g.addColorStop(0, '#3a6ea8'); g.addColorStop(.5, '#9fd3ff'); g.addColorStop(1, '#2b5588'); rr(-200, -h, 400, h, 6, g, 5); for (let yy = -h + 30; yy < 0; yy += 50) line(-200, yy, 200, yy, 2, 'rgba(255,255,255,.35)'); for (let xx = -150; xx < 200; xx += 100) line(xx, -h, xx, 0, 2, 'rgba(255,255,255,.25)'); X.restore() }
 // ---------- praça (tempo livre) ----------
 function cavalete(x, y, s, cor) { X.save(); X.translate(x, y); X.scale(s, s); line(-60, 0, 0, -300, 8, '#8a5a3a'); line(60, 0, 0, -300, 8, '#8a5a3a'); rr(-90, -280, 180, 140, 6, '#ffffff', 4); ci(-30, -220, 30, cor, 0); poly([[-70, -160], [0, -230], [70, -160]], '#36a46a', 0); X.restore() }
-function violao(s = 1) { X.save(); X.scale(s, s); el(0, 0, 50, 40, '#c87a3a', 4); el(0, -50, 38, 32, '#c87a3a', 4); ci(0, -10, 14, '#3a2414', 0); rr(-8, -200, 16, 150, 4, '#5a3a24', 3); X.restore() }
+function violao(s = 1) { X.save(); X.scale(s, s);   // corpo em oito com cintura, boca com roseta, cavalete, braço com trastes, mão com tarraxas e cordas
+  X.beginPath(); X.moveTo(0, 46); X.bezierCurveTo(-62, 46, -64, -6, -30, -18); X.bezierCurveTo(-46, -40, -40, -86, 0, -86); X.bezierCurveTo(40, -86, 46, -40, 30, -18); X.bezierCurveTo(64, -6, 62, 46, 0, 46); X.closePath(); fs('#d58a45', 4);
+  X.save(); X.globalAlpha *= .35; el(-14, 14, 22, 18, '#f2b878', 0); X.restore(); ci(0, -22, 15, '#3a2414', 3); X.beginPath(); X.arc(0, -22, 20, 0, TAU); X.strokeStyle = '#8a5428'; X.lineWidth = 2.5; X.stroke();
+  rr(-16, 14, 32, 8, 3, '#3a2414', 2); rr(-7, -210, 14, 176, 3, '#5a3a24', 3); for (let k = 0; k < 7; k++) line(-7, -194 + k * 22, 7, -194 + k * 22, 1.5, '#c9c3cf');
+  rr(-11, -244, 22, 38, 5, '#3a2414', 3); for (const k of [-1, 1]) for (let m = 0; m < 3; m++) ci(k * 14, -238 + m * 11, 3, '#c9c3cf', 1);
+  X.globalAlpha *= .8; for (const k of [-4, -1.5, 1.5, 4]) line(k, -206, k, 18, 1, '#f4efe6'); X.restore() }
 // fábrica vista de fora (telhado em serra, chaminés, braço robótico no letreiro)
 function fabricaFora(x, y, s, T) { X.save(); X.translate(x, y); X.scale(s, s);
   shaded(() => X.rect(-420, -360, 840, 360), '#c9d3df', '#9aa6b2', -20, 0, 5);
