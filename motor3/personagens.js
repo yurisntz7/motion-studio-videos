@@ -78,7 +78,8 @@ const MAOS = {
   punho:    { dedos: [[.55, -.3], [.6, -.1], [.6, .1], [.55, .3]], dobra: 1, pol: [.5, -.6] },
   aponta:   { dedos: [[1.35, -.08], [.55, .05], [.52, .2], [.5, .35]], dobra: .9, pol: [.6, -.8] },
   segura:   { dedos: [[.8, -.25], [.85, -.05], [.82, .15], [.75, .32]], dobra: .75, pol: [.75, -.9] },
-  joinha:   { dedos: [[.55, -.2], [.58, 0], [.56, .18], [.52, .34]], dobra: 1, pol: [1.2, -1.75] }
+  joinha:   { dedos: [[.55, -.2], [.58, 0], [.56, .18], [.52, .34]], dobra: 1, pol: [1.2, -1.75] },
+  celular:  { dedos: [[.7, -.15], [.74, .05], [.72, .22], [.66, .38]], dobra: .85, pol: [.95, -1.45] }
 };
 function mao(x, y, ang, forma, cor, s = 1) {
   const m = MAOS[forma] || MAOS.relaxada; X.save(); X.translate(x, y); X.rotate(ang); X.scale(s, s);
@@ -130,17 +131,23 @@ function cabeca(C, o, ex, t) {
   X.restore();
   if (C.oculos) { for (const th of [-.39, .39]) { const q = feat(th); if (q.v > .1) { X.beginPath(); X.ellipse(q.x, 2, 27 * q.f, 25, 0, 0, TAU); X.lineWidth = 4.5; X.strokeStyle = '#3a2f44'; X.stroke() } } }
   // nariz
-  { const p = feat(0); if (Math.abs(Math.sin(phi)) > .5) { el(p.x + Math.sign(Math.sin(phi)) * 10, 22, 12, 12, C.pele, 4) } else { X.beginPath(); X.arc(p.x, 22, 8, .15 * PI, .85 * PI); X.lineWidth = 4.5; X.strokeStyle = C.peleS; X.stroke() } }
+  // nariz como parte do rosto: no perfil é um volume no contorno (sem costura); em 3/4 é um traço dentro do rosto
+  { const p = feat(0), k = Math.sin(phi), sg = Math.sign(k) || 1;
+    if (Math.abs(k) > .86) { const nx = sg * R * .9; el(nx + sg * 6, 20, 14, 12, C.pele, 4); X.fillStyle = C.pele; X.beginPath(); X.ellipse(nx - sg * 6, 20, 12, 15, 0, 0, TAU); X.fill() }
+    else if (Math.abs(k) > .3) { const nx = cl(p.x, -R * .78, R * .78); X.beginPath(); X.moveTo(nx - sg * 2, 4); X.quadraticCurveTo(nx + sg * 13, 22, nx + sg * 1, 28); X.lineWidth = 4.5; X.strokeStyle = C.peleS; X.lineCap = 'round'; X.stroke() }
+    else { X.beginPath(); X.arc(p.x, 22, 8, .15 * PI, .85 * PI); X.lineWidth = 4.5; X.strokeStyle = C.peleS; X.stroke() } }
   // boca: fala (fonemas) > expressão
-  { const p = feat(0), mx = p.x, my = 42, fz = cl(Math.cos(phi), 0, 1);
+  X.save(); X.beginPath(); cr(); X.clip();
+  { const p = feat(0), fz = cl(Math.cos(phi), 0, 1), mx = cl(p.x * .92, -R * .62, R * .62), my = 42;
     let [lw, ab, rd] = o.boca || [ex.boca === 'o' ? .46 : ex.boca === 'sorriso' ? .8 : .55, ex.abre, ex.boca === 'o' ? 1 : 0];
-    const mw = 26 * lw * (.5 + .5 * fz) + 4, sor = ex.sorri * (o.boca ? .4 : 1);
+    const mw = 26 * lw * (.32 + .68 * fz) + 3, sor = ex.sorri * (o.boca ? .4 : 1);
     if (ab < .06) { X.beginPath(); X.moveTo(mx - mw, my - sor * 6); X.quadraticCurveTo(mx, my + sor * 12, mx + mw, my - sor * 6); X.lineWidth = 5.5; X.strokeStyle = OL; X.lineCap = 'round'; X.stroke() }
     else { const h = 5 + ab * 17; X.beginPath();
       if (rd > .5) X.ellipse(mx, my + h * .3, mw * .8, h * .62, 0, 0, TAU);
       else { X.moveTo(mx - mw, my - sor * 5); X.quadraticCurveTo(mx, my - 4 + sor * 2, mx + mw, my - sor * 5); X.quadraticCurveTo(mx + mw * .6, my + h + sor * 8, mx, my + h + sor * 6); X.quadraticCurveTo(mx - mw * .6, my + h + sor * 8, mx - mw, my - sor * 5) }
       X.closePath(); X.fillStyle = '#5a1828'; X.fill(); X.save(); X.clip(); rr(mx - mw, my - 6, mw * 2, 8 + (ab > .3 ? 2 : 0), 3, '#fff', 0); el(mx, my + h + 2, mw * .55, h * .35, '#e2697a', 0); X.restore();
       X.lineWidth = 5; X.strokeStyle = OL; X.lineJoin = 'round'; X.stroke() } }
+  X.restore();
   if (ex.suor) { const q = (t * .7) % 1; X.globalAlpha = cl(ex.suor) * (1 - q * .6); el(R * .74, -36 + q * 34, 7, 11, '#9fe0ff', 3); X.globalAlpha = 1 }
   if (ex.lagrima) { for (const th of [-.39, .39]) { const p = feat(th); if (p.v < .1) continue; const q = (t * .8 + (th > 0 ? .5 : 0)) % 1; X.globalAlpha = 1 - q * .7; el(p.x + (th < 0 ? -4 : 4), 26 + q * 50, 6, 9, '#9fe0ff', 3); X.globalAlpha = 1 } }
   cabelo(C, phi, false, vento, t);
@@ -180,7 +187,7 @@ function pessoa(C, o) {
   const pv = o.pelve || [0, 0], hipXc = pv[0], hipY = CORPO.quad + (o.bob || 0) + pv[1];
   const lean = (o.inclina || 0) + (o.inclTronco || 0), estado = o.estado || (o.rot ? 'voando' : 'em_pe');
   X.save(); X.translate(o.x, o.y);
-  if (!o.semSombra) sombraChao(hipXc * s * dir, 0, 105 * s, .3, o.alt || 0);
+  if (!o.semSombra && !(o.apoios && o.apoios.cama !== undefined && (o.estado === 'deitado' || o.estado === 'sentado'))) sombraChao(hipXc * s * dir, 0, 105 * s, .3, o.alt || 0);
   X.translate(0, -(o.alt || 0));
   if (o.rot) { X.translate(hipXc * s * dir, hipY * s); X.rotate(o.rot); X.translate(-hipXc * s * dir, -hipY * s) }
   X.scale(s * dir, s);
@@ -218,12 +225,18 @@ function pessoa(C, o) {
   const shX = lerp(ombL * .86, 6, yaw), shY = CORPO.omb + 6 - br * 2;
   const maosBase = o.maos || [[shX + 14, -203], [-shX - 14, -203]], formas = o.formaMaos || ['relaxada', 'relaxada'];
   const maos = maosBase.map((m, i) => (o.maosMundo && o.maosMundo[i]) ? paraTronco(o.maosMundo[i]) : (m || [i ? -shX - 14 : shX + 14, -203]));
-  const bracos = [0, 1].map(i => { const sx = i === 0 ? shX : -shX, h = maos[i]; return { c: ik(sx, shY, h[0], h[1], CORPO.braco, CORPO.antebraco, [yaw > .5 ? -.7 : (i === 0 ? .35 : -.35), yaw > .5 ? .1 : .05]), i } });
+  const bracos = [0, 1].map(i => { const sx = i === 0 ? shX : -shX, h = maos[i]; const pref = (o.cotovelo && o.cotovelo[i]) || [yaw > .5 ? -.7 : (i === 0 ? .35 : -.35), yaw > .5 ? .1 : .05]; return { c: ik(sx, shY, h[0], h[1], CORPO.braco, CORPO.antebraco, pref), i } });
   const braco = (A, longe) => {
     const c = A.c, cs = longe ? C.camisaS : C.camisa;
     const fl = vento * Math.sin(t * 15 + A.i) * 6;
-    limb(c, 30, longe ? C.peleS : C.pele, 5, 24);
-    if (C.mangaLonga) limb(c, 40, cs, 5, 32); else { const m = [lerp(c[0][0], c[1][0], .62), lerp(c[0][1], c[1][1], .62) + fl]; limb([c[0], m], 46, cs, 5) }
+    // braço contínuo (curva suave pelo cotovelo, afinando até o pulso) em vez de segmentos retos
+    const cot = c[1], meio1 = [lerp(c[0][0], cot[0], .82), lerp(c[0][1], cot[1], .82)], meio2 = [lerp(cot[0], c[2][0], .18), lerp(cot[1], c[2][1], .18)];
+    const curva = (w0, w1, cor) => { X.lineCap = 'round'; for (const [ww, cc] of [[w0 + 10, OL], [w0, cor]]) { X.beginPath(); X.moveTo(c[0][0], c[0][1]); X.lineTo(meio1[0], meio1[1]); X.quadraticCurveTo(cot[0], cot[1], meio2[0], meio2[1]); X.lineTo(c[2][0], c[2][1]); X.strokeStyle = cc; X.lineWidth = ww; X.stroke() } };
+    curva(27, 22, longe ? C.peleS : C.pele);
+    if (C.mangaLonga) limb(c, 40, cs, 5, 32);
+    else { const m = [lerp(c[0][0], c[1][0], .6), lerp(c[0][1], c[1][1], .6) + fl]; limb([c[0], m], 46, cs, 5);
+      const dobra = Math.abs(Math.atan2(c[2][1] - c[1][1], c[2][0] - c[1][0]) - Math.atan2(c[1][1] - c[0][1], c[1][0] - c[0][0]));
+      if (dobra > .6) { X.beginPath(); X.moveTo(m[0] - 10, m[1] - 4); X.quadraticCurveTo(m[0], m[1] + 6, m[0] + 10, m[1] - 2); X.lineWidth = 3; X.strokeStyle = longe ? shade(cs, -.15) : C.camisaS; X.stroke() } }
     const ang = Math.atan2(c[2][1] - c[1][1], c[2][0] - c[1][0]);
     mao(c[2][0], c[2][1], ang, formas[A.i], C.luva || (longe ? C.peleS : C.pele), .95);
     if (o.item && o.item[A.i]) { X.save(); X.translate(c[2][0], c[2][1]); X.scale(dir, 1); o.item[A.i](); X.restore() }
@@ -258,3 +271,11 @@ function pessoa(C, o) {
 // objetos de mão
 function copoAcai(nivel = 1) { X.save(); X.translate(10, -6); poly([[-24, -78], [24, -78], [18, 0], [-18, 0]], '#f6f2fb', 4); X.save(); X.beginPath(); X.rect(-30, -78 + (1 - nivel) * 60, 60, 80); X.clip(); poly([[-22, -72], [22, -72], [17, -2], [-17, -2]], '#5e2a6e', 0); X.restore(); rr(-27, -88, 54, 13, 6, '#6e3a86', 4); line(8, -88, 18, -130, 6, '#e8484a'); X.restore() }
 function regador() { X.save(); rr(-10, -40, 64, 46, 10, '#4cc38a', 4); line(50, -30, 90, -60, 8, '#4cc38a'); line(-4, -36, -4, -66, 6, '#3a9c6c'); X.restore() }
+
+// celular segurado de verdade: aparelho com a tela virada para o rosto, polegar por cima da borda (desenhar como item da mão)
+function celularNaMao(ang = -1.15, texto = true) { X.save(); X.rotate(ang); X.translate(14, -20);
+  rr(-26, -48, 52, 96, 9, '#1d1428', 3); rr(-21, -42, 42, 82, 6, texto ? '#e9e4f5' : '#2a2340', 0);
+  if (texto) { rr(-17, -36, 34, 22, 4, '#ffffff', 0); rr(-14, -33, 8, 8, 2, '#7a3fb0', 0); X.fillStyle = '#1d1428'; X.fillRect(-4, -32, 18, 3); X.fillRect(-14, -21, 26, 3) }
+  X.restore() }
+// chinelos no chão (objeto independente até o pé encostar)
+function chinelosChao(x, y, cor = '#3fae6a') { for (const dx of [0, 46]) { X.save(); X.translate(x + dx, y); X.globalAlpha = .25; el(0, 4, 34, 6, '#000', 0); X.globalAlpha = 1; rr(-30, -6, 60, 12, 6, cor, 4); X.beginPath(); X.moveTo(-8, -4); X.lineTo(4, -16); X.lineTo(14, -4); X.lineWidth = 5; X.strokeStyle = shade(cor, -.25); X.stroke(); X.restore() } }

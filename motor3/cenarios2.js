@@ -147,11 +147,21 @@ function camaV2(x, y, o = {}) { X.save(); X.translate(x, y);
   X.beginPath(); X.moveTo(cx - 95, -CAMA_TOPO - 4); X.quadraticCurveTo(cx - 100, -CAMA_TOPO - 62, cx - 60, -CAMA_TOPO - 60);
   X.quadraticCurveTo(cx, -CAMA_TOPO - 60 + 26 * amassa, cx + 60, -CAMA_TOPO - 60); X.quadraticCurveTo(cx + 100, -CAMA_TOPO - 62, cx + 95, -CAMA_TOPO - 4); X.closePath(); fs('#ffffff', 4);
   X.restore() }
-function cobertor(x, y, k) { // k: 1 cobrindo; 0 afastado (desenhado DEPOIS da pessoa: cobre as pernas)
-  const t = -CAMA_TOPO; X.save(); X.translate(x, y); X.beginPath(); X.moveTo(-430 + (1 - k) * 300, t - 40); X.quadraticCurveTo(-150, t - 95 + (1 - k) * 45, CAMA_X1 + 10, t - 46);
-  X.lineTo(CAMA_X1 + 18, t + 40); X.lineTo(-430 + (1 - k) * 300, t + 40); X.closePath(); fs('#5a8fd0', 5);
-  X.globalAlpha = .25; X.beginPath(); X.moveTo(-300 + (1 - k) * 300, t - 30); X.quadraticCurveTo(-120, t - 70, 40, t - 30); X.strokeStyle = '#2f5f9e'; X.lineWidth = 5; X.stroke(); X.globalAlpha = 1; X.restore() }
-function criadoMudo(x, y) { X.save(); X.translate(x, y); rr(-90, -230, 180, 230, 10, '#6b4a32', 5); rr(-80, -150, 160, 50, 6, '#5a3f28', 3); ci(0, -125, 6, '#f2c230', 2); X.restore() }
+// Cobertor como tecido: k=1 cobre até os ombros; ao sentar, a borda desce até o quadril e o pano se amontoa sobre
+// as pernas, com dobras sobre os joelhos (o.joelho). Desenhado DEPOIS da pessoa (oclusão correta).
+function cobertor(x, y, k, o = {}) {
+  const t = -CAMA_TOPO, xi = lerp(o.xQuadril ?? -310, o.xOmbro ?? -470, k), xf = CAMA_X1 + 14, jx = o.joelho ?? -60, alto = (1 - k) * 46;
+  X.save(); X.translate(x, y); X.beginPath(); X.moveTo(xi, t + 30);
+  X.quadraticCurveTo(xi - 6, t - 34 - alto * .4, xi + 40, t - 40 - alto * .5);                          // borda dobrada
+  X.quadraticCurveTo(lerp(xi, jx, .5), t - 52 - alto, jx - 30, t - 58 - alto * 1.4);                    // sobe para o joelho
+  X.quadraticCurveTo(jx, t - 72 - alto * 1.8, jx + 40, t - 56 - alto);                                 // joelho
+  X.quadraticCurveTo(lerp(jx, xf, .6), t - 44, xf, t - 34); X.lineTo(xf + 6, t + 46); X.lineTo(xi, t + 46); X.closePath(); fs('#5a8fd0', 5);
+  X.globalAlpha = .3; X.strokeStyle = '#2f5f9e'; X.lineWidth = 5;
+  for (const d of [0, 1]) { X.beginPath(); X.moveTo(jx - 50 + d * 70, t - 30 - alto * .6); X.quadraticCurveTo(jx - 10 + d * 70, t - 50 - alto * (1.2 - d * .5), jx + 20 + d * 70, t - 26); X.stroke() }
+  X.beginPath(); X.moveTo(xi + 30, t - 30 - alto * .4); X.lineTo(xi + 34, t + 30); X.stroke(); X.globalAlpha = 1; X.restore() }
+// beirada da frente do travesseiro, desenhada por cima da nuca: o cabelo parece afundado no travesseiro
+function travesseiroFrente(x, y, amassa = 1) { const cx = CAMA_X0 + 110 + x, t = -CAMA_TOPO + y; X.save(); X.beginPath(); X.moveTo(cx - 98, t - 2); X.quadraticCurveTo(cx - 40, t - 22 * amassa - 10, cx + 20, t - 16); X.quadraticCurveTo(cx + 70, t - 12, cx + 98, t - 2); X.closePath(); fs('#ffffff', 4); X.restore() }
+function criadoMudo(x, y) { X.save(); X.translate(x, y); X.globalAlpha = .22; el(10, 4, 120, 12, '#000', 0); X.globalAlpha = 1; poly([[-90, -230], [90, -230], [110, -250], [-70, -250]], '#8a6446', 4); poly([[90, -230], [110, -250], [110, -18], [90, 0]], '#4f3824', 4); rr(-90, -230, 180, 230, 6, '#6b4a32', 5); rr(-80, -150, 160, 50, 6, '#5a3f28', 3); ci(0, -125, 6, '#f2c230', 2); X.restore() }
 function relogio(x, y, T, pisca) { X.save(); X.translate(x, y); rr(-70, -70, 140, 70, 14, '#1d1428', 4); const on = !pisca || Math.floor(T * 2) % 2 === 0; if (on) txt('07:00', 0, -34, 40, '#ff5a5a', { font: '"Archivo Black",monospace' }); X.restore() }
 function celularMesa(x, y, T, vibra, brilho) { const dx = vibra ? Math.sin(T * 90) * 4 : 0; X.save(); X.translate(x + dx, y); X.rotate(-.04); rr(-46, -16, 92, 16, 6, '#1d1428', 3);
   if (brilho > 0) { X.globalAlpha = brilho; rr(-40, -14, 80, 10, 4, '#bfe4ff', 0); X.globalAlpha = 1 }
@@ -175,8 +185,8 @@ function luzPersiana(T, ox, oy, k = 1) {
 }
 
 // celular em pé, encostado no relógio: a tela fica visível (o acontecimento acontece DENTRO do cenário)
-function celularEmPe(x, y, T, vibra, texto, cor = '#7a3fb0', esc = .5) { const dx = vibra ? Math.sin(T * 90) * 3 : 0; X.save(); X.translate(x + dx, y); X.rotate(-.12); X.scale(esc, esc);
+function celularEmPe(x, y, T, vibra, texto, cor = '#7a3fb0', esc = .62) { const dx = vibra ? Math.sin(T * 90) * 3 : 0; X.save(); X.translate(x, y); X.scale(esc, esc); X.globalAlpha = .3; el(0, 2, 90, 9, '#000', 0); X.globalAlpha = 1; poly([[-40, 0], [40, 0], [30, -26], [-10, -150], [-22, -150], [-30, -26]], '#9aa6b2', 4); X.restore(); X.save(); X.translate(x + dx, y - 14 * esc); X.rotate(-.12); X.scale(esc, esc);
   rr(-62, -230, 124, 230, 18, '#1d1428', 4); rr(-54, -218, 108, 206, 12, texto ? '#e9e4f5' : '#2a2340', 0);
-  if (texto) { rr(-48, -190, 96, 70, 10, '#ffffff', 0); rr(-42, -182, 22, 22, 6, cor, 0); X.fillStyle = '#1d1428'; X.fillRect(-14, -178, 52, 6); X.fillRect(-42, -150, 80, 6); X.fillRect(-42, -138, 60, 6);
+  if (texto) { rr(-50, -200, 100, 112, 10, '#ffffff', 0); rr(-44, -194, 20, 20, 6, cor, 0); txt('RH', 10, -184, 15, '#6a5f80'); txt('Sua vaga', 0, -156, 19, '#1d1428'); txt('agora é', 0, -133, 19, '#1d1428'); txt('de uma IA', 0, -110, 19, '#7a3fb0');
     if (vibra) { X.strokeStyle = 'rgba(255,255,255,.85)'; X.lineWidth = 4; for (const s of [-1, 1]) { X.beginPath(); X.arc(0, -115, 92 + Math.sin(T * 30) * 5, s > 0 ? -.45 : PI - .45, s > 0 ? .45 : PI + .45); X.stroke() } } }
   X.restore() }

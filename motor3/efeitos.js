@@ -23,10 +23,15 @@ function selo(T, a, b, texto, cor = '#ffffff', fundo = 'rgba(20,14,34,.72)') { c
 // Notificações de celular na tela: texto medido (encolhe e corta com "…" se precisar), cartões que nunca se
 // sobrepõem (posição fixa por índice), entrada progressiva e registro em REG.areas (a legenda desvia delas).
 function pilhaNotificacoes(T, itens, o = {}) {
-  const x0 = o.x ?? W / 2, y0 = o.y ?? 300, larg = o.largura ?? 900, esc = o.escala ?? 1, gap = 18;
+  const x0 = o.x ?? W / 2, larg = o.largura ?? 900, esc = o.escala ?? 1, gap = 18, maxVis = o.max ?? 2;
+  // só as últimas `maxVis` notificações ficam na tela; as anteriores saem (a reação do personagem tem prioridade)
+  const vis = itens.filter(it => T >= it.t && (!it.fim || T < it.fim)).slice(-maxVis);
+  const altura = vis.reduce((a, it) => a + 116 * (it.escala ?? esc) + gap, 0);
+  let y0 = o.y ?? 300;
+  const rosto = (REG.rostos || []).find(r => r.y - r.r * 1.25 < y0 + altura && r.y + r.r > y0 && Math.abs(r.x - x0) < larg / 2 + r.r);
+  if (rosto) y0 = Math.max(SEGURA.y0 - 40, rosto.y - r_(rosto) - altura - 10);
   X.setTransform(1, 0, 0, 1, 0, 0); let y = y0;
-  for (const it of itens) {
-    if (T < it.t) continue;
+  for (const it of vis) {
     const k = E.back(inv(it.t, it.t + .3, T)) * (it.fim ? 1 - inv(it.fim - .25, it.fim, T) : 1); const s = (it.escala ?? esc);
     const h = 116 * s, w = larg * s, pad = 24 * s, ic = 76 * s;
     let tamT = 44 * s, tamS = 30 * s, maxT = w - ic - pad * 3;
@@ -41,3 +46,5 @@ function pilhaNotificacoes(T, itens, o = {}) {
     y += h + gap;
   }
 }
+
+function r_(r) { return r.r * 1.25 }  // raio do rosto incluindo o cabelo
