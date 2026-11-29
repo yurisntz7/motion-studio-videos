@@ -1,0 +1,205 @@
+{
+ "atualizado_em": "2026-11-28T21:08:00-03:00",
+ "fonte": "estado.json da conta 01 (Windsor, plano de teste) — copiado em 29/11/2026",
+ "marcas": [
+  {
+   "id": "e-se-fosse-voce",
+   "nome": "E se fosse você?",
+   "idioma": "PT-BR",
+   "status": "ativa",
+   "plataformas": {
+    "instagram": {
+     "conta": "@esefossevoce.anima",
+     "seguidores": null,
+     "obs": "o Windsor não atualiza seguidores desde 27/11 — conferir no app",
+     "views_7d": 2358,
+     "curtidas_7d": 100,
+     "comentarios_7d": 0,
+     "compart_7d": 1,
+     "salv_7d": 3
+    },
+    "tiktok": {
+     "conta": "@esefossevoce.ia",
+     "seguidores": 3,
+     "views_7d": 1159,
+     "curtidas_7d": 113,
+     "comentarios_7d": 0,
+     "compart_7d": 0,
+     "salv_7d": 2
+    },
+    "youtube": {
+     "conta": null,
+     "obs": "a criar (autorização do Yuri)"
+    },
+    "facebook": {
+     "conta": null,
+     "obs": "aguardar 20 mil seguidores (Fast Track)"
+    }
+   },
+   "pipeline": {
+    "planejados": 24,
+    "roteiros": 0,
+    "producao": 0,
+    "revisao": 0,
+    "concluidos": 4,
+    "agendados": 1,
+    "publicados": 3
+   },
+   "posts": [
+    {
+     "id": "h01-fim-do-mundo",
+     "rede": "instagram",
+     "duracao_s": 68.5,
+     "views": 1289,
+     "tempo_medio_s": 25.6,
+     "curtidas": 45,
+     "comentarios": 0,
+     "compartilhamentos": 0,
+     "salvamentos": 2
+    },
+    {
+     "id": "h01-fim-do-mundo-p2",
+     "rede": "instagram",
+     "duracao_s": 140.3,
+     "views": 754,
+     "tempo_medio_s": 40.1,
+     "curtidas": 44,
+     "comentarios": 0,
+     "compartilhamentos": 1,
+     "salvamentos": 1
+    },
+    {
+     "id": "h02-terra-parou",
+     "rede": "instagram",
+     "duracao_s": 95.7,
+     "views": 348,
+     "tempo_medio_s": 34.1,
+     "curtidas": 12,
+     "comentarios": 0,
+     "compartilhamentos": 0,
+     "salvamentos": 0
+    },
+    {
+     "id": "h01-fim-do-mundo",
+     "rede": "tiktok",
+     "duracao_s": 68.6,
+     "views": 0,
+     "tempo_medio_s": 3.3,
+     "curtidas": 0,
+     "comentarios": 0,
+     "compartilhamentos": 0,
+     "salvamentos": null
+    },
+    {
+     "id": "h01-fim-do-mundo-p2",
+     "rede": "tiktok",
+     "duracao_s": 140.0,
+     "views": 347,
+     "tempo_medio_s": 12.6,
+     "curtidas": 33,
+     "comentarios": 0,
+     "compartilhamentos": 0,
+     "salvamentos": null
+    },
+    {
+     "id": "h02-terra-parou",
+     "rede": "tiktok",
+     "duracao_s": 95.8,
+     "views": 812,
+     "tempo_medio_s": 23.5,
+     "curtidas": 80,
+     "comentarios": 0,
+     "compartilhamentos": 0,
+     "salvamentos": null
+    }
+   ],
+   "agendados": [
+    {
+     "id": "h04-ia-empregos",
+     "quando": "29/11 20:00 (Brasília)",
+     "redes": [
+      "instagram",
+      "tiktok"
+     ]
+    }
+   ],
+   "financeiro": {
+    "receita_efetiva": 0,
+    "receita_estimada": null,
+    "custos": 0,
+    "obs": "ainda não monetizada"
+   }
+  },
+  {
+   "id": "por-tras-do-dinheiro",
+   "nome": "Por Trás do Dinheiro",
+   "idioma": "PT-BR",
+   "status": "planejada"
+  },
+  {
+   "id": "beyond-reality",
+   "nome": "Beyond Reality",
+   "idioma": "EN",
+   "status": "planejada"
+  },
+  {
+   "id": "the-final-choice",
+   "nome": "The Final Choice",
+   "idioma": "EN",
+   "status": "planejada"
+  }
+ ],
+ "automacoes": [
+  {
+   "nome": "1. Roteiro",
+   "quando": "05:37 diário",
+   "estado": "ok"
+  },
+  {
+   "nome": "2. Animação",
+   "quando": "06:37 e 10:37",
+   "estado": "ok"
+  },
+  {
+   "nome": "3. Qualidade",
+   "quando": "08:57 e 11:57",
+   "estado": "ok"
+  },
+  {
+   "nome": "4. Publicação",
+   "quando": "12:52 (dom–sex) / 14:52 (sáb)",
+   "estado": "ok"
+  },
+  {
+   "nome": "4b. Parte 2",
+   "quando": "18:52",
+   "estado": "ok"
+  },
+  {
+   "nome": "5. Comunidade",
+   "quando": "18:07",
+   "estado": "ok"
+  },
+  {
+   "nome": "6. Análise",
+   "quando": "21:07",
+   "estado": "ok"
+  },
+  {
+   "nome": "Publicar h04",
+   "quando": "29/11 19:56",
+   "estado": "agendada"
+  },
+  {
+   "nome": "Windsor (postagem/métricas)",
+   "quando": "—",
+   "estado": "atenção",
+   "obs": "plano de teste"
+  },
+  {
+   "nome": "Servidor grátis (Postiz/n8n)",
+   "quando": "—",
+   "estado": "não ligado"
+  }
+ ]
+}

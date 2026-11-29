@@ -1,0 +1,57 @@
+{
+ "id": "por-tras-do-dinheiro",
+ "nome": "Por Trás do Dinheiro",
+ "status": "planejada",
+ "idioma": "pt-BR",
+ "publico": "Brasil",
+ "nicho": "negócios, empresas, tecnologia e estratégias comerciais",
+ "formato_principal": "minidocumentário animado com infográficos",
+ "formatos": {
+  "shorts": {
+   "w": 1080,
+   "h": 1920,
+   "fps": 60,
+   "dur_s": [
+    60,
+    120
+   ]
+  },
+  "longo": {
+   "w": 1920,
+   "h": 1080,
+   "fps": 60,
+   "dur_min": [
+    8,
+    15
+   ]
+  }
+ },
+ "frequencia": {
+  "shorts_semana": 3
+ },
+ "regras": [
+  "documentário e história de empresas, nunca conselho financeiro personalizado",
+  "todo número com fonte na tela",
+  "sem logos reais desenhados como se fossem do vídeo; citar marcas como referência factual"
+ ],
+ "arte": {
+  "paleta": "(ChatGPT, item 4)",
+  "fontes": "(ChatGPT)",
+  "direcao_c81_ambiente_padrao": "interior"
+ },
+ "voz": {
+  "narrador": {
+   "motor": "chatterbox|elevenlabs",
+   "voz": "grave adulta, diferente do Roger",
+   "licenca": "comercial"
+  }
+ },
+ "publicacao": {
+  "redes": {
+   "youtube": "a criar",
+   "instagram": "a criar",
+   "tiktok": "a criar"
+  },
+  "fila": "publicacao/por-tras-do-dinheiro/fila.json"
+ }
+}

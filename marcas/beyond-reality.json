@@ -1,0 +1,56 @@
+{
+ "id": "beyond-reality",
+ "nome": "Beyond Reality (provisório)",
+ "status": "planejada",
+ "idioma": "en",
+ "publico": "EUA, Canadá, Reino Unido, Austrália",
+ "nicho": "ciência, espaço, tecnologia, futuro",
+ "formato_principal": "documentário cinematográfico semirrealista",
+ "formatos": {
+  "shorts": {
+   "w": 1080,
+   "h": 1920,
+   "fps": 60,
+   "dur_s": [
+    60,
+    120
+   ]
+  },
+  "longo": {
+   "w": 1920,
+   "h": 1080,
+   "fps": 60,
+   "dur_min": [
+    8,
+    20
+   ]
+  }
+ },
+ "frequencia": {
+  "shorts_semana": 3
+ },
+ "regras": [
+  "roteiro adaptado, não tradução",
+  "unidades imperiais junto das métricas quando ajudar",
+  "selo de conteúdo sintético quando realista"
+ ],
+ "arte": {
+  "paleta": "(ChatGPT)",
+  "direcao_c81_ambiente_padrao": "multidao"
+ },
+ "voz": {
+  "narrador": {
+   "motor": "chatterbox",
+   "idioma": "en",
+   "licenca": "MIT"
+  }
+ },
+ "publicacao": {
+  "redes": {
+   "youtube": "a criar",
+   "instagram": "a criar",
+   "tiktok": "a criar"
+  },
+  "fila": "publicacao/beyond-reality/fila.json"
+ }
+}

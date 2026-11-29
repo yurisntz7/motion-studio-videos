@@ -1,0 +1,57 @@
+{
+ "id": "the-final-choice",
+ "nome": "The Final Choice (provisório)",
+ "status": "planejada",
+ "idioma": "en",
+ "publico": "internacional",
+ "nicho": "drama, suspense, escolhas difíceis",
+ "formato_principal": "mininovela animada com elenco fixo e temporadas",
+ "formatos": {
+  "shorts": {
+   "w": 1080,
+   "h": 1920,
+   "fps": 60,
+   "dur_s": [
+    60,
+    120
+   ]
+  },
+  "longo": {
+   "w": 1920,
+   "h": 1080,
+   "fps": 60,
+   "dur_min": [
+    8,
+    15
+   ]
+  }
+ },
+ "frequencia": {
+  "shorts_semana": 3
+ },
+ "regras": [
+  "ficção identificada na descrição",
+  "personagens consistentes entre episódios",
+  "playlists por temporada"
+ ],
+ "arte": {
+  "paleta": "(ChatGPT)",
+  "direcao_c81_ambiente_padrao": "interior",
+  "elenco": "(ChatGPT: 4–6 personagens)"
+ },
+ "voz": {
+  "narrador": {
+   "motor": "chatterbox",
+   "idioma": "en"
+  },
+  "elenco": "uma voz por personagem recorrente"
+ },
+ "publicacao": {
+  "redes": {
+   "youtube": "a criar",
+   "instagram": "a criar",
+   "tiktok": "a criar"
+  },
+  "fila": "publicacao/the-final-choice/fila.json"
+ }
+}

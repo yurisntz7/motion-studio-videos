@@ -1,0 +1,64 @@
+{
+ "id": "e-se-fosse-voce",
+ "nome": "E se fosse você?",
+ "status": "ativa",
+ "idioma": "pt-BR",
+ "publico": "Brasil",
+ "nicho": "ciência, curiosidades, hipóteses e futuro",
+ "formato_principal": "animação 2D/2.5D (motor V3)",
+ "formatos": {
+  "shorts": {
+   "w": 1080,
+   "h": 1920,
+   "fps": 60,
+   "dur_s": [
+    60,
+    120
+   ]
+  },
+  "longo": {
+   "w": 1920,
+   "h": 1080,
+   "fps": 60,
+   "dur_min": [
+    8,
+    15
+   ]
+  }
+ },
+ "frequencia": {
+  "shorts_semana": 7,
+  "longos_semana": "meta progressiva"
+ },
+ "arte": {
+  "paleta": "(atual do motor V3)",
+  "fontes": [
+   "Archivo Black",
+   "Inter"
+  ],
+  "legenda": "palavra atual em amarelo",
+  "direcao_c81_ambiente_padrao": "rua",
+  "personagens_fixos": [
+   "Davi"
+  ]
+ },
+ "voz": {
+  "narrador": {
+   "motor": "elevenlabs",
+   "voz": "Roger",
+   "licenca": "CONFIRMAR plano comercial"
+  },
+  "elenco": {
+   "Davi": "voz separada (a definir)"
+  }
+ },
+ "publicacao": {
+  "redes": {
+   "instagram": "@esefossevoce.anima (Windsor 17841417025892924)",
+   "tiktok": "@esefossevoce.ia",
+   "youtube": "A CRIAR (autorização do Yuri)",
+   "facebook": "esperar 20 mil seguidores (Fast Track)"
+  },
+  "fila": "estado.json do artefato (atual)"
+ }
+}

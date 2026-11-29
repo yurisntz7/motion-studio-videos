@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel da Produtora</title>
+<style>
+:root{--bg:#f6f4fa;--card:#ffffff;--ink:#1d1428;--mut:#6a5f80;--line:#e3ddee;--ok:#2f9a63;--warn:#c98a12;--bad:#d93a3a;--acc:#7a3fb0;--soft:#efe8f8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15111c;--card:#1f1a29;--ink:#efeaf7;--mut:#a79cbc;--line:#332b42;--soft:#2a2238;--acc:#b98cff}}
+:root[data-theme="dark"]{--bg:#15111c;--card:#1f1a29;--ink:#efeaf7;--mut:#a79cbc;--line:#332b42;--soft:#2a2238;--acc:#b98cff}
+*{box-sizing:border-box}main>*,.grid>*{min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:20px 16px 8px;max-width:1180px;margin:auto}h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:var(--mut);font-size:13px}
+main{max-width:1180px;margin:auto;padding:8px 16px 40px;display:grid;gap:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h2{font-size:15px;margin:0 0 10px}.card h3{font-size:13px;margin:12px 0 6px;color:var(--mut);font-weight:600}
+.marca{cursor:pointer;transition:border-color .15s}.marca.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--soft)}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mut);margin-right:4px}
+.st-ativa{color:var(--ok)}.st-planejada{color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi{background:var(--soft);border-radius:10px;padding:10px}.kpi b{display:block;font-size:22px}.kpi span{font-size:12px;color:var(--mut)}
+.pipe{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}@media(max-width:640px){.pipe{grid-template-columns:repeat(4,1fr)}}
+.pipe div{background:var(--soft);border-radius:8px;padding:8px 6px;text-align:center}.pipe b{display:block;font-size:18px}.pipe span{font-size:11px;color:var(--mut)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl th,.tbl td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.tbl th:first-child,.tbl td:first-child{text-align:left}
+.scroll{overflow-x:auto}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.ok{background:var(--ok)}.atencao{background:var(--warn)}.agendada{background:var(--acc)}.nao{background:var(--mut)}
+.bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.mut{color:var(--mut);font-size:12px}.vazio{color:var(--mut);padding:18px 0;text-align:center}
+</style>
+</head>
+<body>
+<header><h1>Painel da Produtora</h1><p id="sub"></p></header>
+<main>
+  <section class="grid" id="marcas"></section>
+  <section class="card"><h2 id="tit">Marca</h2><div id="det"></div></section>
+  <section class="grid">
+    <div class="card"><h2>Automações</h2><div id="auto"></div></div>
+    <div class="card"><h2>Comparação entre marcas</h2><div class="scroll"><table class="tbl" id="comp"></table></div><p class="mut">Receita efetiva = já recebida. Estimada fica separada e só aparece quando houver dados de monetização.</p></div>
+  </section>
+</main>
+<script>
+const DADOS = {
+ "atualizado_em": "2026-11-28T21:08:00-03:00",
+ "fonte": "estado.json da conta 01 (Windsor, plano de teste) — copiado em 29/11/2026",
+ "marcas": [
+  {
+   "id": "e-se-fosse-voce",
+   "nome": "E se fosse você?",
+   "idioma": "PT-BR",
+   "status": "ativa",
+   "plataformas": {
+    "instagram": {
+     "conta": "@esefossevoce.anima",
+     "seguidores": null,
+     "obs": "o Windsor não atualiza seguidores desde 27/11 — conferir no app",
+     "views_7d": 2358,
+     "curtidas_7d": 100,
+     "comentarios_7d": 0,
+     "compart_7d": 1,
+     "salv_7d": 3
+    },
+    "tiktok": {
+     "conta": "@esefossevoce.ia",
+     "seguidores": 3,
+     "views_7d": 1159,
+     "curtidas_7d": 113,
+     "comentarios_7d": 0,
+     "compart_7d": 0,
+     "salv_7d": 2
+    },
+    "youtube": {
+     "conta": null,
+     "obs": "a criar (autorização do Yuri)"
+    },
+    "facebook": {
+     "conta": null,
+     "obs": "aguardar 20 mil seguidores (Fast Track)"
+    }
+   },
+   "pipeline": {
+    "planejados": 24,
+    "roteiros": 0,
+    "producao": 0,
+    "revisao": 0,
+    "concluidos": 4,
+    "agendados": 1,
+    "publicados": 3
+   },
+   "posts": [
+    {
+     "id": "h01-fim-do-mundo",
+     "rede": "instagram",
+     "duracao_s": 68.5,
+     "views": 1289,
+     "tempo_medio_s": 25.6,
+     "curtidas": 45,
+     "comentarios": 0,
+     "compartilhamentos": 0,
+     "salvamentos": 2
+    },
+    {
+     "id": "h01-fim-do-mundo-p2",
+     "rede": "instagram",
+     "duracao_s": 140.3,
+     "views": 754,
+     "tempo_medio_s": 40.1,
+     "curtidas": 44,
+     "comentarios": 0,
+     "compartilhamentos": 1,
+     "salvamentos": 1
+    },
+    {
+     "id": "h02-terra-parou",
+     "rede": "instagram",
+     "duracao_s": 95.7,
+     "views": 348,
+     "tempo_medio_s": 34.1,
+     "curtidas": 12,
+     "comentarios": 0,
+     "compartilhamentos": 0,
+     "salvamentos": 0
+    },
+    {
+     "id": "h01-fim-do-mundo",
+     "rede": "tiktok",
+     "duracao_s": 68.6,
+     "views": 0,
+     "tempo_medio_s": 3.3,
+     "curtidas": 0,
+     "comentarios": 0,
+     "compartilhamentos": 0,
+     "salvamentos": null
+    },
+    {
+     "id": "h01-fim-do-mundo-p2",
+     "rede": "tiktok",
+     "duracao_s": 140.0,
+     "views": 347,
+     "tempo_medio_s": 12.6,
+     "curtidas": 33,
+     "comentarios": 0,
+     "compartilhamentos": 0,
+     "salvamentos": null
+    },
+    {
+     "id": "h02-terra-parou",
+     "rede": "tiktok",
+     "duracao_s": 95.8,
+     "views": 812,
+     "tempo_medio_s": 23.5,
+     "curtidas": 80,
+     "comentarios": 0,
+     "compartilhamentos": 0,
+     "salvamentos": null
+    }
+   ],
+   "agendados": [
+    {
+     "id": "h04-ia-empregos",
+     "quando": "29/11 20:00 (Brasília)",
+     "redes": [
+      "instagram",
+      "tiktok"
+     ]
+    }
+   ],
+   "financeiro": {
+    "receita_efetiva": 0,
+    "receita_estimada": null,
+    "custos": 0,
+    "obs": "ainda não monetizada"
+   }
+  },
+  {
+   "id": "por-tras-do-dinheiro",
+   "nome": "Por Trás do Dinheiro",
+   "idioma": "PT-BR",
+   "status": "planejada"
+  },
+  {
+   "id": "beyond-reality",
+   "nome": "Beyond Reality",
+   "idioma": "EN",
+   "status": "planejada"
+  },
+  {
+   "id": "the-final-choice",
+   "nome": "The Final Choice",
+   "idioma": "EN",
+   "status": "planejada"
+  }
+ ],
+ "automacoes": [
+  {
+   "nome": "1. Roteiro",
+   "quando": "05:37 diário",
+   "estado": "ok"
+  },
+  {
+   "nome": "2. Animação",
+   "quando": "06:37 e 10:37",
+   "estado": "ok"
+  },
+  {
+   "nome": "3. Qualidade",
+   "quando": "08:57 e 11:57",
+   "estado": "ok"
+  },
+  {
+   "nome": "4. Publicação",
+   "quando": "12:52 (dom–sex) / 14:52 (sáb)",
+   "estado": "ok"
+  },
+  {
+   "nome": "4b. Parte 2",
+   "quando": "18:52",
+   "estado": "ok"
+  },
+  {
+   "nome": "5. Comunidade",
+   "quando": "18:07",
+   "estado": "ok"
+  },
+  {
+   "nome": "6. Análise",
+   "quando": "21:07",
+   "estado": "ok"
+  },
+  {
+   "nome": "Publicar h04",
+   "quando": "29/11 19:56",
+   "estado": "agendada"
+  },
+  {
+   "nome": "Windsor (postagem/métricas)",
+   "quando": "—",
+   "estado": "atenção",
+   "obs": "plano de teste"
+  },
+  {
+   "nome": "Servidor grátis (Postiz/n8n)",
+   "quando": "—",
+   "estado": "não ligado"
+  }
+ ]
+};
+const fmt = n => n == null ? '—' : Number(n).toLocaleString('pt-BR');
+const $ = id => document.getElementById(id);
+let sel = 0;
+function soma(m, k){ if(!m.plataformas) return null; let s=0, t=false; for(const p of Object.values(m.plataformas)) if(p[k]!=null){s+=p[k];t=true} return t?s:null }
+function marcas(){ $('marcas').innerHTML = DADOS.marcas.map((m,i)=>`<div class="card marca ${i===sel?'sel':''}" onclick="sel=${i};tudo()">
+  <h2>${m.nome}</h2><span class="tag">${m.idioma}</span><span class="tag st-${m.status}">${m.status}</span>
+  <div class="mut" style="margin-top:8px">${m.status==='ativa'?`Views 7 dias: <b>${fmt(soma(m,'views_7d'))}</b> · publicados: <b>${m.pipeline.publicados}</b>`:'Aguardando aprovação e criação das contas'}</div></div>`).join('') }
+function detalhe(){ const m = DADOS.marcas[sel]; $('tit').textContent = m.nome;
+  if(m.status!=='ativa'){ $('det').innerHTML = '<div class="vazio">Marca planejada. Os números aparecem aqui quando as contas forem criadas e a primeira publicação sair.</div>'; return }
+  const P = m.pipeline, nomes = [['planejados','Pautas'],['roteiros','Roteiros'],['producao','Produção'],['revisao','Revisão'],['concluidos','Concluídos'],['agendados','Agendados'],['publicados','Publicados']];
+  const pl = Object.entries(m.plataformas);
+  const maxv = Math.max(...m.posts.map(p=>p.views||0),1);
+  $('det').innerHTML = `
+  <div class="kpis">
+    <div class="kpi"><b>${fmt(soma(m,'views_7d'))}</b><span>views (7 dias)</span></div>
+    <div class="kpi"><b>${fmt(soma(m,'curtidas_7d'))}</b><span>curtidas (7 dias)</span></div>
+    <div class="kpi"><b>${fmt(soma(m,'comentarios_7d'))}</b><span>comentários (7 dias)</span></div>
+    <div class="kpi"><b>${fmt(soma(m,'compart_7d'))}</b><span>compartilhamentos</span></div>
+    <div class="kpi"><b>${fmt(soma(m,'salv_7d'))}</b><span>salvamentos/favoritos</span></div>
+    <div class="kpi"><b>R$ ${fmt(m.financeiro.receita_efetiva)}</b><span>receita efetiva</span></div>
+  </div>
+  <h3>Produção</h3><div class="pipe">${nomes.map(([k,n])=>`<div><b>${fmt(P[k])}</b><span>${n}</span></div>`).join('')}</div>
+  <h3>Plataformas</h3><div class="scroll"><table class="tbl"><tr><th>Rede</th><th>Conta</th><th>Seguidores</th><th>Views 7d</th><th>Curtidas 7d</th><th>Obs.</th></tr>
+  ${pl.map(([r,p])=>`<tr><td>${r}</td><td>${p.conta||'—'}</td><td>${fmt(p.seguidores)}</td><td>${fmt(p.views_7d)}</td><td>${fmt(p.curtidas_7d)}</td><td style="text-align:left;white-space:normal" class="mut">${p.obs||''}</td></tr>`).join('')}</table></div>
+  <h3>Vídeos (retenção = tempo médio assistido ÷ duração)</h3><div class="scroll"><table class="tbl"><tr><th>Vídeo</th><th>Rede</th><th>Views</th><th style="min-width:110px"></th><th>Tempo médio</th><th>Retenção</th><th>Curtidas</th></tr>
+  ${m.posts.map(p=>{const ret=p.tempo_medio_s&&p.duracao_s?p.tempo_medio_s/p.duracao_s:null;return `<tr><td>${p.id}</td><td>${p.rede}</td><td>${fmt(p.views)}</td><td><div class="bar"><i style="width:${(p.views||0)/maxv*100}%"></i></div></td><td>${p.tempo_medio_s??'—'} s</td><td>${ret==null?'—':(ret*100).toFixed(0)+'%'}</td><td>${fmt(p.curtidas)}</td></tr>`}).join('')}</table></div>
+  <h3>Agendados</h3>${m.agendados.map(a=>`<div><span class="dot agendada"></span><b>${a.id}</b> · ${a.quando} · ${a.redes.join(', ')}</div>`).join('')}`; }
+function automacoes(){ const cls={ok:'ok','atenção':'atencao',agendada:'agendada','não ligado':'nao'};
+  $('auto').innerHTML = DADOS.automacoes.map(a=>`<div style="padding:5px 0;border-bottom:1px solid var(--line)"><span class="dot ${cls[a.estado]||'nao'}"></span><b>${a.nome}</b> <span class="mut">· ${a.quando} · ${a.estado}${a.obs?' — '+a.obs:''}</span></div>`).join('') }
+function comparacao(){ $('comp').innerHTML = '<tr><th>Marca</th><th>Status</th><th>Views 7d</th><th>Publicados</th><th>Receita efetiva</th><th>Custos</th></tr>' +
+  DADOS.marcas.map(m=>`<tr><td>${m.nome}</td><td>${m.status}</td><td>${fmt(soma(m,'views_7d'))}</td><td>${m.pipeline?fmt(m.pipeline.publicados):'—'}</td><td>${m.financeiro?'R$ '+fmt(m.financeiro.receita_efetiva):'—'}</td><td>${m.financeiro?'R$ '+fmt(m.financeiro.custos):'—'}</td></tr>`).join('') }
+function tudo(){ $('sub').textContent = `Dados de ${DADOS.atualizado_em?.slice(0,16).replace('T',' ')} · ${DADOS.fonte}`; marcas(); detalhe(); automacoes(); comparacao() }
+tudo();
+</script>
+</body>
+</html>
