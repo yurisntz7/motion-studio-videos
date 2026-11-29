@@ -34,14 +34,27 @@ def chatterbox(saida):
     variantes = []
     # 1) pacote dedicado pt-BR, se existir e carregar
     try:
+        from safetensors.torch import load_file
         d = snapshot_download('ResembleAI/Chatterbox-Multilingual-pt-br')
         log('pt-br arquivos:', sorted(os.listdir(d)))
-        m = ChatterboxMultilingualTTS.from_local(d, device='cpu')
-        variantes.append(('chatterbox-ptbr', m))
+        try:
+            m = ChatterboxMultilingualTTS.from_pretrained(device='cpu', t3_model='v3')
+        except TypeError:
+            m = ChatterboxMultilingualTTS.from_pretrained(device='cpu')
+        sd = load_file(os.path.join(d, 't3_pt_br.safetensors'))
+        r = m.t3.load_state_dict(sd, strict=False)
+        log('pt-br t3: faltando', len(r.missing_keys), 'inesperadas', len(r.unexpected_keys), list(r.missing_keys)[:5], list(r.unexpected_keys)[:5])
+        if os.path.exists(os.path.join(d, 's3gen_v3.safetensors')):
+            r2 = m.s3gen.load_state_dict(load_file(os.path.join(d, 's3gen_v3.safetensors')), strict=False)
+            log('pt-br s3gen: faltando', len(r2.missing_keys), 'inesperadas', len(r2.unexpected_keys))
+        if len(r.missing_keys) < 20:
+            variantes.append(('chatterbox-ptbr', m))
     except Exception as e:
         log('pt-br falhou:', repr(e)[:400])
-    # 2) modelo multilíngue geral
+    # 2) modelo multilíngue geral (já avaliado na rodada 1; repete só com mais expressão)
     try:
+        if os.environ.get('SO_PTBR'):
+            raise RuntimeError('pulado')
         try:
             m = ChatterboxMultilingualTTS.from_pretrained(device='cpu', t3_model='v3')
         except TypeError:
@@ -49,7 +62,7 @@ def chatterbox(saida):
         variantes.append(('chatterbox-multi', m))
     except Exception as e:
         log('multi falhou:', repr(e)[:400])
-    EXAG = {'suspense': .45, 'grave': .5, 'surpresa': .8, 'tensao': .65, 'intimo': .55}
+    EXAG = {'suspense': .55, 'grave': .6, 'surpresa': .9, 'tensao': .75, 'intimo': .6}
     for nome, m in variantes:
         for modo in ('ref', 'padrao'):
             for L in R['linhas']:
@@ -61,7 +74,7 @@ def chatterbox(saida):
                 t = time.time()
                 try:
                     w = m.generate(L['texto'], **kw)
-                    salvar(os.path.join(saida, f'{nome}-{modo}'), L['id'], w.squeeze().cpu().numpy(), m.sr)
+                    salvar(os.path.join(saida, f'{nome}-{modo}-r2'), L['id'], w.squeeze().cpu().numpy(), m.sr)
                     log('  tempo', round(time.time() - t, 1))
                 except Exception as e:
                     log('  erro', nome, modo, L['id'], repr(e)[:300])
@@ -82,14 +95,16 @@ def voxcpm(saida):
             t = time.time()
             try:
                 if q not in ref:  # 1ª fala do personagem: desenha a voz pela descrição
+                    torch.manual_seed(semente)
                     w = m.generate(text=f"({D[q]}, {E[L['emocao']]}){L['texto']}",
-                                   cfg_value=2.0, inference_timesteps=10, seed=semente)
+                                   cfg_value=2.0, inference_timesteps=10)
                     p = os.path.join(pasta, f'_voz_{q}.wav')
                     salvar(pasta, f'_voz_{q}', w, sr)
                     ref[q] = p
                 else:  # falas seguintes: clona a própria voz desenhada, mudando só o estilo
+                    torch.manual_seed(semente)
                     w = m.generate(text=f"({E[L['emocao']]}){L['texto']}", reference_wav_path=ref[q],
-                                   cfg_value=2.0, inference_timesteps=10, seed=semente)
+                                   cfg_value=2.0, inference_timesteps=10)
                 salvar(pasta, L['id'], w, sr)
                 log('  tempo', round(time.time() - t, 1))
             except Exception as e:
