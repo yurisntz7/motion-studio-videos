@@ -1,7 +1,7 @@
 // ===== h04 — E se a inteligência artificial substituísse todos os empregos amanhã? =====
 // Equilíbrio: hipótese explícita, número com fonte (FMI), três perguntas respondidas com o que economistas
 // debatem (renda básica, concentração de riqueza, risco para quem não tem posses) e a virada (custos menores).
-const CH = { 'ia.': '#7a3fb0', 'robô?': '#7a3fb0', 'quarenta': '#e8622c', 'por': null, 'todos.': '#d93a3a', 'dinheiro?': '#2f9a63', 'rico?': '#e8622c', 'nada?': '#d93a3a', 'renda': '#2f9a63', 'básica:': '#2f9a63', 'desigualdade': '#d93a3a', 'baratos.': '#2f9a63', 'cuidar,': '#2f7fd0', 'criar': '#2f7fd0', 'conversar.': '#2f7fd0', 'favor!': '#7a3fb0', 'sim': '#2f9a63', 'não.': '#d93a3a' };
+const CH = { 'artificial.': '#7a3fb0', 'vibrar.': '#e8622c', 'robô?': '#7a3fb0', 'quarenta': '#e8622c', 'por': null, 'todos.': '#d93a3a', 'aluguel?': '#e8622c', 'rico?': '#e8622c', 'renda': '#2f9a63', 'básica:': '#2f9a63', 'desigualdade': '#d93a3a', 'baratos.': '#2f9a63', 'cuidar,': '#2f7fd0', 'criar': '#2f7fd0', 'conversar.': '#2f7fd0', 'favor!': '#7a3fb0', 'sim': '#2f9a63', 'não.': '#d93a3a' };
 prepararLegendas(TEMPOS, Object.fromEntries(Object.entries(CH).filter(([k, v]) => v).map(([k, v]) => [chaveDe(k), v])));
 const FIM = TEMPOS.duracao, fon = id => LT(id).fonemas;
 const DAVI_CASA = { ...DAVI, camisa: '#5a8fd0', camisaS: '#3f6fae', gola: '#4a7fc0', nome: 'Davi' };
@@ -23,40 +23,18 @@ function rua(T, o = {}) {
   if (o.planta) camada(1.6, () => primeiroPlano(T, o.planta, 0));
 }
 
-// ================= abertura: SONHO (metáfora de liberdade) que vira pesadelo de notificações =================
-const T_SONHO_FIM = LF('abertura') + .5;
-const ICONES = [['✉', '#5a8fd0'], ['$', '#36a46a'], ['💬', '#7a3fb0'], ['💼', '#e8622c'], ['★', '#f2c230']];
-function iconeApp(x, y, s, i, alerta) { X.save(); X.translate(x, y); X.scale(s, s); X.globalAlpha *= .9; rr(-46, -46, 92, 92, 24, alerta ? '#e8484a' : ICONES[i % 5][1], 4); txt(alerta ? '!' : ICONES[i % 5][0], 0, 4, 46, '#fff', { font: 'Inter, "Noto Color Emoji", sans-serif', weight: '900' }); if (alerta) { ci(36, -36, 18, '#ffffff', 3); txt(String(1 + (i * 7) % 9), 36, -34, 20, '#e8484a') } X.restore() }
-plano({ id: 'sonho', a: 0, b: T_SONHO_FIM, leg: { y: 1330, alt: 1330 }, desenha(T, tl) {
-  const pesadelo = inv(3.4, 4.4, tl), queda = E.in(inv(4.3, T_SONHO_FIM, tl));
-  CAM.x = lerp(-120, 120, E.sine(cl(tl / 4.4))); CAM.y = lerp(-420, -380, tl / 5) + queda * 900; CAM.z = lerp(1.0, 1.15, tl / 4.4); CAM.r = Math.sin(tl * .7) * .02; CAM.ab = 6;
-  camShake(T, [[4.3, .6, 1.5]]);
-  const ceuS = { ceu: [mixc('#ff9e6b', '#5a3f6e', pesadelo), mixc('#ffc98a', '#7a5a7a', pesadelo), mixc('#fff0d0', '#c9a0a0', pesadelo)] };
-  desenhaCeu(ceuS, [760, 560, 110, 1 - pesadelo * .5]);
-  camada(.15, () => nuvens(T, 8, -1400, 900, 18 + queda * 900, 1.6, '#fff4ea', '#f2c8b0', .95));
-  camada(.5, () => { for (let i = 0; i < 9; i++) { const x = -900 + i * 230 + Math.sin(T * .6 + i) * 40, y = -1200 + ((i * 290 + T * (40 + i * 6) - queda * 1600) % 1700 + 1700) % 1700; X.globalAlpha = .55 + .45 * pesadelo; iconeApp(x, y, .9 + hash(i) * .5, i, pesadelo > hash(i + 3)) } X.globalAlpha = 1 });
-  camada(1, () => {
-    const voo = { x: 0, y: -60 + Math.sin(T * 1.6) * 30, s: 1, yaw: .2, t: T, estado: queda > .05 ? 'caindo' : 'sonho', rot: lerp(1.15, -.4, queda) + Math.sin(T * 1.2) * .05, semSombra: true, vento: .7 + queda * .3,
-      ex: expEm(tl, [[0, 'alivio'], [1.2, 'alegria'], [3.5, 'curioso'], [4.2, 'susto']]), piscar: tl < 3.5 ? piscada(T, 2) : 0, maos: queda > .05 ? [[170, -760], [-170, -760]] : [[230, -420 + Math.sin(T * 2) * 20], [-230, -420 + Math.cos(T * 2) * 20]], formaMaos: ['aberta', 'aberta'], olhar: [0, -.2] };
-    pessoa({ ...DAVI_CASA, calcado: 'descalco' }, voo) });
-  camada(1.6, () => nuvens(T + 9, 3, -300, 600, 40 + queda * 1800, 2.2, '#fff4ea', '#f2c8b0', .5));
-  if (queda > 0) linhasVelocidade(T, queda * .8, -1, 'rgba(255,255,255,.6)');
-  POS.bloom = .45; POS.sat = 1.08; POS.raios = [760, 560, .5 * (1 - pesadelo), '#ffe2b8']; POS.vinheta = .4 + pesadelo * .2; POS.aberr = pesadelo * 4;
-  POS.flash = inv(T_SONHO_FIM - .25, T_SONHO_FIM, T);
-} });
-musica(0, 3.6, 'maravilha', .5); musica(3.6, T_SONHO_FIM, 'suspense', .5);
-cue(.05, 'sonho', { dur: 3.8 }); cue(3.5, 'vibracao', { dur: 1.2 }); cue(3.7, 'notificacao'); cue(4.0, 'notificacao'); cue(4.3, 'queda');
-
+// ================= abertura (item 18 e 30): sem sonho. O fato principal aparece logo: notificação de demissão =================
 // ================= QUARTO: despertar real, celular, notificações e levantar (plano-sequência) =================
 // Origem do personagem = beira da cama. O corpo segue acordarLevantar() (física corporal do motor).
-const QA = T_SONHO_FIM, T_ACORDA = PW('acorda', 6), T0_CAMA = T_ACORDA - ETAPAS_CAMA.desperta;      // olhos abrem em "acorda"
-const T_PEGA = PW('acorda', 11) + .1, T_LE = T_PEGA + .9, T_LEVANTA = LI('davi_demitido') - .25;       // pega o celular / lê / levanta
-const NOTIFS = [[PW('acorda', 14), 'Sua vaga agora é de uma IA', 'IA · Recursos Humanos', '#7a3fb0'], [PW('acorda', 16), 'Grupo do trabalho: 47 mensagens', 'Equipe Atendimento', '#36a46a'],
-  [PW('acorda', 18) + .1, 'Último salário depositado', 'Banco', '#2f7fd0'], [PW('acorda', 20) - .1, 'IA assume empregos no país', 'TV Notícias', '#e8484a']];
-function bolhaNotif(T, t0, i, titulo, sub, cor) { const k = E.back(inv(t0, t0 + .28, T)); if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0, 0); X.save(); X.translate(W / 2, 330 + i * 124 * E.out(cl((T - t0) / .3))); X.scale(.92 + .08 * k, .92 + .08 * k); X.globalAlpha = cl(k);
+const QA = 0, T_ACORDA = PW('acorda', 1), T0_CAMA = T_ACORDA - ETAPAS_CAMA.desperta;      // olhos abrem em "acorda"
+const T_PEGA = T_ACORDA + 1.6, T_LE = T_PEGA + .9, T_LEVANTA = LI('davi_demitido') - .25;       // pega o celular / lê / levanta
+// a 1ª notificação aparece aos 0,35 s (o acontecimento principal nos 3 primeiros segundos); as outras chegam enquanto ele lê
+const NOTIFS = [[.35, 'Sua vaga agora é de uma IA', 'IA · Recursos Humanos', '#7a3fb0'], [T_LE + .3, 'Grupo do trabalho: 47 mensagens', 'Equipe Atendimento', '#36a46a'],
+  [T_LE + 1.0, 'Último salário depositado', 'Banco', '#2f7fd0'], [T_LE + 1.7, 'IA assume empregos no país', 'TV Notícias', '#e8484a']];
+function bolhaNotif(T, t0, i, titulo, sub, cor) { const k = E.back(inv(t0, t0 + .28, T)); if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0, 0); X.save(); X.translate(W / 2, 330 + i * 124 * E.out(cl((T - t0) / .3))); const esc = (i === 0 && T < T_PEGA) ? 1.22 : 1; X.scale((.92 + .08 * k) * esc, (.92 + .08 * k) * esc); X.globalAlpha = cl(k);
   X.shadowColor = 'rgba(10,6,20,.45)'; X.shadowBlur = 24; rr(-410, -54, 820, 108, 26, 'rgba(255,255,255,.97)', 0); X.shadowColor = 'transparent';
-  rr(-390, -36, 72, 72, 18, cor, 0); txt(sub, 30, -20, 26, '#6a5f80', { font: 'Inter,sans-serif', weight: '800' }); txt(titulo, 30, 18, 38, '#1d1428'); X.restore() }
-plano({ id: 'quarto', a: QA, b: LF('davi_demitido') + .4, trans: { tipo: 'flash', d: .3 }, leg: { y: 1380, alt: 560 }, desenha(T, tl) {
+  rr(-390, -36, 72, 72, 18, cor, 0); txt(sub, 30, -22, 30, '#6a5f80', { font: 'Inter,sans-serif', weight: '800' }); txt(titulo, 30, 18, 42, '#1d1428'); X.restore() }
+plano({ id: 'quarto', a: QA, b: LF('davi_demitido') + .4, leg: { y: 1380, alt: 560 }, desenha(T, tl) {
   const tc = T - T0_CAMA, lendo = T >= T_LE, levantando = T >= T_LEVANTA;
   // tempo do corpo: até sentar (2,9 s) segue a cama; parado sentado lendo; depois termina de levantar
   let tCorpo = cl(tc, 0, ETAPAS_CAMA.giraIni); if (levantando) tCorpo = lerp(ETAPAS_CAMA.giraIni, ETAPAS_CAMA.fim, cl((T - T_LEVANTA) / 3.2));
@@ -67,14 +45,15 @@ plano({ id: 'quarto', a: QA, b: LF('davi_demitido') + .4, trans: { tipo: 'flash'
   if (levantando) { p.maosMundo = [null, p.maosMundo ? p.maosMundo[1] : null]; p.maos = [[96, -420], p.maos ? p.maos[1] : undefined] }
   const segura = T >= T_PEGA + .45;
   // câmera: rosto dormindo -> relógio -> rosto -> recua ao sentar -> aproxima no celular -> acompanha o levantar
-  const cam = kf(T, [[QA, [-430, -300, 2.0]], [QA + .45, [-420, -300, 2.05]], [PW('acorda', 0) + .5, [320, -330, 2.15], 'inOut'], [PW('acorda', 3) + .45, [330, -335, 2.2]], [T_ACORDA - .35, [-420, -310, 1.9], 'inOut'],
+  // começa no celular vibrando ao lado do rosto, passa pelo relógio (7:00) e volta ao rosto quando ele acorda
+  const cam = kf(T, [[QA, [-380, -300, 1.7]], [LI('abertura') + .2, [-385, -300, 1.75]], [PW('abertura', 2), [300, -320, 2.0], 'inOut'], [PW('abertura', 4), [-400, -300, 1.8], 'inOut'], [T_ACORDA - .35, [-420, -310, 1.9], 'inOut'],
     [T_PEGA, [-260, -420, 1.35], 'inOut'], [T_LE + .3, [-170, -520, 1.7], 'inOut'], [T_LEVANTA, [-150, -540, 1.75]], [T_LEVANTA + 3.2, [40, -560, 1.35], 'inOut'], [T_LEVANTA + 5, [60, -560, 1.3]]]);
-  CAM.x = cam[0] + noise1(T * .7) * 8; CAM.y = cam[1] + noise1(T * .6 + 9) * 6; CAM.z = cam[2]; CAM.f = T > PW('acorda', 0) && T < T_ACORDA - .8 ? 1.02 : 1; CAM.ab = 18; camShake(T, [[QA + .05, .25, 3], [PW('acorda', 20), .2, 3]]);
+  CAM.x = cam[0] + noise1(T * .7) * 8; CAM.y = cam[1] + noise1(T * .6 + 9) * 6; CAM.z = cam[2]; CAM.f = 1; CAM.ab = 18; camShake(T, [[NOTIFS[3][0], .2, 3]]);
   X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#2b263a'; X.fillRect(0, 0, W, H);
   camada(.95, () => { X.drawImage(quartoDetalhado(), -1500, -1200); telaTV(330, -820, T, 1); X.save(); X.translate(840, -445); X.scale(.95, .95); telaNotebook(0, 0, T); X.restore(); luzPersiana(T, -1060, -980, 1) });
   camada(1, () => {
-    camaV2(0, 0); criadoMudo(330, 0); relogio(330, -230, T, T > PW('acorda', 0) - .3 && T < T_ACORDA + 1);
-    if (!segura) celularMesa(cel[0], cel[1] + 2, T, T > PW('acorda', 0) - .2 && T < T_PEGA + .4, T > PW('acorda', 0) ? 1 : 0);
+    camaV2(0, 0); criadoMudo(330, 0); relogio(330, -230, T, T < T_ACORDA + 1);
+    if (!segura) celularMesa(cel[0], cel[1] + 2, T, T > .2 && T < T_PEGA + .4, 1);
     pessoa(DAVI_CASA, { x: 0, y: 0, s: 1, yaw: .85, dir: 1, t: T, ...p,
       ex: levantando ? expEm(T, [[T_LEVANTA, 'surpresa'], [PW('davi_demitido', 2) - .2, 'desespero']]) : lendo ? expEm(T, [[T_LE, 'curioso'], [NOTIFS[0][0] + .4, 'surpresa'], [NOTIFS[3][0], 'susto']]) : (EXP[p.ex] || EXP.neutro),
       piscar: tc < ETAPAS_CAMA.desperta ? 1 : (p.piscar ?? piscada(T, 3)), boca: bocaFala(T, fon('davi_demitido')), olhar: lendo ? [.4, .5] : [0, 0],
@@ -83,12 +62,12 @@ plano({ id: 'quarto', a: QA, b: LF('davi_demitido') + .4, trans: { tipo: 'flash'
   });
   // luz da TV pulsando no rosto e foco nas notificações
   X.setTransform(1, 0, 0, 1, 0, 0); X.globalCompositeOperation = 'soft-light'; X.fillStyle = `rgba(90,140,255,${.12 + .06 * Math.sin(T * 7)})`; X.fillRect(0, 0, W, H); X.globalCompositeOperation = 'source-over';
-  NOTIFS.forEach(([t0, a1, b1, c1], i) => { if (!levantando || T < T_LEVANTA + 1.2) bolhaNotif(T, t0, i, a1, b1, c1) });
+  NOTIFS.forEach(([t0, a1, b1, c1], i) => { if ((!levantando || T < T_LEVANTA + 1.2) && (i > 0 || T < T_PEGA || T > T_LE)) bolhaNotif(T, i ? t0 : (T < T_PEGA ? t0 : T_LE), i, a1, b1, c1) });
   POS.tinta = [255, 200, 150, .07]; POS.vinheta = .55; POS.bloom = .28; POS.contraste = 1.05;
 } });
-cue(QA, 'impacto_suave'); cue(PW('acorda', 0) - .3, 'despertador', { dur: 1.4 }); cue(PW('acorda', 0) - .2, 'vibracao', { dur: T_PEGA - PW('acorda', 0) + .3 });
+cue(.3, 'vibracao', { dur: T_PEGA + .3 });
 NOTIFS.forEach(([t0]) => cue(t0, 'notificacao')); cue(T_LE, 'tv_noticias', { dur: LI('davi_demitido') - T_LE }); cue(PWF('davi_demitido', 1) + .15, 'whoosh');
-musica(QA, PW('acorda', 14) - .1, 'silencio', 0); musica(PW('acorda', 14) - .1, LF('davi_demitido') + .4, 'suspense', .4);
+musica(QA, LF('davi_demitido') + .4, 'suspense', .4);
 
 // ================= todos: montagem por profissão (palavra a palavra) =================
 const PT = LF('davi_demitido') + .4;
@@ -108,13 +87,13 @@ musica(PT, LF('todos') + .3, 'tensao', .45);
 // ================= FMI: multidão, 40% acendem =================
 const PF = LF('todos') + .3;
 plano({ id: 'fmi', a: PF, b: LF('fmi') + .3, trans: { tipo: 'fusao', d: .4 }, desenha(T, tl) {
-  const k40 = E.inOut(inv(PW('fmi', 10) - .2, PW('fmi', 13), T));
+  const k40 = E.inOut(inv(PW('fmi', 14) - .2, PW('fmi', 17), T));
   CAM.x = lerp(-150, 150, tl / 7); CAM.y = -1000; CAM.z = .62; CAM.ab = 3;
   rua(T, { p1: () => { for (let i = 0; i < 20; i++) { const C = POVO[i % 4], v = (40 + 30 * hash(i)) * (i % 2 ? 1 : -1), x0 = -1700 + i * 175 - v * PF, x = x0 + v * T; const acesa = hash(i * 7) < .4 && k40 > hash(i * 3) * .9;
         if (acesa) { X.save(); X.globalAlpha = .55 * k40; ci(x, -260, 130, '#b98cff', 0); X.restore() } andar(C, T, x0, v, .8, 40) } } });
-  titulo(T, PW('fmi', 10) - .2, this.b + .2, [[['~40%', '#ffb36b']], [['dos empregos podem ser afetados', '#ffffff']], [['(FMI, 2024)', '#cfc6e6']]], 380, 46);
+  titulo(T, PW('fmi', 14) - .2, this.b + .2, [[['~40%', '#ffb36b']], [['dos empregos podem ser afetados', '#ffffff']], [['(FMI, 2024)', '#cfc6e6']]], 380, 46);
 } });
-musica(PF, LF('fmi') + .3, 'tensao', .4); cue(PW('fmi', 10), 'brilho');
+musica(PF, LF('fmi') + .3, 'tensao', .4); cue(PW('fmi', 14), 'brilho');
 
 // ================= hipótese: todos acendem; 3 perguntas =================
 const PH = LF('fmi') + .3;
@@ -122,19 +101,14 @@ plano({ id: 'hipotese', a: PH, b: LF('hipotese') + .55, trans: { tipo: 'corte', 
   const kall = E.out(inv(PW('hipotese', 4) - .2, PW('hipotese', 4) + .6, T));
   CAM.x = 0; CAM.y = lerp(-1000, -1150, tl / 5); CAM.z = lerp(.62, .55, tl / 5); CAM.ab = 3;
   rua(T, { pal: palMix2(PALETAS.manha, PALETAS.tensao, kall * .6), p1: () => { for (let i = 0; i < 20; i++) { const v = (40 + 30 * hash(i)) * (i % 2 ? 1 : -1), x0 = -1700 + i * 175 - v * PF, x = x0 + v * T; X.save(); X.globalAlpha = .55 * kall; ci(x, -260, 130, '#b98cff', 0); X.restore(); andar(POVO[i % 4], T, x0, v, .8, 40, kall > .5 ? EXP.surpresa : EXP.neutro) } } });
-  selo(T, PH + .1, this.b, 'HIPÓTESE: 100% dos empregos', '#ffe08a'); titulo(T, PW('hipotese', 7), this.b + .2, [['3 PERGUNTAS']], 760, 84, '#ffffff'); POS.tinta = PALETAS.tensao.tinta;
+  selo(T, PH + .1, this.b, 'HIPÓTESE: 100% dos empregos', '#ffe08a'); titulo(T, PW('hipotese', 16), this.b + .2, [['E O ALUGUEL?']], 760, 84, '#ffffff'); POS.tinta = PALETAS.tensao.tinta;
 } });
-cue(PW('hipotese', 4), 'impacto_suave'); cue(PW('hipotese', 7), 'riser', { dur: 1.2 }); musica(PH, LF('hipotese') + .55, 'suspense', .45);
+cue(PW('hipotese', 4), 'impacto_suave'); cue(PW('hipotese', 16), 'riser', { dur: 1.0 }); musica(PH, LF('hipotese') + .55, 'suspense', .45);
 
-// ================= P1 + renda básica: impostos das máquinas viram moedas para todos =================
+// ================= renda básica (sem cartões numerados: item 8): impostos das máquinas viram moedas para todos =================
 const P1a = LF('hipotese') + .55; let MR = null;
-function cartaoPergunta(T, a, b, n, texto, cor) { const k = E.back(inv(a, a + .35, T)) * (1 - inv(b - .3, b, T)); if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0, 0); X.save(); X.translate(W / 2, 520); X.scale(k, k); ci(0, -150, 80, cor, 6); txt(String(n), 0, -144, 96, '#fff'); txt(texto, 0, 10, 64, '#ffffff', { lw: 14, stroke: 'rgba(15,10,25,.9)' }); X.restore() }
-plano({ id: 'p1', a: P1a, b: LI('renda') - .1, trans: { tipo: 'flash', d: .3 }, desenha(T, tl) {
-  CAM.x = tl * 40; CAM.y = -380; CAM.z = 1.15 + tl * .04; CAM.ab = 18;
-  rua(T, { p1: () => pessoa(DAVI, { x: 0, y: 40, s: 1, yaw: .1, t: T, ex: EXP.curioso, piscar: piscada(T, 6), olhar: [.3, -.3], maos: [[170, -640], [-86, -203]], formaMaos: ['aponta', 'relaxada'], incCab: .06 }) });
-  cartaoPergunta(T, P1a + .1, this.b + .2, 1, 'Como ganhar dinheiro?', '#2f9a63'); POS.vinheta = .5;
-} });
-plano({ id: 'renda', a: LI('renda') - .1, b: LF('renda') + .4, trans: { tipo: 'corte', d: 0 }, desenha(T, tl) {
+function _semUso_cartaoPergunta(T, a, b, n, texto, cor) { const k = E.back(inv(a, a + .35, T)) * (1 - inv(b - .3, b, T)); if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0, 0); X.save(); X.translate(W / 2, 520); X.scale(k, k); ci(0, -150, 80, cor, 6); txt(String(n), 0, -144, 96, '#fff'); txt(texto, 0, 10, 64, '#ffffff', { lw: 14, stroke: 'rgba(15,10,25,.9)' }); X.restore() }
+plano({ id: 'renda', a: P1a, b: LF('renda') + .4, trans: { tipo: 'fusao', d: .4 }, desenha(T, tl) {
   if (!MR) { MR = new Mundo({ t0: this.a, dur: this.b - this.a + 1, chao: 40, g: 2200, semente: 33 }); MR.moedas = [];
     for (let i = 0; i < 60; i++) MR.moedas.push(MR.corpo({ x: 620 + hash(i) * 120, y: -760 - hash(i + 4) * 200, w: 26, h: 26, forma: 'circulo', m: .4, cd: .1, solto: PW('renda', 12) + i * .06, vx: -500 - hash(i + 2) * 900, vy: -300 - hash(i + 5) * 300, r: .45, mu: .3 })) }
   CAM.x = lerp(-200, 120, tl / 7); CAM.y = -520; CAM.z = .78; CAM.ab = 4;
@@ -147,17 +121,12 @@ plano({ id: 'renda', a: LI('renda') - .1, b: LF('renda') + .4, trans: { tipo: 'c
     for (const b of MR.moedas) { if (T < b.solto) continue; const [x, y, a] = MR.estado(b, T); moeda(x, y, a, 1) } });
   titulo(T, PW('renda', 5) - .1, this.b + .2, [[['RENDA BÁSICA', '#7fe0a8']]], 380, 64);
 } });
-cue(P1a - .25, 'flash_som'); cue(PW('renda', 12), 'moedas', { dur: 3.5 }); musica(P1a, LI('renda') - .1, 'silencio', 0); musica(LI('renda') - .1, LF('renda') + .4, 'esperanca', .4);
+cue(PW('renda', 12), 'moedas', { dur: 3.5 }); musica(P1a, LF('renda') + .4, 'esperanca', .4);
 
 // ================= P2: quem seria rico — donos das máquinas, servidores, energia e terra =================
 const P2a = LF('renda') + .4;
-plano({ id: 'p2', a: P2a, b: LI('donos') - .1, trans: { tipo: 'flash', d: .3 }, desenha(T, tl) {
-  CAM.x = tl * 30; CAM.y = -900; CAM.z = .7 + tl * .03; CAM.ab = 3; desenhaCeu(PALETAS.tarde, [300, 600, 90]); camada(.1, () => nuvens(T, 6, -1300, 600, 20, 1.3));
-  camada(.6, () => X.drawImage(predioMeio(), -2100, -1010)); camada(1, () => { rr(-2600, 0, 5200, 1400, 0, '#3a3e46', 0); torreVidro(0, 0, 1, 1500) });
-  cartaoPergunta(T, P2a + .1, this.b + .2, 2, 'Quem seria rico?', '#e8622c');
-} });
-plano({ id: 'donos', a: LI('donos') - .1, b: LF('donos') + .45, trans: { tipo: 'corte', d: 0 }, desenha(T, tl) {
-  const w = [PW('donos', 5), PW('donos', 7), PW('donos', 9), PW('donos', 12)].map(x => x - .1); const seg = T < w[0] ? 0 : T < w[1] ? 1 : T < w[2] ? 2 : 3, u = T - [this.a, ...w][seg];
+plano({ id: 'donos', a: P2a, b: LF('donos') + .45, trans: { tipo: 'chicote', d: .3 }, desenha(T, tl) {
+  const w = [PW('donos', 10), PW('donos', 12), PW('donos', 15), 1e9].map(x => x - .1); const seg = T < w[0] ? 0 : T < w[1] ? 1 : T < w[2] ? 2 : 3, u = T - [this.a, ...w][seg];
   if (seg === 0) { CAM.x = lerp(-80, 40, u / 2); CAM.y = -430; CAM.z = 1.2 + u * .05; CAM.ab = 12; X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#2b2f3a'; X.fillRect(0, 0, W, H); camada(.95, () => X.drawImage(cobertura(T), -1200, -1100));
     camada(1, () => { rr(-80, -260, 560, 36, 8, '#5a3a24', 4); rr(-50, -224, 24, 264, 6, '#3a2414', 3); rr(420, -224, 24, 264, 6, '#3a2414', 3); pilhaMoedas(300, -262, 6 + Math.floor(u * 8)); pilhaMoedas(380, -262, 4 + Math.floor(u * 6));
       pessoa(DONO, { x: -230, y: 40, s: 1, yaw: .4, dir: 1, t: T, ex: EXP.determinado, piscar: piscada(T, 11) }); robo(130, 40, .8, T, { dir: -1, bracos: [[110, -360], [-60, -210]], item: () => { X.translate(110, -360); rr(-50, -10, 100, 14, 4, '#c9d3df', 3) } }) }) }
@@ -166,16 +135,12 @@ plano({ id: 'donos', a: LI('donos') - .1, b: LF('donos') + .45, trans: { tipo: '
   else { CAM.x = -150 + u * 120; CAM.y = -300; CAM.z = .95; CAM.ab = 4; desenhaCeu(PALETAS.tarde, [300, 640, 90]); camada(.1, () => nuvens(T, 5, -1200, 500, 20, 1.3)); camada(1, () => { X.drawImage(fazenda(T), -1500, -1100); robo(100 + u * 60, 120, .7, T, { dir: 1, bracos: [[90, -150], [-60, -210]] }) }) }
   POS.tinta = PALETAS.tarde.tinta;
 } });
-cue(P2a - .25, 'flash_som'); cue(PW('donos', 7), 'zumbido_servidor', { dur: 1.2 }); cue(PW('donos', 9), 'vento_suave', { dur: 1.4 }); musica(P2a, LI('donos') - .1, 'silencio', 0); musica(LI('donos') - .1, LF('donos') + .45, 'tensao', .4);
+cue(PW('donos', 10), 'zumbido_servidor', { dur: 1.2 }); cue(PW('donos', 12), 'vento_suave', { dur: 1.4 }); musica(P2a, LF('donos') + .45, 'tensao', .4);
 
 // ================= P3: quem não tem nada — contraste e chuva =================
 const P3a = LF('donos') + .45;
-plano({ id: 'p3', a: P3a, b: LI('nada') - .1, trans: { tipo: 'flash', d: .3 }, desenha(T, tl) {
-  CAM.x = 0; CAM.y = -380; CAM.z = 1.15 + tl * .04; CAM.ab = 16; rua(T, { pal: PALETAS.tempestade, sol: null, p1: () => pessoa(DAVI, { x: 0, y: 40, s: 1, yaw: .1, t: T, ex: EXP.tristeza, piscar: piscada(T, 12), olhar: [0, .4] }) });
-  chuva(T, 140, 1, .15); cartaoPergunta(T, P3a + .1, this.b + .2, 3, 'E quem não tem nada?', '#d93a3a'); POS.desat = .3;
-} });
-plano({ id: 'nada', a: LI('nada') - .1, b: LF('nada') + .55, trans: { tipo: 'corte', d: 0 }, desenha(T, tl) {
-  const d = this.b - this.a, k = cl(tl / d), split = E.inOut(inv(PW('nada', 9), PW('nada', 12), T));
+plano({ id: 'nada', a: P3a, b: LF('nada') + .55, trans: { tipo: 'fusao', d: .5 }, desenha(T, tl) {
+  const d = this.b - this.a, k = cl(tl / d), split = E.inOut(inv(PW('nada', 8), PW('nada', 11), T));
   CAM.x = lerp(-250, 250, k); CAM.y = -560; CAM.z = .9; CAM.ab = 6;
   rua(T, { pal: PALETAS.tempestade, sol: null, p1: () => { pessoa(DAVI, { x: -200, y: 40, s: 1, yaw: .3, t: T, ex: expEm(tl, [[0, 'tristeza'], [3, 'desespero']]), piscar: piscada(T, 13), maos: [[86, -240], [-86, -240]], formaMaos: ['aberta', 'aberta'] });
     X.save(); X.translate(-200, 40); X.globalAlpha = .9; rr(70, -330, 50, 60, 10, '#f4f4f0', 4); rr(-120, -330, 50, 60, 10, '#f4f4f0', 4); X.restore() } });
@@ -183,7 +148,7 @@ plano({ id: 'nada', a: LI('nada') - .1, b: LF('nada') + .55, trans: { tipo: 'cor
   if (split > 0) { X.setTransform(1, 0, 0, 1, 0, 0); X.save(); X.beginPath(); X.rect(W * (1 - split * .5), 0, W, H); X.clip(); desenhaCeu(PALETAS.tarde, [800, 500, 80]); X.translate(W * .78, 1500); torreVidro(0, 0, .9, 1500); X.restore(); line(W * (1 - split * .5), 0, W * (1 - split * .5), H, 8, '#ffffff') }
   POS.desat = .3; POS.vinheta = .5;
 } });
-cue(P3a, 'chuva', { dur: LF('nada') - P3a + .6 }); cue(PW('nada', 12), 'impacto_suave'); musica(P3a, LI('nada') - .1, 'silencio', 0); musica(LI('nada') - .1, LF('nada') + .55, 'suspense', .5);
+cue(P3a, 'chuva', { dur: LF('nada') - P3a + .6 }); cue(PW('nada', 11), 'impacto_suave'); musica(P3a, LF('nada') + .55, 'suspense', .5);
 
 // ================= virada: preços despencam, entregas por drone =================
 const PV = LF('nada') + .55;

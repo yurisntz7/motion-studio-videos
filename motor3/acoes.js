@@ -56,7 +56,10 @@ function acordarLevantar(t, cfg = {}) {
   if (t < E_.sentaIni) {                                       // deitado de costas sobre o colchão; desperta e se espreguiça
     const est = inv(E_.desperta + .2, E_.desperta + .55, t) * (1 - inv(E_.sentaIni - .3, E_.sentaIni, t));
     return { pelve: [xL, yL], pes: deitPes, inclTronco: -1.52 + est * .05, estado: 'deitado', apoios: { cama: -h },
-      maos: est > 0 ? [[lerp(70, 40, est), lerp(-240, -720, est)], [lerp(-60, -40, est), lerp(-240, -720, est)]] : [[70, -250], [-60, -250]],
+      // dormindo: braços ao longo do corpo, mãos apoiadas no colchão (antes as mãos no referencial do tronco
+      // deitado faziam o cotovelo apontar para cima e o braço parecia levantado)
+      maosMundo: est > 0 ? null : [[xL + 60, -h - 14], [xL - 30, -h - 8]],
+      maos: est > 0 ? [[lerp(70, 40, est), lerp(-240, -720, est)], [lerp(-60, -40, est), lerp(-240, -720, est)]] : undefined,
       formaMaos: est > .5 ? ['aberta', 'aberta'] : ['relaxada', 'relaxada'], piscar: sono, incCab: -.12 * (1 - est), ex: est > .3 ? 'alivio' : 'neutro' };
   }
   if (t < E_.giraIni) {                                        // abdominal: o tronco sobe; a mão de trás empurra o colchão

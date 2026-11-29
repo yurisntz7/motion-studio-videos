@@ -4,14 +4,14 @@
  "linhas": [
   {
    "id": "abertura",
-   "texto": "E se a inteligência artificial substituísse todos os empregos amanhã?",
+   "texto": "Sete da manhã. O celular do Davi não para de vibrar.",
    "emocao": "suspense",
-   "pausa_depois": 0.8
+   "pausa_depois": 0.3
   },
   {
    "id": "acorda",
-   "texto": "Segunda-feira, sete da manhã. O Davi acorda para trabalhar, e o celular avisa: a vaga dele agora é de uma IA.",
-   "emocao": "curioso"
+   "texto": "Ele acorda, pega o aparelho e lê: a vaga dele agora é de uma inteligência artificial.",
+   "emocao": "grave"
   },
   {
    "id": "davi_demitido",
@@ -22,26 +22,20 @@
   },
   {
    "id": "todos",
-   "texto": "E não é só ele. Motoristas, caixas, médicos, programadores. Todo mundo, ao mesmo tempo.",
+   "texto": "E não foi só ele. Motorista, caixa, médico, programador. Todo mundo, no mesmo dia.",
    "emocao": "tensao",
    "pausa_depois": 0.5
   },
   {
    "id": "fmi",
-   "texto": "Hoje, o FMI calcula que a inteligência artificial pode afetar uns quarenta por cento dos empregos do mundo.",
+   "texto": "Na vida real, o Fundo Monetário Internacional calcula que a inteligência artificial pode afetar uns quarenta por cento dos empregos do mundo.",
    "emocao": "neutro"
   },
   {
    "id": "hipotese",
-   "texto": "Na nossa hipótese, são todos. E aí surgem três perguntas.",
+   "texto": "Mas imagina se fossem todos, de uma vez. A primeira coisa que o Davi pensa é: e o aluguel?",
    "emocao": "suspense",
    "pausa_depois": 0.6
-  },
-  {
-   "id": "p1",
-   "texto": "Primeira pergunta: como você ganharia dinheiro?",
-   "emocao": "curioso",
-   "pausa_depois": 0.4
   },
   {
    "id": "renda",
@@ -50,26 +44,14 @@
    "pausa_depois": 0.5
   },
   {
-   "id": "p2",
-   "texto": "Segunda pergunta: quem seria rico?",
-   "emocao": "curioso",
-   "pausa_depois": 0.4
-  },
-  {
    "id": "donos",
-   "texto": "Quem é dono das inteligências artificiais, dos servidores, da energia e da terra.",
+   "texto": "E quem ficaria rico? Quem é dono das máquinas, dos servidores, da energia e da terra.",
    "emocao": "tensao",
    "pausa_depois": 0.5
   },
   {
-   "id": "p3",
-   "texto": "Terceira pergunta: e quem não tem nada?",
-   "emocao": "suspense",
-   "pausa_depois": 0.4
-  },
-  {
    "id": "nada",
-   "texto": "Sem emprego e sem posses, essa pessoa dependeria totalmente dessa divisão. Se ela não acontecer, a desigualdade explode.",
+   "texto": "Já quem não tem nada disso dependeria totalmente dessa divisão. Se ela não acontecer, a desigualdade explode.",
    "emocao": "tensao",
    "pausa_depois": 0.6
   },
@@ -92,7 +74,7 @@
   },
   {
    "id": "davi_fim",
-   "texto": "Então dá tempo de aprender a usar a IA a meu favor!",
+   "texto": "Então dá tempo de aprender a usar a inteligência artificial a meu favor!",
    "emocao": "empolgado",
    "personagem": "davi",
    "pausa_depois": 0.5
