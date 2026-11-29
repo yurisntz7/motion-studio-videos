@@ -58,6 +58,14 @@ function notebook(x, y, s, T, cor = '#3dd6ff') { X.save(); X.translate(x, y); X.
 // consultório: maca e cruz verde (genérica)
 function consultorio() { return cache('consultorio', 2400, 1400, () => { X.translate(1200, 1100); rr(-1200, -1100, 2400, 1100, 0, '#e8f3f2', 0); rr(-1200, 0, 2400, 300, 0, '#bfd4d2', 0); rr(-900, -820, 260, 260, 20, '#ffffff', 5); rr(-805, -790, 70, 200, 10, '#36a46a', 0); rr(-870, -725, 200, 70, 10, '#36a46a', 0);
   rr(200, -200, 700, 60, 20, '#ffffff', 5); rr(240, -140, 30, 140, 6, '#9aa6b2', 3); rr(830, -140, 30, 140, 6, '#9aa6b2', 3); rr(-300, -760, 360, 240, 10, '#2a3348', 5); X.strokeStyle = '#7fe0a8'; X.lineWidth = 6; X.beginPath(); for (let x = -280; x < 40; x += 10) X.lineTo(x, -640 + (Math.abs(x % 80) < 10 ? -60 : 0)); X.stroke() }) }
+// Paredes do fundo dos interiores em perspectiva (C7.2): só a parede; prateleiras, maca e mesas são móveis 3D.
+function mercadoParede() { return cache('mercadoParede', 2400, 1400, () => { X.translate(1200, 1100); rr(-1200, -1100, 2400, 1100, 0, '#f4efe6', 0); rr(-1200, -1100, 2400, 160, 0, '#e8e0d2', 0);
+  rr(-1200, -300, 2400, 300, 0, '#e9e2d6', 0); line(-1200, -300, 1200, -300, 6, '#d6cdbd');
+  rr(-260, -1040, 520, 110, 18, '#36a46a', 5); txt('OFERTAS', 0, -985, 62, '#ffffff');
+  for (const x of [-900, 700]) { rr(x, -1060, 200, 70, 10, '#f2c230', 4); txt('PROMO', x + 100, -1025, 32, '#1d1428') } }) }
+function consultorioParede() { return cache('consultorioParede', 2400, 1400, () => { X.translate(1200, 1100); rr(-1200, -1100, 2400, 1100, 0, '#e8f3f2', 0); rr(-1200, -260, 2400, 260, 0, '#d6e8e6', 0); line(-1200, -260, 1200, -260, 6, '#bcd3d1');
+  rr(-900, -820, 260, 260, 20, '#ffffff', 5); rr(-805, -790, 70, 200, 10, '#36a46a', 0); rr(-870, -725, 200, 70, 10, '#36a46a', 0);
+  rr(-300, -760, 360, 240, 10, '#2a3348', 5); X.strokeStyle = '#7fe0a8'; X.lineWidth = 6; X.beginPath(); for (let x = -280; x < 40; x += 10) X.lineTo(x, -640 + (Math.abs(x % 80) < 10 ? -60 : 0)); X.stroke() }) }
 function mercado() { return cache('mercado', 2400, 1400, () => { X.translate(1200, 1100); rr(-1200, -1100, 2400, 1100, 0, '#f4efe6', 0); rr(-1200, 0, 2400, 300, 0, '#d9d4cc', 0);
   for (let p = 0; p < 4; p++) { const y = -780 + p * 180; rr(-1150, y, 2300, 20, 4, '#9aa6b2', 3); for (let i = 0; i < 26; i++) { const x = -1120 + i * 88, h = 60 + hash(i + p * 30) * 70; rr(x, y - h, 64, h, 8, ['#e8484a', '#f2c230', '#36a46a', '#2f8fd0', '#ff7a3d', '#7a3fb0'][(i + p) % 6], 3) } } }) }
 // etiqueta de preço que cai/troca
