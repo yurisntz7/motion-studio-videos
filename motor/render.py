@@ -23,7 +23,7 @@ async def worker(idx, html, t0, fps, frames, opts, seg_path, fmt, quality, progr
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto('file://' + os.path.abspath(html))
-        await pg.wait_for_function('window.STUDIO && document.fonts.status==="loaded"', timeout=20000)
+        await pg.wait_for_function('window.STUDIO && document.fonts.status==="loaded" && window.TEXTURAS_OK!==false', timeout=20000)
         enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'image2pipe', '-framerate', str(fps),
                                 '-c:v', 'png' if fmt == 'png' else 'mjpeg', '-i', '-',
                                 '-c:v', 'libx264', '-preset', 'slow', '-crf', str(quality), '-tune', 'animation', '-pix_fmt', 'yuv420p',
