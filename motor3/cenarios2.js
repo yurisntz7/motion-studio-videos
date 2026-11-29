@@ -99,8 +99,9 @@ function fazenda(T) { return cache('fazenda', 3000, 1400, () => { X.translate(15
 
 // ---------- quarto detalhado (abertura cinematográfica) ----------
 // origem: piso; cama de x -560 a 60 (beira em 0 no referencial do personagem, deslocada por ox no episódio)
+// Parede do fundo do quarto (desenhada no plano z = QUARTO_ZF pelo episódio; os móveis vêm da C7.1).
 function quartoDetalhado() {
-  return cache('quarto2', 3000, 1500, () => { X.translate(1500, 1200);
+  return cache('quarto3', 3000, 1500, () => { X.translate(1500, 1200);
     rr(-1500, -1200, 3000, 1200, 0, '#3b3550', 0);                          // parede (escura: a luz vem da janela)
     X.globalAlpha = .12; for (let x = -1500; x < 1500; x += 70) line(x, -1200, x, 0, 3, '#000'); X.globalAlpha = 1;
     rr(-1500, 0, 3000, 300, 0, '#5a4636', 0); X.globalAlpha = .3; for (let x = -1500; x < 1500; x += 150) line(x, 0, x + 60, 300, 4, '#2e2219'); X.globalAlpha = 1;
@@ -112,15 +113,7 @@ function quartoDetalhado() {
     rr(-420, -940, 240, 320, 8, '#1d1830', 5); ci(-300, -830, 60, '#ff7a3d', 0); poly([[-400, -660], [-300, -760], [-200, -660]], '#ffd23f', 0);
     rr(-120, -860, 150, 120, 8, '#f4efe6', 5); rr(-108, -848, 126, 96, 4, '#9fd3f2', 0); ci(-70, -805, 18, '#c98d62', 0); ci(-20, -800, 16, '#e8b48f', 0); ci(-70, -828, 18, '#1a1320', 0); ci(-20, -820, 14, '#c9c3cf', 0);
     rr(-140, -700, 150, 170, 8, '#ffffff', 5); rr(-140, -700, 150, 46, 8, '#e8484a', 0); txt('SEG', -65, -677, 28, '#fff'); txt('30', -65, -592, 62, '#2b2240');
-    // TV na parede (a imagem da TV é dinâmica)
-    // escrivaninha, notebook (tela dinâmica), cadeira com uniforme e crachá
-    rr(560, -330, 700, 36, 8, '#7a5a3a', 5); rr(580, -294, 26, 294, 6, '#5a3f28', 4); rr(1214, -294, 26, 294, 6, '#5a3f28', 4);
-    poly([[700, -330], [980, -330], [1010, -310], [670, -310]], '#9aa6b2', 4); rr(720, -560, 240, 230, 10, '#2a3348', 5);
-    copoVazio(1110, -330);
-    rr(330, -520, 160, 26, 8, '#3a3048', 4); rr(340, -494, 20, 494, 6, '#2b2438', 3); rr(460, -494, 20, 494, 6, '#2b2438', 3); rr(330, -260, 160, 22, 6, '#3a3048', 4);
-    poly([[330, -500], [490, -500], [530, -440], [505, -420], [480, -450], [480, -280], [340, -280], [340, -450], [315, -420], [290, -440]], '#2f8fd0', 5);
-    poly([[385, -500], [410, -470], [435, -500]], '#f4f4f4', 3); for (let i = 0; i < 4; i++) ci(410, -455 + i * 42, 5, '#e8eef6', 2);
-    line(410, -470, 410, -285, 3, '#246fa8'); rr(428, -440, 46, 62, 6, '#ffffff', 3); txt('DAVI', 451, -420, 13, '#2b2240'); txt('ATEND.', 451, -398, 10, '#7a6a8a');
+    // TV, escrivaninha, notebook, cadeira e uniforme agora são móveis em perspectiva (C7.1, moveis_persp.js)
     rr(-1300, -120, 160, 120, 12, '#7a3a8a', 4); rr(-1280, -150, 120, 40, 14, '#5e2a6e', 4);   // mochila
   });
 }

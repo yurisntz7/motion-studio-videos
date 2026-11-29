@@ -23,6 +23,36 @@ function rua(T, o = {}) {
   if (o.planta) camada(1.6, () => primeiroPlano(T, o.planta, 0));
 }
 
+// ================= QUARTO ÚNICO (C7.1): o mesmo ambiente nos planos quarto, real e davi_fim =================
+// Mundo do quarto: x para a direita, y para baixo (piso y = 0), z = profundidade. A frente da cama, do criado-mudo,
+// da escrivaninha e da cadeira fica em z = 0 (contato corporal da física continua valendo); a parede do fundo fica
+// em z = QUARTO_ZF, atrás de todos os móveis (antes ela era uma imagem plana e os móveis "entravam" na parede).
+// O ponto de fuga acompanha o centro do enquadramento (fx = CAM.x): ao mover a câmera, as laterais dos móveis mudam.
+const QUARTO_ZF = 320, Q_MESA = 600, Q_CADEIRA = 520, Q_NOTE = 740, Q_MESA_H = 270;   // mesa de 330 ficava acima do ombro sentado (-302)
+function quartoC7(T, o = {}) {
+  perspDef({ hz: -560, fx: CAM.x, d: 1600 });
+  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#3b3550'; X.fillRect(0, 0, W, H);              // parede acima do recorte
+  camada(1, () => {
+    planoLocalC7(0, 0, QUARTO_ZF, () => { X.drawImage(quartoDetalhado(), -1500, -1200); luzPersiana(T, -1060, -980, o.luz ?? .5) });
+    poliPersp([[-2600, 0, QUARTO_ZF], [2600, 0, QUARTO_ZF], [2600, 0, -1250], [-2600, 0, -1250]], '#5a4636', 0);   // piso em perspectiva
+    X.save(); X.globalAlpha *= .32; for (let x = -2550; x <= 2550; x += 150) linhaPerspC7([x, 0, QUARTO_ZF], [x, 0, -1250], 4, '#2e2219');
+    for (const z of [260, 170, 60, -80, -260]) linhaPerspC7([-2600, 0, z], [2600, 0, z], 3, '#2e2219'); X.restore();
+    linhaPerspC7([-2600, 0, QUARTO_ZF], [2600, 0, QUARTO_ZF], 6, '#4a3f5e');                                 // rodapé
+    tvParedePersp(450, -840, QUARTO_ZF - 26, T, { brilho: o.tv ?? 1 });
+    camaPersp(0, 0, o.cama || {});
+    criadoMudoPersp(330, 0); if (o.criado) o.criado();
+    escrivaninhaPersp(Q_MESA, 0, { altura: Q_MESA_H });
+    planoLocalC7(1150, -Q_MESA_H, 150, () => copoVazio(0, 0));
+    const teclado = notebookPerspC7(Q_NOTE, -Q_MESA_H, 30, T, { modo: o.modo || 'email' });
+    cadeiraPersp(Q_CADEIRA, 0, { etapa: 'fundo' }); if (o.uniforme !== false) uniformeCadeiraPersp(Q_CADEIRA, 130, -350);
+    if (o.pessoaNaFrente) cadeiraPersp(Q_CADEIRA, 0, { etapa: 'frente' });   // pessoa à frente da cadeira (z < 0): cadeira inteira antes
+    if (o.pessoa) o.pessoa(teclado);
+    if (!o.pessoaNaFrente) cadeiraPersp(Q_CADEIRA, 0, { etapa: 'frente' });
+    if (o.depois) o.depois();
+  });
+}
+// ponto do mundo -> referencial local de uma pessoa desenhada em [px, py] com escala k e direção dir
+const paraLocal = (a, px, py, k, dir = 1) => [(a[0] - px) / (k * dir), (a[1] - py) / k];
 // ================= abertura (item 18 e 30): sem sonho. O fato principal aparece logo: notificação de demissão =================
 // ================= QUARTO: despertar real, celular, notificações e levantar (plano-sequência) =================
 // Origem do personagem = beira da cama. O corpo segue acordarLevantar() (física corporal do motor).
@@ -51,19 +81,19 @@ plano({ id: 'quarto', a: QA, b: LF('davi_demitido') + .4, leg: { y: 1420, alt: 1
   const cam = kf(T, [[0, [320, -280, 3.0]], [PW('abertura', 4), [320, -280, 3.05]], [PW('abertura', 7), [-540, -290, 2.0], 'inOut'], [T_ACORDA + .4, [-520, -300, 1.9]],
     [T0_CAMA + ETAPAS_CAMA.giraIni, [-220, -400, 1.5], 'inOut'], [T_PEGA, [90, -380, 1.5], 'inOut'], [T_LE + .2, [60, -360, 1.9], 'inOut'], [T_LEVANTA, [60, -380, 1.85]], [T_LEVANTA + 2, [60, -560, 1.35], 'inOut']]);
   CAM.x = cam[0] + noise1(T * .7) * 6; CAM.y = cam[1] + noise1(T * .6 + 9) * 5; CAM.z = cam[2]; CAM.f = 1; CAM.ab = 18; camShake(T, [[NOTIF[4].t, .2, 3]]);
-  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#2b263a'; X.fillRect(0, 0, W, H);
-  camada(.95, () => { X.drawImage(quartoDetalhado(), -1500, -1200); telaTV(450, -840, T, 1); X.save(); X.translate(840, -445); X.scale(.95, .95); telaNotebook(0, 0, T); X.restore(); luzPersiana(T, -1060, -980, .5) });
-  camada(1, () => {
-    camaV2(0, 0, { afunda: p.afunda, cabeca: tc < ETAPAS_CAMA.sentaIni ? p.cabecaX : undefined }); criadoMudo(330, 0); relogio(380, -230, T, T < T_ACORDA + 1);
-    if (!segura) celularEmPe(CEL[0], CEL[1] + 8, T, T > .2 && T < T_PEGA, T > .3 ? 'x' : '');
+  quartoC7(T, { cama: { afunda: p.afunda, cabeca: tc < ETAPAS_CAMA.sentaIni ? p.cabecaX : undefined }, modo: 'email',
+    criado: () => { relogio(380, -230, T, T < T_ACORDA + 1); if (!segura) celularEmPe(CEL[0], CEL[1] + 8, T, T > .2 && T < T_PEGA, T > .3 ? 'x' : '') },
+    pessoa: () => {
     if (tc < ETAPAS_CAMA.pesChao - .15) chinelosChao(150, 0, DAVI_CASA.sapato);
     pessoa({ ...DAVI_CASA, calcado: tc < ETAPAS_CAMA.pesChao - .15 ? 'descalco' : 'chinelo' }, { x: 0, y: 0, s: 1, yaw: tc < ETAPAS_CAMA.giraIni ? .85 : .5, dir: 1, t: T, ...p, cotovelo: segura ? [[-.2, 1], null] : undefined,
       ex: levantando ? expEm(T, [[T_LEVANTA, 'surpresa'], [PW('davi_demitido', 2) - .2, 'desespero']]) : lendo ? expEm(T, [[T_LE, 'curioso'], [T_LE + .5, 'surpresa'], [NOTIF[4].t, 'susto'], [NOTIF[4].t + .6, 'choque']]) : (EXP[p.ex] || EXP.neutro),
       piscar: tc < ETAPAS_CAMA.desperta ? 1 : (p.piscar ?? piscada(T, 3)), boca: bocaFala(T, fon('davi_demitido')), olhar: segura ? [.35, .6] : [0, 0],
       formaMaos: segura ? ['celular', (p.formaMaos || [])[1] || 'relaxada'] : p.formaMaos, item: [segura ? () => celularNaMao(-1.1, true, DAVI_CASA.pele) : null, null] });
+    },
+    depois: () => {
     if (tc < ETAPAS_CAMA.sentaIni) travesseiroFrente(0, 0, 1);
     if (tc < ETAPAS_CAMA.pesChao) cobertor(0, 0, 1 - inv(ETAPAS_CAMA.desperta + .3, ETAPAS_CAMA.giraIni, tc), { xQuadril: lerp(-310, -30, inv(ETAPAS_CAMA.giraIni, ETAPAS_CAMA.pesChao, tc)), xOmbro: -470, joelho: lerp(-60, 60, inv(ETAPAS_CAMA.giraIni, ETAPAS_CAMA.pesChao, tc)) });
-  });
+    } });
   X.setTransform(1, 0, 0, 1, 0, 0); X.globalCompositeOperation = 'soft-light'; X.fillStyle = `rgba(90,140,255,${.12 + .06 * Math.sin(T * 7)})`; X.fillRect(0, 0, W, H); X.globalCompositeOperation = 'source-over';
   pilhaNotificacoes(T, NOTIF.slice(0, 1), { y: 300 }); pilhaNotificacoes(T, NOTIF.slice(1), { y: 300 });
   POS.tinta = [255, 200, 150, .07]; POS.vinheta = .55; POS.bloom = .28; POS.contraste = 1.05;
@@ -187,17 +217,29 @@ cue(PL, 'passaros', { dur: 6 }); cue(PL + .5, 'violao', { dur: 5 }); musica(PL, 
 // ================= real: a IA muda tarefas — Davi no notebook com assistente =================
 const PR = LF('tempo') + .55;
 plano({ id: 'real', a: PR, b: LI('davi_fim') - .15, trans: { tipo: 'fusao', d: .5 }, desenha(T, tl) {
-  CAM.x = lerp(-60, 60, tl / 7); CAM.y = -500; CAM.z = lerp(1.3, 1.45, tl / 7); CAM.ab = 14; X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#f2d9b8'; X.fillRect(0, 0, W, H); camada(.95, () => X.drawImage(quarto(T, 1), -1200, -1100));
-  camada(1, () => { rr(-500, -260, 1000, 40, 8, '#8a5a3a', 5); rr(-460, -220, 30, 260, 6, '#6b4a32', 4); rr(430, -220, 30, 260, 6, '#6b4a32', 4); notebook(120, -260, .8, T, '#7fe0a8');
-    pessoa(DAVI_CASA, { x: -260, y: 40, s: 1, yaw: .55, dir: 1, t: T, ex: expEm(tl, [[0, 'curioso'], [3, 'alegria']]), piscar: piscada(T, 20), olhar: [.5, .2], maos: [[230, -300 + Math.sin(T * 12) * 6], [180, -300 + Math.cos(T * 12) * 6]], formaMaos: ['relaxada', 'relaxada'] }) });
-  X.setTransform(1, 0, 0, 1, 0, 0); const k = E.back(inv(PW('real', 5), PW('real', 5) + .3, T)); if (k > 0) { X.save(); X.translate(W / 2, 420); X.scale(k, k); rr(-330, -70, 660, 140, 30, 'rgba(255,255,255,.96)', 0); txt('tarefas mudam', 0, -16, 44, '#1d1428'); txt('empregos se transformam', 0, 34, 30, '#6a5f80', { font: 'Inter,sans-serif', weight: '800' }); X.restore() }
+  // mesmo quarto, mais tarde: Davi sentado na cadeira, digitando no notebook com o assistente (mãos nas âncoras do teclado)
+  CAM.x = lerp(560, 640, tl / 7); CAM.y = -330; CAM.z = lerp(1.75, 1.9, tl / 7); CAM.ab = 10;
+  const sent = sentar(1, { assento: 170, pesX: 150 }), Z_DAVI = 40;
+  quartoC7(T, { modo: 'assistente', uniforme: false, luz: 1.1, tv: .5, pessoa: tec => {
+    const [px, py, k] = posPersp(Q_CADEIRA, Z_DAVI), dig = i => [Math.sin(T * 13 + i * 2) * 5, -Math.max(0, Math.sin(T * 11 + i * 1.7)) * 8];
+    const alvo = [lerp(tec.tecladoEsq[0], tec.tecladoDir[0], .05), lerp(tec.tecladoEsq[0], tec.tecladoDir[0], .4)].map((ax, i) => paraLocal([ax + dig(i)[0], tec.tecladoEsq[1] + dig(i)[1]], px, py, k));
+    pessoa(DAVI_CASA, { x: px, y: py, s: k, yaw: .55, dir: 1, t: T, ...sent, maosMundo: alvo, formaMaos: ['relaxada', 'relaxada'],
+      ex: expEm(tl, [[0, 'curioso'], [3, 'alegria']]), piscar: piscada(T, 20), olhar: [.5, .3] });
+  } });
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalCompositeOperation = 'soft-light'; X.fillStyle = 'rgba(255,190,120,.22)'; X.fillRect(0, 0, W, H); X.globalCompositeOperation = 'source-over';
+  const k = E.back(inv(PW('real', 5), PW('real', 5) + .3, T)); if (k > 0) { X.save(); X.translate(W / 2, 420); X.scale(k, k); rr(-330, -70, 660, 140, 30, 'rgba(255,255,255,.96)', 0); txt('tarefas mudam', 0, -16, 44, '#1d1428'); txt('empregos se transformam', 0, 34, 30, '#6a5f80', { font: 'Inter,sans-serif', weight: '800' }); X.restore() }
   POS.tinta = [255, 230, 190, .06]; POS.raios = [760, 380, .2];
 } });
 cue(PR, 'teclado', { dur: 5 }); musica(PR, LI('davi_fim'), 'esperanca', .4);
 
 plano({ id: 'davi_fim', a: LI('davi_fim') - .15, b: LF('davi_fim') + .4, trans: { tipo: 'corte', d: 0 }, leg: { y: 1340, alt: 560 }, desenha(T, tl) {
-  CAM.x = -100; CAM.y = -520; CAM.z = 1.75; CAM.ab = 18; X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#f2d9b8'; X.fillRect(0, 0, W, H); camada(.95, () => X.drawImage(quarto(T, 1), -1200, -1100));
-  camada(1, () => pessoa(DAVI_CASA, { x: -120, y: 40, s: 1, yaw: .15, t: T, ex: EXP.alegria, piscar: piscada(T, 21), boca: bocaFala(T, fon('davi_fim')), maos: [[170, -790 + Math.sin(T * 6) * 14], [-86, -203]], formaMaos: ['punho', 'relaxada'] }));
+  // mesmo quarto: Davi se levanta da cadeira e fala de frente, ao lado da escrivaninha
+  CAM.x = 420; CAM.y = -540; CAM.z = 1.75; CAM.ab = 14;
+  quartoC7(T, { modo: 'assistente', uniforme: false, luz: 1.1, tv: .5, pessoaNaFrente: true, pessoa: () => {
+    const [px, py, k] = posPersp(400, -60);
+    pessoa(DAVI_CASA, { x: px, y: py, s: k, yaw: .15, t: T, ex: EXP.alegria, piscar: piscada(T, 21), boca: bocaFala(T, fon('davi_fim')), maos: [[170, -790 + Math.sin(T * 6) * 14], [-86, -203]], formaMaos: ['punho', 'relaxada'] });
+  } });
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalCompositeOperation = 'soft-light'; X.fillStyle = 'rgba(255,190,120,.22)'; X.fillRect(0, 0, W, H); X.globalCompositeOperation = 'source-over';
   POS.tinta = [255, 230, 190, .06];
 } });
 musica(LI('davi_fim') - .15, LF('davi_fim') + .4, 'esperanca', .45);
