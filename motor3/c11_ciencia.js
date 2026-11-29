@@ -61,6 +61,6 @@ function cenaInclinacao(T, o = {}) {        // Terra no centro (0,0) do mundo, S
     X.setLineDash([6, 10]); line(0, -R * 1.55, 0, R * 1.55, 2, 'rgba(234,242,255,.35)'); X.setLineDash([]);       // vertical de referência
     X.beginPath(); X.arc(0, 0, R * 1.25, -PI / 2, -PI / 2 + tilt, tilt < 0); X.strokeStyle = CIEN.luz; X.lineWidth = 4; X.stroke();
     txt((tilt * 180 / PI).toFixed(1) + '°', Math.sin(tilt / 2) * R * 1.45, -Math.cos(tilt / 2) * R * 1.45 - 10, 44, CIEN.luz, { font: 'Inter,sans-serif', weight: '800' });
-    txt(k > .3 ? 'Without the Moon, the tilt could wander (illustrative, over millions of years)' : 'Earth’s tilt: 23.4° — the reason we have seasons', 0, R * 1.95, 30, CIEN.texto, { font: 'Inter,sans-serif', weight: '600' });
+    txt(k > .3 ? 'Without the Moon, the tilt could slowly vary over millions of years — not overnight (illustrative)' : 'Earth’s tilt: 23.4° — the reason we have seasons', 0, R * 1.95, 30, CIEN.texto, { font: 'Inter,sans-serif', weight: '600' });
   });
 }

@@ -1,4 +1,4 @@
-// C11.1 + C11.2 (fbm3 e background) + C11.3 (texturaId em sprite e worldPlanet), alterações do ChatGPT — escrito pelo ChatGPT; integrado pelo Claude sem alterações.
+// C11.1 + C11.2 (fbm3 e background) + C11.3 (texturaId, rotação para leste, quality .82 no vertical), alterações do ChatGPT — escrito pelo ChatGPT; integrado pelo Claude sem alterações.
 // Versão C11.1 aprovada guardada em motor3/referencia/c11_espaco_v2_C11.1.js (recuperação; não é carregada).
 // ==========================================================
 // C11.1 - Astronomia cinematográfica
@@ -445,7 +445,7 @@ const C111 = (() => {
 
         const u =
           Math.atan2(px, nz) / TAU +
-          .5 + rotation;
+          .5 - rotation;   // C11.3 aprovada: - rotation = Terra gira para leste
 
         const v =
           Math.asin(clamp(py, -1, 1)) /
@@ -534,7 +534,7 @@ const C111 = (() => {
 
     const resolution = Math.round(clamp(
       projectedDiameter *
-        (o.quality ?? 1),
+        (o.quality ?? (H > W ? .82 : 1)),   // C11.3 aprovada: .82 padrão no vertical
       160,
       1200
     ));
