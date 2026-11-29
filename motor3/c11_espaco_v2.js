@@ -1,4 +1,5 @@
-// C11.1 — astronomia cinematográfica escrita pelo ChatGPT; integrada pelo Claude sem alterações.
+// C11.1 + C11.2 (fbm3 e background substituídos pelo ChatGPT) — escrito pelo ChatGPT; integrado pelo Claude sem alterações.
+// Versão C11.1 aprovada guardada em motor3/referencia/c11_espaco_v2_C11.1.js (recuperação; não é carregada).
 // ==========================================================
 // C11.1 - Astronomia cinematográfica
 // Autor: ChatGPT
@@ -81,26 +82,37 @@ const C111 = (() => {
   }
 
   function fbm3(x, y, z, seed, octaves = 5) {
-    let value = 0;
-    let weight = 0;
-    let amp = .5;
+  let value = 0;
+  let weight = 0;
+  let amp = .5;
 
-    for (let i = 0; i < octaves; i++) {
-      value += noise3(
-        x, y, z,
-        seed + i * 31
-      ) * amp;
+  for (let i = 0; i < octaves; i++) {
 
-      weight += amp;
+    value += noise3(
+      x, y, z,
+      seed + i * 31
+    ) * amp;
 
-      x *= 2.03;
-      y *= 2.03;
-      z *= 2.03;
-      amp *= .5;
-    }
+    weight += amp;
 
-    return value / weight;
+    const nx =
+      .8 * x + .6 * y;
+
+    const ny =
+      -.36 * x + .48 * y + .8 * z;
+
+    const nz =
+      .48 * x - .64 * y + .6 * z;
+
+    x = nx * 2.03 + 17.13;
+    y = ny * 2.03 + 9.27;
+    z = nz * 2.03 + 13.81;
+
+    amp *= .5;
   }
+
+  return value / weight;
+}
 
   function sphere(u, v) {
     const lon = u * TAU;
@@ -592,63 +604,77 @@ const C111 = (() => {
 
   function background(seed, T) {
 
-    X.save();
+  X.save();
+  X.setTransform(1, 0, 0, 1, 0, 0);
 
-    X.setTransform(1, 0, 0, 1, 0, 0);
+  const g = X.createRadialGradient(
+    W * .36, H * .35, 0,
+    W * .36, H * .35,
+    Math.max(W, H)
+  );
 
-    const g = X.createRadialGradient(
-      W * .36, H * .35, 0,
-      W * .36, H * .35,
-      Math.max(W, H)
-    );
+  g.addColorStop(0, "#14263D");
+  g.addColorStop(.5, "#081321");
+  g.addColorStop(1, "#02050B");
 
-    g.addColorStop(0, "#14263D");
-    g.addColorStop(.5, "#081321");
-    g.addColorStop(1, "#02050B");
+  X.fillStyle = g;
+  X.fillRect(0, 0, W, H);
+  X.restore();
 
-    X.fillStyle = g;
-    X.fillRect(0, 0, W, H);
+  const vertical = H > W;
+  const S = Math.min(W, H) / 1080;
 
-    X.restore();
+  for (const p of [.015, .05, .12]) {
 
-    for (const p of [.015, .05, .12]) {
+    camada(p, () => {
 
-      camada(p, () => {
+      X.save();
 
-        for (let i = 0; i < 240; i++) {
+      for (let i = 0; i < 320; i++) {
 
-          const n = seed + i * 17 + p * 100;
+        const n = seed + i * 17 + p * 100;
 
-          const x =
-            (hash(n) - .5) * W * 2.5;
+        const x =
+          (hash(n) - .5) * W * 2;
 
-          const y =
-            (hash(n + 1) - .5) * H * 2.5;
+        const y =
+          (hash(n + 1) - .5) * H * 2;
 
-          const brightness = hash(n + 2);
+        const b = hash(n + 2);
 
-          X.globalAlpha =
-            .10 + brightness * .65;
+        const r = S * (
+          (vertical ? .85 : .55) +
+          b ** 4 * 2.1
+        );
 
-          X.fillStyle = "#EAF2FF";
+        X.globalAlpha =
+          .23 + b * .72;
+
+        X.fillStyle =
+          i % 11 === 0
+            ? "#F6D7AD"
+            : i % 7 === 0
+            ? "#ACD9FF"
+            : "#EAF2FF";
+
+        X.beginPath();
+        X.arc(x, y, r, 0, TAU);
+        X.fill();
+
+        if (b > .985) {
+
+          X.globalAlpha = .16;
 
           X.beginPath();
-
-          X.arc(
-            x,
-            y,
-            .35 + brightness ** 5 * 1.5,
-            0,
-            TAU
-          );
-
+          X.arc(x, y, r * 2.1, 0, TAU);
           X.fill();
         }
+      }
 
-        X.globalAlpha = 1;
-      });
-    }
+      X.restore();
+    });
   }
+}
 
   function drawWorld(options = {}) {
 
