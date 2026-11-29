@@ -1,10 +1,24 @@
-  erro voxcpm n1 TypeError("VoxCPM._generate() got an unexpected keyword argument 'seed'")
-  erro voxcpm n2 TypeError("VoxCPM._generate() got an unexpected keyword argument 'seed'")
-  erro voxcpm d1 TypeError("VoxCPM._generate() got an unexpected keyword argument 'seed'")
-  erro voxcpm n3 TypeError("VoxCPM._generate() got an unexpected keyword argument 'seed'")
-  erro voxcpm n4 TypeError("VoxCPM._generate() got an unexpected keyword argument 'seed'")
-  erro voxcpm n1 TypeError("VoxCPM._generate() got an unexpected keyword argument 'seed'")
-  erro voxcpm n2 TypeError("VoxCPM._generate() got an unexpected keyword argument 'seed'")
-  erro voxcpm d1 TypeError("VoxCPM._generate() got an unexpected keyword argument 'seed'")
-  erro voxcpm n3 TypeError("VoxCPM._generate() got an unexpected keyword argument 'seed'")
-  erro voxcpm n4 TypeError("VoxCPM._generate() got an unexpected keyword argument 'seed'")
+  ok avaliacao_voz/saida_torch/voxcpm/voxcpm2-s42 _voz_narrador 4.80s
+  ok avaliacao_voz/saida_torch/voxcpm/voxcpm2-s42 n1 4.80s
+  tempo 90.9
+  ok avaliacao_voz/saida_torch/voxcpm/voxcpm2-s42 n2 3.04s
+  tempo 74.6
+  ok avaliacao_voz/saida_torch/voxcpm/voxcpm2-s42 _voz_davi 2.08s
+  ok avaliacao_voz/saida_torch/voxcpm/voxcpm2-s42 d1 2.08s
+  tempo 42.8
+  ok avaliacao_voz/saida_torch/voxcpm/voxcpm2-s42 n3 6.72s
+  tempo 126.1
+  ok avaliacao_voz/saida_torch/voxcpm/voxcpm2-s42 n4 3.84s
+  tempo 76.2
+  ok avaliacao_voz/saida_torch/voxcpm/voxcpm2-s7 _voz_narrador 5.76s
+  ok avaliacao_voz/saida_torch/voxcpm/voxcpm2-s7 n1 5.76s
+  tempo 108.4
+  ok avaliacao_voz/saida_torch/voxcpm/voxcpm2-s7 n2 3.36s
+  tempo 68.5
+  ok avaliacao_voz/saida_torch/voxcpm/voxcpm2-s7 _voz_davi 2.40s
+  ok avaliacao_voz/saida_torch/voxcpm/voxcpm2-s7 d1 2.40s
+  tempo 46.4
+  ok avaliacao_voz/saida_torch/voxcpm/voxcpm2-s7 n3 6.40s
+  tempo 121.7
+  ok avaliacao_voz/saida_torch/voxcpm/voxcpm2-s7 n4 4.32s
+  tempo 85.7
