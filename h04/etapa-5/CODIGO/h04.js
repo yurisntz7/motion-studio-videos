@@ -158,11 +158,19 @@ plano({ id: 'todos', a: PT, b: LF('todos') + .3, trans: { tipo: 'chicote', d: .3
 cue(PW('todos', 6), 'carro_passa', { perto: 1 }); cue(PW('todos', 7), 'bip_caixa'); cue(PW('todos', 8), 'bip_monitor'); cue(PW('todos', 9), 'teclado', { dur: 1.5 }); cue(PT, 'whoosh');
 musica(PT, LF('todos') + .3, 'tensao', .45);
 
+// posição de cada pessoa da multidão (fmi/hipotese): a mesma fórmula do desenho, para a câmera (C8) seguir alguém
+const vPovo = i => (40 + 30 * hash(i)) * (i % 2 ? 1 : -1), xPovo = (i, T) => -1700 + i * 175 - vPovo(i) * PF + vPovo(i) * T;
+const ROSTO_POVO = 40 - 558 * .8;   // altura do rosto das pessoas da multidão (escala .8)
 // ================= FMI: multidão, 40% acendem =================
 const PF = LF('todos') + .3;
-plano({ id: 'fmi', a: PF, b: LF('fmi') + .3, trans: { tipo: 'fusao', d: .4 }, desenha(T, tl) {
+plano({ id: 'fmi', a: PF, b: LF('fmi') + .3, trans: DIRECAO.transicao({ motivo: 'revelacao' }), desenha(T, tl) {
   const k40 = E.inOut(inv(PW('fmi', 14) - .2, PW('fmi', 17), T));
-  CAM.x = lerp(-150, 150, tl / 7); CAM.y = -1000; CAM.z = .62; CAM.ab = 3;
+  // C8: geral da rua → acompanha uma pessoa em "Fundo Monetário" → close no rosto em "inteligência" → geral para os 40% e o título
+  tomadas(T, this.a, this.b, [
+    { t: this.a, tipo: 'geral', alvo: { x: 0, y: -300, largura: 950, altura: 600 } },
+    { t: PW('fmi', 4), tipo: 'medio', alvo: T => ({ x: xPovo(10, T), y: -210, largura: 260, altura: 520 }) },
+    { t: PW('fmi', 10), tipo: 'close', alvo: T => ({ x: xPovo(10, T), y: ROSTO_POVO, largura: 150, altura: 170 }) },
+    { t: PW('fmi', 13) - .25, tipo: 'geral', alvo: { x: 0, y: -260, largura: 1000, altura: 500 }, telaY: 1150 }]);
   rua(T, { p1: () => { for (let i = 0; i < 20; i++) { const C = POVO[i % 4], v = (40 + 30 * hash(i)) * (i % 2 ? 1 : -1), x0 = -1700 + i * 175 - v * PF, x = x0 + v * T; const acesa = hash(i * 7) < .4 && k40 > hash(i * 3) * .9;
         if (acesa) { X.save(); X.globalAlpha = .55 * k40; ci(x, -260, 130, '#b98cff', 0); X.restore() } andar(C, T, x0, v, .8, 40) } } });
   titulo(T, PW('fmi', 14) - .2, this.b + .2, [[['~40%', '#ffb36b']], [['dos empregos podem ser afetados', '#ffffff']], [['(FMI, 2024)', '#cfc6e6']]], 380, 46);
@@ -173,8 +181,14 @@ musica(PF, LF('fmi') + .3, 'tensao', .4); cue(PW('fmi', 14), 'brilho');
 const PH = LF('fmi') + .3;
 plano({ id: 'hipotese', a: PH, b: LF('hipotese') + .55, trans: { tipo: 'corte', d: 0 }, desenha(T, tl) {
   const kall = E.out(inv(PW('hipotese', 4) - .2, PW('hipotese', 4) + .6, T));
-  CAM.x = 0; CAM.y = lerp(-1000, -1150, tl / 5); CAM.z = lerp(.62, .55, tl / 5); CAM.ab = 3;
-  rua(T, { pal: palMix2(PALETAS.manha, PALETAS.tensao, kall * .6), p1: () => { for (let i = 0; i < 20; i++) { const v = (40 + 30 * hash(i)) * (i % 2 ? 1 : -1), x0 = -1700 + i * 175 - v * PF, x = x0 + v * T; X.save(); X.globalAlpha = .55 * kall; ci(x, -260, 130, '#b98cff', 0); X.restore(); andar(POVO[i % 4], T, x0, v, .8, 40, kall > .5 ? EXP.surpresa : EXP.neutro) } } });
+  // C8: geral → médio da multidão acendendo ("todos") → Davi no meio dela ("o Davi") → close no rosto em "e o aluguel?"
+  tomadas(T, this.a, this.b, [
+    { t: this.a, tipo: 'geral', alvo: { x: 0, y: -260, largura: 950, altura: 500 } },
+    { t: PW('hipotese', 4), tipo: 'medio', alvo: { x: 0, y: -230, largura: 700, altura: 520 }, dolly: .04 },
+    { t: PW('hipotese', 12), tipo: 'medio', alvo: { x: 40, y: -260, largura: 280, altura: 620 } },
+    { t: PW('hipotese', 16), tipo: 'close', alvo: { x: 46, y: -518, largura: 200, altura: 220 }, telaY: 1130 }]);
+  rua(T, { pal: palMix2(PALETAS.manha, PALETAS.tensao, kall * .6), p1: () => { for (let i = 0; i < 20; i++) { const v = (40 + 30 * hash(i)) * (i % 2 ? 1 : -1), x0 = -1700 + i * 175 - v * PF, x = x0 + v * T; X.save(); X.globalAlpha = .55 * kall; ci(x, -260, 130, '#b98cff', 0); X.restore(); andar(POVO[i % 4], T, x0, v, .8, 40, kall > .5 ? EXP.surpresa : EXP.neutro) }
+    pessoa(DAVI, { x: 40, y: 40, s: 1, yaw: .15, t: T, ex: expEm(T, [[PH, 'preocupado'], [PW('hipotese', 16), 'medo']]), piscar: piscada(T, 12), olhar: [0, .1], maos: [[70, -250], [-70, -250]], formaMaos: ['relaxada', 'relaxada'] }) } });   // Davi parado: a multidão passa por ele
   selo(T, PH + .1, this.b, 'HIPÓTESE: 100% dos empregos', '#ffe08a'); titulo(T, PW('hipotese', 16), this.b + .2, [['E O ALUGUEL?']], 760, 84, '#ffffff'); POS.tinta = PALETAS.tensao.tinta;
 } });
 cue(PW('hipotese', 4), 'impacto_suave'); cue(PW('hipotese', 16), 'riser', { dur: 1.0 }); musica(PH, LF('hipotese') + .55, 'suspense', .45);
@@ -222,9 +236,14 @@ cue(PW('donos', 10), 'zumbido_servidor', { dur: 1.2 }); cue(PW('donos', 12), 've
 
 // ================= P3: quem não tem nada — contraste e chuva =================
 const P3a = LF('donos') + .45;
-plano({ id: 'nada', a: P3a, b: LF('nada') + .55, trans: { tipo: 'fusao', d: .5 }, desenha(T, tl) {
+plano({ id: 'nada', a: P3a, b: LF('nada') + .55, trans: DIRECAO.transicao({ motivo: 'reflexao', anterior: 'chicote', duracao: LF('nada') + .55 - P3a }), desenha(T, tl) {
   const d = this.b - this.a, k = cl(tl / d), split = E.inOut(inv(PW('nada', 8), PW('nada', 11), T));
-  CAM.x = lerp(-250, 250, k); CAM.y = -560; CAM.z = .9; CAM.ab = 6;
+  // C8: médio do Davi → close em "nada" → médio à esquerda quando a tela divide → close final em "desigualdade" (metade esquerda)
+  tomadas(T, this.a, this.b, [
+    { t: this.a, tipo: 'medio', alvo: { x: -200, y: -260, largura: 300, altura: 600 } },
+    { t: PW('nada', 4), tipo: 'close', alvo: { x: -190, y: -500, largura: 200, altura: 240 } },
+    { t: PW('nada', 8), tipo: 'medio', alvo: { x: -200, y: -280, largura: 300, altura: 620 }, telaX: 290 },
+    { t: PW('nada', 14), tipo: 'close', alvo: { x: -190, y: -500, largura: 200, altura: 240 }, telaX: 270 }]);
   rua(T, { pal: PALETAS.tempestade, sol: null, p1: () => { pessoa(DAVI, { x: -200, y: 40, s: 1, yaw: .3, t: T, ex: expEm(tl, [[0, 'tristeza'], [3, 'desespero']]), piscar: piscada(T, 13), maos: [[86, -240], [-86, -240]], formaMaos: ['aberta', 'aberta'] });
     X.save(); X.translate(-200, 40); X.globalAlpha = .9; rr(70, -330, 50, 60, 10, '#f4f4f0', 4); rr(-120, -330, 50, 60, 10, '#f4f4f0', 4); X.restore() } });
   chuva(T, 160, 1, .15);
@@ -235,11 +254,17 @@ cue(P3a, 'chuva', { dur: LF('nada') - P3a + .6 }); cue(PW('nada', 11), 'impacto_
 
 // ================= virada: preços despencam, entregas por drone =================
 const PV = LF('nada') + .55;
-plano({ id: 'virada', a: PV, b: LF('virada') + .3, trans: { tipo: 'fusao', d: .5 }, desenha(T, tl) {
+plano({ id: 'virada', a: PV, b: LF('virada') + .3, trans: DIRECAO.transicao({ motivo: 'contraste' }), desenha(T, tl) {
   const w = [PW('virada', 9), PW('virada', 10), PW('virada', 11)].map(x => x - .1);
-  CAM.x = lerp(-200, 200, tl / 8); CAM.y = -500; CAM.z = 1.12; CAM.ab = 8;   // o MESMO mercado da montagem 'todos'
+  // C8 (o MESMO mercado da montagem 'todos'): geral → robô do caixa em "máquinas fazendo tudo" → cliente e preços → close no sorriso.
+  // Âncora do robô projetada à mão (z = 270 → escala .856); não depende do PERSP do quadro anterior (determinístico).
+  tomadas(T, this.a, this.b, [
+    { t: this.a, tipo: 'geral', alvo: { x: -60, y: -430, largura: 1000, altura: 820 } },
+    { t: PW('virada', 4), tipo: 'medio', alvo: { x: 80, y: -273, largura: 260, altura: 430 } },
+    { t: PW('virada', 8), tipo: 'medio', alvo: { x: -200, y: -450, largura: 700, altura: 800 } },
+    { t: PW('virada', 14), tipo: 'close', alvo: { x: -200, y: -490, largura: 180, altura: 200 } }]);
   interiorPersp(T, mercadoParede(), { cena: () => { mercadoCena(T, { semLuminarias: true });   // sem luminárias: o título e as etiquetas ocupam o alto
-    const it = [['R$ 30', 'R$ 3'], ['R$ 120', 'R$ 12'], ['R$ 80', 'R$ 8']]; it.forEach(([de, pa], i) => etiqueta(CAM.x + (i - 1) * 300, -800 + Math.sin(T * 2 + i) * 8, de, pa, cl((T - w[i]) / .5), 1.2));   // dentro do quadro e acima das cabeças
+    const it = [['R$ 30', 'R$ 3'], ['R$ 120', 'R$ 12'], ['R$ 80', 'R$ 8']]; const ke = E.back(inv(PW('virada', 8) - .35, PW('virada', 8), T)); if (ke > 0) it.forEach(([de, pa], i) => etiqueta(CAM.x + (i - 1) * 300, -800 + Math.sin(T * 2 + i) * 8, de, pa, cl((T - w[i]) / .5), 1.2 * ke));   // preços entram junto com "comida" (antes disputavam espaço com o título)   // dentro do quadro e acima das cabeças
     for (let i = 0; i < 3; i++) { const x = ((T * 260 + i * 700) % 2600) - 1300, y = -900 + i * 90; X.save(); X.translate(x, y); rr(-60, -14, 120, 28, 10, '#2a3348', 4); for (const k of [-1, 1]) { line(k * 50, -14, k * 70, -40, 5, '#2a3348'); el(k * 70, -44, 40 * Math.abs(Math.sin(T * 40 + i)), 6, '#9aa6b2', 0) } rr(-34, 14, 68, 50, 6, '#c8a06a', 4); X.restore() }
     pessoa(POVO[1], { x: -200, y: 40, s: .95, yaw: .3, dir: 1, t: T, ex: EXP.alegria, piscar: piscada(T, 14) }) } });
   titulo(T, PW('virada', 3), PW('virada', 8), [['A VIRADA']], 380, 70, '#7fe0a8'); POS.tinta = PALETAS.manha.tinta;
@@ -248,8 +273,13 @@ cue(PW('virada', 3), 'brilho'); for (let i = 0; i < 3; i++) cue(PW('virada', 9 +
 
 // ================= tempo livre: praça — cuidar, criar, conversar =================
 const PL = LF('virada') + .3;
-plano({ id: 'tempo', a: PL, b: LF('tempo') + .55, trans: { tipo: 'chicote', d: .3 }, desenha(T, tl) {
-  CAM.x = lerp(-450, 430, E.inOut(tl / 7.5)); CAM.y = lerp(-440, -400, inv(5.5, 7.5, tl)); CAM.z = lerp(1, 1.18, E.inOut(inv(5.5, 7.5, tl))); CAM.ab = 8;   // aproxima da conversa no fim
+plano({ id: 'tempo', a: PL, b: LF('tempo') + .55, trans: DIRECAO.transicao({ motivo: 'deslocamento', movimento: true, duracao: LF('tempo') + .55 - PL }), desenha(T, tl) {
+  // C8: geral da praça → "cuidar" (Davi e dona Rosa) → "criar" (pintura) → "conversar" (banco), cortes nas palavras
+  tomadas(T, this.a, this.b, [
+    { t: this.a, tipo: 'geral', alvo: { x: -330, y: -360, largura: 1000, altura: 640 } },
+    { t: PW('tempo', 5), tipo: 'medio', alvo: { x: -790, y: -300, largura: 480, altura: 620 } },
+    { t: PW('tempo', 15), tipo: 'medio', alvo: { x: 170, y: -300, largura: 480, altura: 620 } },
+    { t: PW('tempo', 17), tipo: 'medio', alvo: { x: 685, y: -260, largura: 520, altura: 520 }, dolly: .05 }]);
   desenhaCeu(PALETAS.tarde, [300, 640, 90]); camada(.1, () => nuvens(T, 6, -1300, 600, 25, 1.3)); camada(.62, () => X.drawImage(predioMeio(), -2100, -1010));
   camada(.92, () => { for (const x of [-1300, -500, 700, 1500]) arvore(x, 0, 1.1, Math.sin(T * 1.3 + x) * .02, (x / 100) & 3, T) });
   camada(1, () => { rr(-2600, 0, 5200, 1400, 0, '#8cc46a', 0); rr(-2600, 30, 5200, 60, 0, '#d9c49a', 0);
