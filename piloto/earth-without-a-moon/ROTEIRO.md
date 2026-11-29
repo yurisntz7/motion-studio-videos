@@ -32,8 +32,11 @@ Texto: revisão do ChatGPT (29/11), usado sem alterações. Sequência visual: C
 - **Inclinação:** Laskar et al. (1993) mostraram que, sem a Lua, a obliquidade poderia variar de forma caótica e ampla em milhões de anos; trabalhos posteriores (Lissauer et al., 2012) sugerem variações menores. Por isso o texto diz "could drift more" e "Scientists still debate how much". [Laskar, Joutel & Robutel 1993 (Nature)](https://perso.imcce.fr/jacques-laskar/pdf/Laskar_Joutel_Robutel_1993.pdf) · [Space.com: Earth's Moon may not be critical to life](https://www.space.com/28472-earth-moon-life-oddity.html)
 - **Créditos de imagem** (descrição e tela): "Imagery: NASA Earth Observatory (Blue Marble: Next Generation) · NASA's Scientific Visualization Studio (CGI Moon Kit)". Sem logos da NASA e sem sugerir endosso.
 
-## O que falta antes de renderizar o piloto
-1. ✅ ChatGPT: C11.4 (campo, cidade pequena e floresta, com e sem Lua) e revisão do texto. Integrados.
-2. ✅ Claude: poças de maré, recife noturno e ajuste das texturas da NASA (nuvens mais leves, superfície mais clara, lado noturno escuro).
-3. ⏳ Claude: montagem dos planos com a C8.1, legendas em inglês, trilha e efeitos sonoros.
-4. ⏳ Yuri: confirmar am_michael ouvindo o rascunho novo (`rascunho_am_michael.mp3`, texto revisado). A renderização completa só depois disso.
+## Situação (29/11)
+1. ✅ ChatGPT: C11.4 e revisão do texto, integrados.
+2. ✅ Claude: montagem com 16 planos, legendas em inglês, trilha e efeitos. Voz am_michael com emoções leves (82 s; Whisper sem erros).
+3. ✅ Yuri: "Está bom" ao rascunho da voz e às folhas.
+4. ✅ Render vertical 1080x1920, 60 FPS, 83,5 s, 7,1 Mb/s, −14,6 LUFS. Auditoria técnica **APROVADA**; falta a aprovação humana.
+   - A escuridão do campo sem luar está declarada como pausa intencional.
+   - O vídeo fica fora do Git (72 MB) e foi enviado ao Yuri pela conversa. Folha: `folha_piloto_v1.jpg`.
+5. ⏳ Nada foi publicado. Antes de publicar: aprovação do Yuri, criação do canal Beyond Reality (ele cria) e a autorização dele.
