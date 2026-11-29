@@ -743,23 +743,6 @@ function cabeca(C, o = {}, ex = EXP.neutro, t = 0) {
 }
 
 function gorro(C, phi) { const off = -Math.sin(phi) * 12; X.beginPath(); X.arc(off, -42, 84, PI * 1.02, TAU - .02); X.closePath(); fs(C.gorro, 5); rr(-86 + off, -58, 172, 32, 14, '#f4f4f4', 5); ci(off * 1.3, -134, 18, '#f4f4f4', 5) }
-function cabelo(C, phi, back, vento, t) {
-  const R = CORPO.R, k = Math.sin(phi), off = -k * 22, vx = vento * 34 + Math.sin(t * 9) * vento * 8;
-  if (C.gorro) return;
-  if (C.coque) { // cabelo curto preso (Rosa)
-    X.beginPath(); X.moveTo(-R * .98, -2); X.bezierCurveTo(-R * 1.08, -R * 1.22, R * 1.08, -R * 1.22, R * .98, -2); X.quadraticCurveTo(R * .7, -R * .55 , off * .4, -R * .62); X.quadraticCurveTo(-R * .7, -R * .55, -R * .98, -2); X.closePath(); fs(C.cabelo, 5);
-    X.strokeStyle = C.cabeloL; X.lineWidth = 5; X.beginPath(); X.arc(off - 22, -R * .78, 20, PI * 1.1, PI * 1.6); X.stroke(); return }
-  // cachos (Davi): nuvem de círculos com volume e mola do vento
-  const base = back ? [[-74, -18], [-66, -56], [-42, -82], [-8, -94], [28, -90], [58, -74], [78, -42], [80, -10], [58, 14], [28, 24], [-6, 26], [-38, 20], [-64, 8]]
-    : [[-80, -26], [-76, -60], [-54, -88], [-20, -102], [16, -104], [50, -92], [74, -66], [84, -32]];
-  const pts = base.map(([x, y], i) => { let xx = x; if (!back && k * x > 0) xx = x * (1 - .55 * Math.abs(k)); const sway = (y < -40 ? 1 : .4) * (vx + Math.sin(t * 7 + i) * vento * 6); return [xx + off * (back ? 0 : (y < -40 ? 1 : .6)) + sway, y - (!back && k * x > 0 ? Math.abs(k) * 6 : 0) - 6] });
-  X.lineWidth = 10; X.strokeStyle = OL; for (const p of pts) { X.beginPath(); X.arc(p[0], p[1], 27, 0, TAU); X.stroke() }
-  if (!back) { X.beginPath(); X.ellipse(off * .6 + vx * .5, -80, 74, 22, 0, 0, TAU); X.stroke() }
-  X.fillStyle = C.cabelo; for (const p of pts) { X.beginPath(); X.arc(p[0], p[1], 27, 0, TAU); X.fill() }
-  if (!back) { X.beginPath(); X.ellipse(off * .6 + vx * .5, -80, 74, 22, 0, 0, TAU); X.fill() } else { X.beginPath(); X.ellipse(0, -36, 84, 64, 0, 0, TAU); X.fill() }
-  X.strokeStyle = C.cabeloL; X.lineWidth = 6; X.lineCap = 'round'; for (const p of pts.slice(2, 6)) { X.beginPath(); X.arc(p[0] - 5, p[1] - 10, 11, PI * 1.1, PI * 1.6); X.stroke() }
-}
-
 // ---------- corpo inteiro (com física corporal) ----------
 // Os pés vivem no referencial do chão (y = 0 é o piso sob o personagem; valores > 0 descem, ex.: cama
 // mais baixa que a câmera; < 0 sobem, ex.: degrau). O quadril se move SOBRE os pés (o.pelve e o.bob);
@@ -861,10 +844,523 @@ function pessoa(C, o) {
 function copoAcai(nivel = 1) { X.save(); X.translate(10, -6); poly([[-24, -78], [24, -78], [18, 0], [-18, 0]], '#f6f2fb', 4); X.save(); X.beginPath(); X.rect(-30, -78 + (1 - nivel) * 60, 60, 80); X.clip(); poly([[-22, -72], [22, -72], [17, -2], [-17, -2]], '#5e2a6e', 0); X.restore(); rr(-27, -88, 54, 13, 6, '#6e3a86', 4); line(8, -88, 18, -130, 6, '#e8484a'); X.restore() }
 function regador() { X.save(); rr(-10, -40, 64, 46, 10, '#4cc38a', 4); line(50, -30, 90, -60, 8, '#4cc38a'); line(-4, -36, -4, -66, 6, '#3a9c6c'); X.restore() }
 
-// celular segurado de verdade: aparelho com a tela virada para o rosto, polegar por cima da borda (desenhar como item da mão)
-function celularNaMao(ang = -1.15, texto = true) { X.save(); X.rotate(ang); X.translate(14, -20);
-  rr(-26, -48, 52, 96, 9, '#1d1428', 3); rr(-21, -42, 42, 82, 6, texto ? '#e9e4f5' : '#2a2340', 0);
-  if (texto) { rr(-17, -36, 34, 22, 4, '#ffffff', 0); rr(-14, -33, 8, 8, 2, '#7a3fb0', 0); X.fillStyle = '#1d1428'; X.fillRect(-4, -32, 18, 3); X.fillRect(-14, -21, 26, 3) }
-  X.restore() }
 // chinelos no chão (objeto independente até o pé encostar)
 function chinelosChao(x, y, cor = '#3fae6a') { for (const dx of [0, 46]) { X.save(); X.translate(x + dx, y); X.globalAlpha = .25; el(0, 4, 34, 6, '#000', 0); X.globalAlpha = 1; rr(-30, -6, 60, 12, 6, cor, 4); X.beginPath(); X.moveTo(-8, -4); X.lineTo(4, -16); X.lineTo(14, -4); X.lineWidth = 5; X.strokeStyle = shade(cor, -.25); X.stroke(); X.restore() } }
+
+// C2 e C3 — escritas pelo ChatGPT (etapa 4, desenvolvimento compartilhado); integradas pelo Claude sem alterações.
+function cabelo(
+  C,
+  phi,
+  back,
+  vento = 0,
+  t = 0,
+  opcoes = {}
+) {
+  if (C.gorro) return;
+
+  const R = CORPO.R;
+  const yaw = cl(phi / (PI / 2));
+  const cor = C.cabelo || '#1a1320';
+  const luz = C.cabeloL || shade(cor, .16);
+  const sombra = shade(cor, -.22);
+
+  const deitado = !!opcoes.deitado;
+  const v = cl(vento, -1, 1);
+
+  X.save();
+  X.scale(R / 72, R / 72);
+
+  X.lineCap = 'round';
+  X.lineJoin = 'round';
+
+  function vista(a, b, c) {
+    return yaw <= .5
+      ? lerp(a, b, yaw * 2)
+      : lerp(b, c, (yaw - .5) * 2);
+  }
+
+  function ponto(x, y) {
+    const altura = cl((-y - 48) / 65);
+
+    const movimento =
+      altura * v *
+      (7 + Math.sin(t * 7 + x * .035) * 3);
+
+    let px = x + movimento;
+    let py = y;
+
+    if (deitado) {
+      const excesso = Math.max(0, -y - 55);
+      py += excesso * .22;
+
+      if (x < -52) {
+        px += (-52 - x) * .20;
+      }
+    }
+
+    return [px, py];
+  }
+
+  function M(x, y) {
+    X.moveTo(...ponto(x, y));
+  }
+
+  function L(x, y) {
+    X.lineTo(...ponto(x, y));
+  }
+
+  function Q(x1, y1, x2, y2) {
+    X.quadraticCurveTo(
+      ...ponto(x1, y1),
+      ...ponto(x2, y2)
+    );
+  }
+
+  function B(x1, y1, x2, y2, x3, y3) {
+    X.bezierCurveTo(
+      ...ponto(x1, y1),
+      ...ponto(x2, y2),
+      ...ponto(x3, y3)
+    );
+  }
+
+  function preencher(forma, largura = 4.5) {
+    X.beginPath();
+    forma();
+
+    X.fillStyle = cor;
+    X.fill();
+
+    X.strokeStyle = OL;
+    X.lineWidth = largura;
+    X.stroke();
+  }
+
+  function detalhe(forma, corLinha, largura) {
+    X.beginPath();
+    forma();
+
+    X.strokeStyle = corLinha;
+    X.lineWidth = largura;
+    X.stroke();
+  }
+
+  if (C.coque) {
+
+    function formaRosa() {
+
+      if (back) {
+        M(-66, 12);
+
+        B(-79, -22, -74, -67, -43, -82);
+        B(-18, -97, 28, -91, 53, -73);
+        B(77, -49, 76, -7, 63, 17);
+        Q(40, 39, 0, 40);
+        Q(-45, 35, -66, 12);
+
+        X.closePath();
+        return;
+      }
+
+      const frente = vista(65, 66, 53);
+      const topo = vista(0, -7, -14);
+
+      M(vista(-68, -67, -61), 2);
+
+      B(
+        -81, -30,
+        -69, -72,
+        -40, -82
+      );
+
+      B(
+        -20, -94,
+        topo + 30, -91,
+        frente - 9, -64
+      );
+
+      Q(
+        frente + 5, -51,
+        frente, -36
+      );
+
+      B(
+        frente - 15, -53,
+        topo + 16, -66,
+        topo - 6, -60
+      );
+
+      B(
+        -39, -56,
+        -53, -32,
+        vista(-68, -67, -61), 2
+      );
+
+      X.closePath();
+    }
+
+    preencher(formaRosa, 4);
+
+    X.save();
+    X.beginPath();
+    formaRosa();
+    X.clip();
+
+    for (let i = 0; i < 5; i++) {
+      const inicio = vista(46, 42, 31) - i * 17;
+
+      detalhe(() => {
+        M(inicio, -54 - i * 2);
+
+        B(
+          inicio - 12, -72,
+          -32, -79,
+          -54, -42 + i * 6
+        );
+      }, i % 2 ? luz : sombra, 2.5);
+    }
+
+    X.restore();
+
+    if (back) {
+      const bx = -Math.sin(phi) * 12;
+      const by = -74;
+
+      el(bx, by, 28, 25, cor, 4);
+
+      detalhe(() => {
+        M(bx - 15, by - 8);
+
+        Q(
+          bx + 1, by - 21,
+          bx + 16, by - 5
+        );
+      }, luz, 3);
+    }
+
+    X.restore();
+    return;
+  }
+
+  function formaCachos() {
+
+    if (back) {
+
+      M(-72, 5);
+
+      Q(-94, -12, -79, -34);
+      Q(-94, -56, -69, -69);
+      Q(-68, -91, -41, -91);
+      Q(-24, -114, 0, -102);
+      Q(23, -115, 40, -94);
+      Q(67, -99, 72, -71);
+      Q(96, -61, 82, -35);
+      Q(95, -12, 72, 8);
+
+      Q(56, 29, 33, 25);
+      Q(12, 38, -8, 28);
+      Q(-33, 35, -48, 19);
+      Q(-67, 22, -72, 5);
+
+      X.closePath();
+      return;
+    }
+
+    const esquerda = vista(-72, -77, -78);
+    const direita = vista(72, 62, 49);
+
+    M(esquerda + 9, -12);
+
+    Q(
+      esquerda - 19, -12,
+      esquerda - 12, -39
+    );
+
+    Q(
+      esquerda - 23, -58,
+      esquerda + 1, -69
+    );
+
+    Q(
+      vista(-78, -83, -88), -92,
+      vista(-52, -65, -70), -91
+    );
+
+    Q(
+      vista(-47, -59, -66), -111,
+      vista(-23, -37, -49), -104
+    );
+
+    Q(
+      vista(-6, -21, -35), -124,
+      vista(11, -4, -18), -111
+    );
+
+    Q(
+      vista(36, 20, 4), -123,
+      vista(47, 30, 15), -101
+    );
+
+    Q(
+      direita + 7, -105,
+      direita - 1, -80
+    );
+
+    Q(
+      direita + 17, -72,
+      direita, -52
+    );
+
+    Q(
+      direita + 5,
+      vista(-23, -54, -56),
+
+      vista(57, 49, 34),
+      vista(-19, -57, -59)
+    );
+
+    Q(
+      vista(52, 42, 30), -47,
+      vista(35, 25, 17), -53
+    );
+
+    Q(
+      vista(20, 10, 1), -45,
+      vista(3, -10, -20), -54
+    );
+
+    Q(
+      vista(-14, -27, -38), -46,
+      vista(-32, -45, -54), -51
+    );
+
+    Q(
+      vista(-43, -51, -59), -39,
+      vista(-49, -59, -66), -24
+    );
+
+    Q(
+      esquerda + 9, 3,
+      esquerda + 9, -12
+    );
+
+    X.closePath();
+  }
+
+  preencher(formaCachos, 4.6);
+
+  X.save();
+
+  X.beginPath();
+  formaCachos();
+  X.clip();
+
+  const cachos = back
+    ? [
+        [-58, -45, 21],
+        [-37, -72, 23],
+        [-9, -87, 25],
+        [23, -84, 22],
+        [53, -64, 21],
+        [57, -31, 22],
+        [-25, -40, 23],
+        [10, -42, 24],
+        [-37, -7, 21],
+        [20, -8, 24]
+      ]
+    : [
+        [vista(-59, -68, -70), -48, 21],
+        [vista(-40, -55, -63), -77, 23],
+        [vista(-14, -29, -43), -91, 24],
+        [vista(16, -3, -21), -92, 24],
+        [vista(43, 25, 9), -78, 23],
+        [vista(60, 44, 28), -61, 18],
+        [vista(-24, -40, -50), -64, 21],
+        [vista(8, -12, -29), -65, 20]
+      ];
+
+  cachos.forEach(([x, y, r], i) => {
+    const [px, py] = ponto(x, y);
+
+    X.save();
+    X.globalAlpha *= .70;
+
+    el(
+      px,
+      py,
+      r,
+      r * (deitado ? .78 : .94),
+      shade(cor, .035 + (i % 3) * .018),
+      0
+    );
+
+    X.restore();
+
+    X.beginPath();
+
+    X.ellipse(
+      px,
+      py,
+      r * .78,
+      r * .74,
+      0,
+      PI * .94,
+      PI * 1.76
+    );
+
+    X.strokeStyle = sombra;
+    X.lineWidth = 2.3;
+    X.stroke();
+
+    if (i % 2 === 0 || i === 3) {
+      X.beginPath();
+
+      X.ellipse(
+        px - 3,
+        py - 4,
+        r * .53,
+        r * .49,
+        0,
+        PI * 1.08,
+        PI * 1.55
+      );
+
+      X.strokeStyle = luz;
+      X.lineWidth = 3.2;
+      X.stroke();
+    }
+  });
+
+  X.restore();
+  X.restore();
+}
+
+function polegarCelular(cor, lado = 1) {
+
+  if (!cor) return;
+
+  X.save();
+
+  X.scale(lado, 1);
+
+  X.beginPath();
+
+  MapaPolegar();
+
+  function MapaPolegar() {
+    X.moveTo(-28, 25);
+
+    X.quadraticCurveTo(
+      -24, 15,
+      -17, 11
+    );
+
+    X.lineTo(-11, 6);
+
+    X.quadraticCurveTo(
+      -6, 3,
+      -3, 8
+    );
+
+    X.quadraticCurveTo(
+      0, 13,
+      -7, 18
+    );
+
+    X.lineTo(-17, 28);
+
+    X.quadraticCurveTo(
+      -22, 33,
+      -28, 25
+    );
+
+    X.closePath();
+  }
+
+  X.fillStyle = cor;
+  X.fill();
+
+  X.strokeStyle = OL;
+  X.lineWidth = 2.6;
+  X.lineJoin = 'round';
+  X.stroke();
+
+  X.beginPath();
+
+  X.moveTo(-19, 18);
+  X.quadraticCurveTo(-16, 20, -14, 24);
+
+  X.strokeStyle = shade(cor, -.18);
+  X.lineWidth = 1.5;
+  X.stroke();
+
+  X.restore();
+}
+
+function celularNaMao(
+  ang = -1.15,
+  texto = true,
+  corMao = null,
+  ladoPolegar = 1
+) {
+  X.save();
+
+  X.rotate(ang);
+  X.translate(14, -20);
+
+  rr(
+    -26, -48,
+    52, 96,
+    9,
+    '#1d1428',
+    3
+  );
+
+  rr(
+    -21, -42,
+    42, 82,
+    6,
+    texto ? '#e9e4f5' : '#2a2340',
+    0
+  );
+
+  ci(0, -45, 1.5, '#70677d', 0);
+
+  if (texto) {
+
+    rr(
+      -17, -36,
+      34, 22,
+      4,
+      '#ffffff',
+      0
+    );
+
+    rr(
+      -14, -33,
+      8, 8,
+      2,
+      '#7a3fb0',
+      0
+    );
+
+    X.fillStyle = '#1d1428';
+
+    X.fillRect(-4, -32, 18, 3);
+    X.fillRect(-14, -21, 26, 3);
+  }
+
+  rr(
+    -8, 35,
+    16, 2,
+    1,
+    '#958da2',
+    0
+  );
+
+  if (corMao) {
+    polegarCelular(corMao, ladoPolegar);
+  }
+
+  X.restore();
+}
