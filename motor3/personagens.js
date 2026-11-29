@@ -32,6 +32,15 @@ const EXP = {
   determinado:{ brow: -.6, browY: 4, lid: .85, pup: 1, sorri: -.1, boca: 'fechada', abre: 0, rubor: .2 },
   susto:      { brow: 1.2, browY: -20, lid: 1.25, pup: .6, sorri: -.3, boca: 'aberta', abre: 1, rubor: 0 }
 };
+// C4 — expressões emocionais escritas pelo ChatGPT (etapa 5); integradas pelo Claude sem alterações.
+EXP.surpresa = { brow: .75, browY: -13, lid: 1.12, pup: .88, sorri: 0, boca: 'o', abre: .48, rubor: .12 };
+EXP.susto = { brow: 1.15, browY: -19, lid: 1.25, pup: .62, sorri: 0, boca: 'o', abre: .95, rubor: 0 };
+EXP.choque = { brow: 1.18, browY: -12, lid: 1.17, pup: .68, sorri: 0, boca: 'o', abre: .72, rubor: 0 };
+EXP.preocupado = { brow: .95, browY: -5, lid: .91, pup: .94, sorri: -.85, boca: 'fechada', abre: 0, rubor: .08, assim: .18 };
+EXP.medo = { brow: 1.1, browY: -10, lid: 1.09, pup: .74, sorri: 0, boca: 'o', abre: .38, rubor: 0, suor: .45 };
+EXP.desespero = { brow: 1.2, browY: -13, lid: 1.10, pup: .72, sorri: 0, boca: 'o', abre: .98, rubor: .10, suor: .6, lagrima: 1 };
+EXP.tristeza = { brow: 1.05, browY: -3, lid: .72, pup: 1.02, sorri: -.90, boca: 'fechada', abre: 0, rubor: .08 };
+
 function mixExp(a, b, k) { const r = {}; for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) { const va = a[key] ?? (typeof b[key] === 'number' ? 0 : b[key]), vb = b[key] ?? (typeof a[key] === 'number' ? 0 : a[key]); r[key] = typeof va === 'number' ? lerp(va, vb, k) : (k < .5 ? va : vb) } return r }
 // sequência de expressões no tempo: [[t, 'nome'], ...] com transição de 0,25 s
 function expEm(t, seq, tr = .25) { let cur = EXP[seq[0][1]]; for (let i = 1; i < seq.length; i++) { const [t0, n] = seq[i]; if (t >= t0) cur = mixExp(cur, EXP[n], cl((t - t0) / tr)) } return cur }

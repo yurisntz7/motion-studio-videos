@@ -58,7 +58,7 @@ plano({ id: 'quarto', a: QA, b: LF('davi_demitido') + .4, leg: { y: 1420, alt: 1
     if (!segura) celularEmPe(CEL[0], CEL[1] + 8, T, T > .2 && T < T_PEGA, T > .3 ? 'x' : '');
     if (tc < ETAPAS_CAMA.pesChao - .15) chinelosChao(150, 0, DAVI_CASA.sapato);
     pessoa({ ...DAVI_CASA, calcado: tc < ETAPAS_CAMA.pesChao - .15 ? 'descalco' : 'chinelo' }, { x: 0, y: 0, s: 1, yaw: tc < ETAPAS_CAMA.giraIni ? .85 : .5, dir: 1, t: T, ...p, cotovelo: segura ? [[-.2, 1], null] : undefined,
-      ex: levantando ? expEm(T, [[T_LEVANTA, 'surpresa'], [PW('davi_demitido', 2) - .2, 'desespero']]) : lendo ? expEm(T, [[T_LE, 'curioso'], [T_LE + .5, 'surpresa'], [NOTIF[4].t, 'susto']]) : (EXP[p.ex] || EXP.neutro),
+      ex: levantando ? expEm(T, [[T_LEVANTA, 'surpresa'], [PW('davi_demitido', 2) - .2, 'desespero']]) : lendo ? expEm(T, [[T_LE, 'curioso'], [T_LE + .5, 'surpresa'], [NOTIF[4].t, 'susto'], [NOTIF[4].t + .6, 'choque']]) : (EXP[p.ex] || EXP.neutro),
       piscar: tc < ETAPAS_CAMA.desperta ? 1 : (p.piscar ?? piscada(T, 3)), boca: bocaFala(T, fon('davi_demitido')), olhar: segura ? [.35, .6] : [0, 0],
       formaMaos: segura ? ['celular', (p.formaMaos || [])[1] || 'relaxada'] : p.formaMaos, item: [segura ? () => celularNaMao(-1.1, true, DAVI_CASA.pele) : null, null] });
     if (tc < ETAPAS_CAMA.sentaIni) travesseiroFrente(0, 0, 1);
