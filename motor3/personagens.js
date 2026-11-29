@@ -86,20 +86,207 @@ function piscada(t, semente = 1) {
 }
 
 // ---------- mão com dedos ----------
+// C6 — mãos e dedos escritos pelo ChatGPT (fase do episódio); integrados pelo Claude sem alterações.
 const MAOS = {
-  relaxada: { dedos: [[.95, -.3], [1, -.1], [.95, .1], [.85, .3]], dobra: .55, pol: [.7, -1.1] },
-  aberta:   { dedos: [[1.15, -.45], [1.25, -.15], [1.2, .15], [1.05, .45]], dobra: 0, pol: [.9, -1.3] },
-  punho:    { dedos: [[.55, -.3], [.6, -.1], [.6, .1], [.55, .3]], dobra: 1, pol: [.5, -.6] },
-  aponta:   { dedos: [[1.35, -.08], [.55, .05], [.52, .2], [.5, .35]], dobra: .9, pol: [.6, -.8] },
-  segura:   { dedos: [[.8, -.25], [.85, -.05], [.82, .15], [.75, .32]], dobra: .75, pol: [.75, -.9] },
-  joinha:   { dedos: [[.55, -.2], [.58, 0], [.56, .18], [.52, .34]], dobra: 1, pol: [1.2, -1.75] },
-  celular:  { dedos: [[.7, -.15], [.74, .05], [.72, .22], [.66, .38]], dobra: .85, pol: [.95, -1.45] }
+  relaxada: { dedos: [[24, -.12, .35], [29, -.03, .30], [26, .09, .38], [20, .22, .46]], polegar: [20, -1.05, .45], palma: 1, dobra: .35 },
+  aberta: { dedos: [[27, -.33, .02], [32, -.08, .02], [29, .15, .04], [23, .38, .08]], polegar: [23, -1.05, .05], palma: 1.06, dobra: 0 },
+  punho: { dedos: [[25, -.08, .96], [30, 0, 1], [27, .06, 1], [21, .14, .95]], polegar: [20, -.62, .90], palma: 1.03, dobra: 1 },
+  aponta: { dedos: [[31, -.08, 0], [29, .02, .95], [26, .08, .98], [20, .16, 1]], polegar: [19, -.65, .80], palma: 1, dobra: .85 },
+  segura: { dedos: [[26, -.12, .72], [30, -.03, .82], [27, .10, .86], [21, .23, .86]], polegar: [22, -.66, .80], palma: 1, dobra: .8 },
+  celular: { dedos: [[25, -.06, .72], [29, .03, .82], [26, .13, .88], [20, .25, .92]], polegar: [22, -.85, .75], palma: 1, dobra: .85 },
+  joinha: { dedos: [[25, -.05, .98], [29, .03, 1], [26, .12, 1], [20, .20, 1]], polegar: [29, -1.48, .04], palma: 1, dobra: 1 }
 };
-function mao(x, y, ang, forma, cor, s = 1) {
-  const m = MAOS[forma] || MAOS.relaxada; X.save(); X.translate(x, y); X.rotate(ang); X.scale(s, s);
-  const dedos = () => m.dedos.forEach(([l, a], i) => { const L = 26 * l, w = 11 - i * .7; const x1 = 10 + Math.cos(a) * 6, y1 = Math.sin(a) * 14, x2 = x1 + Math.cos(a * .5) * L * (1 - m.dobra * .4), y2 = y1 + Math.sin(a * .5) * L * .45 + m.dobra * 8; limb([[x1, y1], [x2, y2]], w, cor, 3.5) });
-  const pol = () => { const [pl, pa] = m.pol; limb([[2, -8], [2 + Math.cos(pa) * 22 * pl, -8 + Math.sin(pa) * 22 * pl]], 11, cor, 3.5) };
-  if (m.dobra > .6) { dedos(); el(4, 0, 18, 16, cor, 3.5); pol() } else { el(4, 0, 18, 16, cor, 3.5); dedos(); pol() }
+
+function pontosDedoMao(bx, by, comprimento, angulo, flexao) {
+  const f = cl(flexao);
+  const partes = [comprimento * .44, comprimento * .33, comprimento * .23];
+  const angulos = [angulo, angulo + f * .13, angulo + f * .22];
+  const projecoes = [lerp(1, .43, f), lerp(1, .22, f), lerp(1, .15, f)];
+  const pontos = [[bx, by]];
+  let x = bx;
+  let y = by;
+  for (let i = 0; i < 3; i++) {
+    const d = partes[i] * projecoes[i];
+    x += Math.cos(angulos[i]) * d;
+    y += Math.sin(angulos[i]) * d;
+    pontos.push([x, y]);
+  }
+  return pontos;
+}
+
+function caminhoDedoMao(pontos, larguras) {
+  const esquerda = [];
+  const direita = [];
+  for (let i = 0; i < pontos.length; i++) {
+    const anterior = pontos[Math.max(0, i - 1)];
+    const seguinte = pontos[Math.min(pontos.length - 1, i + 1)];
+    const dx = seguinte[0] - anterior[0];
+    const dy = seguinte[1] - anterior[1];
+    const d = Math.hypot(dx, dy) || 1;
+    const nx = -dy / d;
+    const ny = dx / d;
+    const r = larguras[i] / 2;
+    esquerda.push([pontos[i][0] + nx * r, pontos[i][1] + ny * r]);
+    direita.push([pontos[i][0] - nx * r, pontos[i][1] - ny * r]);
+  }
+  const n = pontos.length - 1;
+  X.moveTo(esquerda[0][0], esquerda[0][1]);
+  for (let i = 1; i < n; i++) {
+    X.quadraticCurveTo(esquerda[i][0], esquerda[i][1], (esquerda[i][0] + esquerda[i + 1][0]) / 2, (esquerda[i][1] + esquerda[i + 1][1]) / 2);
+  }
+  X.lineTo(esquerda[n][0], esquerda[n][1]);
+  const dx = pontos[n][0] - pontos[n - 1][0];
+  const dy = pontos[n][1] - pontos[n - 1][1];
+  const d = Math.hypot(dx, dy) || 1;
+  const r = larguras[n] / 2;
+  X.quadraticCurveTo(pontos[n][0] + dx / d * r * 1.4, pontos[n][1] + dy / d * r * 1.4, direita[n][0], direita[n][1]);
+  for (let i = n - 1; i > 0; i--) {
+    X.quadraticCurveTo(direita[i][0], direita[i][1], (direita[i][0] + direita[i - 1][0]) / 2, (direita[i][1] + direita[i - 1][1]) / 2);
+  }
+  X.lineTo(direita[0][0], direita[0][1]);
+  X.closePath();
+}
+
+function desenharDedoMao(pontos, largura, cor, flexao = 0) {
+  const f = cl(flexao);
+  const larguras = [largura, largura * .91, largura * .80, largura * .70];
+  X.save();
+  X.lineCap = 'round';
+  X.lineJoin = 'round';
+  X.beginPath();
+  caminhoDedoMao(pontos, larguras);
+  X.fillStyle = cor;
+  X.fill();
+  X.strokeStyle = OL;
+  X.lineWidth = 2.4;
+  X.stroke();
+  X.save();
+  X.beginPath();
+  caminhoDedoMao(pontos, larguras);
+  X.clip();
+  X.globalAlpha *= .32;
+  X.beginPath();
+  X.moveTo(pontos[0][0], pontos[0][1] + largura * .28);
+  for (let i = 1; i < pontos.length; i++) {
+    X.lineTo(pontos[i][0], pontos[i][1] + largura * .26);
+  }
+  X.strokeStyle = shade(cor, -.24);
+  X.lineWidth = largura * .28;
+  X.stroke();
+  X.restore();
+  if (f < .68) {
+    for (let i = 1; i <= 2; i++) {
+      const a = pontos[i - 1];
+      const b = pontos[i];
+      const c = pontos[i + 1];
+      const dx = c[0] - a[0];
+      const dy = c[1] - a[1];
+      const d = Math.hypot(dx, dy) || 1;
+      const nx = -dy / d;
+      const ny = dx / d;
+      const r = larguras[i] * .25;
+      X.beginPath();
+      X.moveTo(b[0] - nx * r, b[1] - ny * r);
+      X.quadraticCurveTo(b[0] + .6, b[1] + .4, b[0] + nx * r, b[1] + ny * r);
+      X.strokeStyle = shade(cor, -.20);
+      X.lineWidth = 1.15;
+      X.stroke();
+    }
+  }
+  X.restore();
+}
+
+function mao(x, y, ang, forma, cor, s = 1, opcoes = {}) {
+  const m = MAOS[forma] || MAOS.relaxada;
+  const lado = opcoes.lado === -1 ? -1 : 1;
+  const sombra = shade(cor, -.17);
+  const luz = shade(cor, .10);
+  X.save();
+  X.translate(x, y);
+  X.rotate(ang);
+  X.scale(s, s * lado);
+  X.lineCap = 'round';
+  X.lineJoin = 'round';
+  const bases = [[13, -10.5], [16, -3.5], [15, 3.8], [12, 10.5]];
+  const larguras = [8.8, 9.2, 8.6, 7.1];
+  const dedos = m.dedos.map(([L, a, f], i) => {
+    const base = bases[i];
+    return { pontos: pontosDedoMao(base[0], base[1] * m.palma, L, a, f), largura: larguras[i], flexao: f };
+  });
+  for (let i = 3; i >= 0; i--) {
+    const d = dedos[i];
+    desenharDedoMao(d.pontos, d.largura, cor, d.flexao);
+  }
+  const p = m.palma;
+  function formaPalma() {
+    X.moveTo(-11, -9);
+    X.quadraticCurveTo(-3, -11, 0, -13 * p);
+    X.bezierCurveTo(6, -16 * p, 14, -15 * p, 19, -11 * p);
+    X.quadraticCurveTo(22, -5 * p, 21, 3 * p);
+    X.quadraticCurveTo(21, 12 * p, 13, 15 * p);
+    X.bezierCurveTo(6, 16 * p, 0, 11 * p, -11, 9);
+    X.closePath();
+  }
+  X.beginPath();
+  formaPalma();
+  X.fillStyle = cor;
+  X.fill();
+  X.strokeStyle = OL;
+  X.lineWidth = 3;
+  X.stroke();
+  X.save();
+  X.beginPath();
+  formaPalma();
+  X.clip();
+  X.globalAlpha *= .52;
+  el(7, 11, 16, 6, sombra, 0);
+  X.restore();
+  X.save();
+  X.globalAlpha *= .32;
+  el(5, -7, 9, 5, luz, 0);
+  X.restore();
+  const [Lp, ap, fp] = m.polegar;
+  const bx = 2;
+  const by = -10 * p;
+  const l1 = Lp * .56 * lerp(1, .85, fp);
+  const l2 = Lp * .44 * lerp(1, .60, fp);
+  const x1 = bx + Math.cos(ap) * l1;
+  const y1 = by + Math.sin(ap) * l1;
+  const ap2 = ap + fp * 1.05;
+  const x2 = x1 + Math.cos(ap2) * l2;
+  const y2 = y1 + Math.sin(ap2) * l2;
+  const polegar = [[bx, by], [x1, y1], [x2, y2]];
+  if (forma === 'celular') {
+    X.beginPath();
+    caminhoDedoMao([[bx, by], [lerp(bx, x1, .60), lerp(by, y1, .60)]], [11, 9]);
+    X.fillStyle = cor;
+    X.fill();
+    X.strokeStyle = OL;
+    X.lineWidth = 2.4;
+    X.stroke();
+  } else {
+    X.beginPath();
+    caminhoDedoMao(polegar, [11.5, 10, 8]);
+    X.fillStyle = cor;
+    X.fill();
+    X.strokeStyle = OL;
+    X.lineWidth = 2.5;
+    X.stroke();
+  }
+  X.beginPath();
+  X.moveTo(3, -7);
+  X.quadraticCurveTo(11, -3, 8, 6);
+  X.strokeStyle = sombra;
+  X.lineWidth = 1.65;
+  X.stroke();
+  if (m.dobra < .6) {
+    X.beginPath();
+    X.moveTo(2, 7);
+    X.quadraticCurveTo(8, 9, 14, 5);
+    X.strokeStyle = sombra;
+    X.lineWidth = 1.3;
+    X.stroke();
+  }
   X.restore();
 }
 // C5 — boca tensa escrita pelo ChatGPT (etapa 6); integrada pelo Claude sem alterações.
