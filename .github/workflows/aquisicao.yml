@@ -1,0 +1,42 @@
+# Aquisição de texturas (Claude). Autorizada pelo Yuri: só baixa os arquivos do pedido.json, confere, registra
+# fonte/crédito/licença/sha256 e grava na branch `recursos`. Separada de qualquer publicação.
+name: Aquisição de texturas
+on:
+  push:
+    branches: [aquisicao-texturas]
+    paths: [pedido.json]
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar, conferir e converter
+        run: |
+          set -e
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick >/dev/null
+          mkdir -p r
+          python3 - <<'PY'
+          import json, hashlib, subprocess, urllib.request, datetime
+          p = json.load(open('pedido.json')); man = {"gerado_em": datetime.datetime.utcnow().isoformat() + "Z", "arquivos": {}}
+          sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
+          for a in p["arquivos"]:
+              orig = "r/_" + a["id"]
+              req = urllib.request.Request(a["url"], headers={"User-Agent": "motion-studio-texturas/1.0"})
+              open(orig, "wb").write(urllib.request.urlopen(req, timeout=300).read())
+              dims = subprocess.check_output(["identify", "-format", "%wx%h", orig + "[0]"]).decode()
+              w, h = map(int, dims.split("x")); assert abs(w / h - 2) < .02, f"{a['id']}: não é 2:1 ({dims})"
+              out = "r/" + a["saida"]
+              if a.get("redimensionar"): subprocess.check_call(["convert", orig + "[0]", "-resize", a["redimensionar"] + "!", "-quality", "92", out])
+              else: subprocess.check_call(["cp", orig, out])
+              man["arquivos"][a["saida"]] = {k: a[k] for k in ("id", "url", "pagina", "credito", "licenca")} | {"dimensoes_original": dims, "sha256_original": sha(orig), "sha256": sha(out), "bytes": len(open(out, 'rb').read())}
+          json.dump(man, open("r/manifesto.json", "w"), ensure_ascii=False, indent=1)
+          print(json.dumps(man, ensure_ascii=False, indent=1))
+          PY
+          rm -f r/_*
+      - name: Gravar na branch recursos (sem publicar nada)
+        run: |
+          cd r && git init -q && git checkout -q -b recursos && git add . \
+          && git -c user.name=actions -c user.email=actions@github.com commit -qm "Texturas NASA com manifesto (fonte, crédito, licença, sha256)" \
+          && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" recursos
