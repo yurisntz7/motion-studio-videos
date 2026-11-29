@@ -19,3 +19,25 @@ function titulo(T, a, b, linhas, y, tam = 64, cor = '#ffffff') { const k = inv(a
     partes.forEach((p, j) => { txt(p[0], x + ws[j] / 2, y + i * tam * 1.15, tam, p[1], { lw: 12, stroke: 'rgba(15,10,25,.85)' }); x += ws[j] }) }); X.globalAlpha = 1 }
 // selo pequeno (hipótese, local) no canto superior esquerdo, dentro da área segura
 function selo(T, a, b, texto, cor = '#ffffff', fundo = 'rgba(20,14,34,.72)') { const k = inv(a, a + .3, T) * (1 - inv(b - .3, b, T)); if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = k; X.font = '34px "Archivo Black"'; const w = X.measureText(texto).width + 60; rr(80, 300, w, 70, 20, fundo, 0); txt(texto, 80 + w / 2, 337, 34, cor); X.globalAlpha = 1 }
+
+// Notificações de celular na tela: texto medido (encolhe e corta com "…" se precisar), cartões que nunca se
+// sobrepõem (posição fixa por índice), entrada progressiva e registro em REG.areas (a legenda desvia delas).
+function pilhaNotificacoes(T, itens, o = {}) {
+  const x0 = o.x ?? W / 2, y0 = o.y ?? 300, larg = o.largura ?? 900, esc = o.escala ?? 1, gap = 18;
+  X.setTransform(1, 0, 0, 1, 0, 0); let y = y0;
+  for (const it of itens) {
+    if (T < it.t) continue;
+    const k = E.back(inv(it.t, it.t + .3, T)) * (it.fim ? 1 - inv(it.fim - .25, it.fim, T) : 1); const s = (it.escala ?? esc);
+    const h = 116 * s, w = larg * s, pad = 24 * s, ic = 76 * s;
+    let tamT = 44 * s, tamS = 30 * s, maxT = w - ic - pad * 3;
+    X.font = `${tamT}px "Archivo Black"`; let tt = it.titulo; while (X.measureText(tt).width > maxT && tamT > 30 * s) { tamT -= 2; X.font = `${tamT}px "Archivo Black"` }
+    while (X.measureText(tt).width > maxT && tt.length > 4) tt = tt.slice(0, -2).trimEnd() + '…';
+    if (k > 0) { X.save(); X.globalAlpha = cl(k); X.translate(x0, y + h / 2); X.scale(.94 + .06 * k, .94 + .06 * k);
+      X.shadowColor = 'rgba(10,6,20,.45)'; X.shadowBlur = 24; rr(-w / 2, -h / 2, w, h, 26 * s, 'rgba(255,255,255,.97)', 0); X.shadowColor = 'transparent';
+      rr(-w / 2 + pad, -ic / 2, ic, ic, 18 * s, it.cor || '#7a3fb0', 0);
+      const tx = -w / 2 + pad * 2 + ic; txt(it.sub || '', tx, -h * .2, tamS, '#6a5f80', { font: 'Inter,sans-serif', weight: '800', align: 'left' });
+      txt(tt, tx, h * .17, tamT, '#1d1428', { align: 'left' }); X.restore();
+      REG.areas = REG.areas || []; REG.areas.push({ x0: x0 - w / 2, x1: x0 + w / 2, y0: y, y1: y + h }) }
+    y += h + gap;
+  }
+}

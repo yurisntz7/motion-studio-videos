@@ -26,47 +26,48 @@ function rua(T, o = {}) {
 // ================= abertura (item 18 e 30): sem sonho. O fato principal aparece logo: notificação de demissão =================
 // ================= QUARTO: despertar real, celular, notificações e levantar (plano-sequência) =================
 // Origem do personagem = beira da cama. O corpo segue acordarLevantar() (física corporal do motor).
-const QA = 0, T_ACORDA = PW('acorda', 1), T0_CAMA = T_ACORDA - ETAPAS_CAMA.desperta;      // olhos abrem em "acorda"
-const T_PEGA = T_ACORDA + 1.6, T_LE = T_PEGA + .9, T_LEVANTA = LI('davi_demitido') - .25;       // pega o celular / lê / levanta
-// a 1ª notificação aparece aos 0,35 s (o acontecimento principal nos 3 primeiros segundos); as outras chegam enquanto ele lê
-const NOTIFS = [[.35, 'Sua vaga agora é de uma IA', 'IA · Recursos Humanos', '#7a3fb0'], [T_LE + .3, 'Grupo do trabalho: 47 mensagens', 'Equipe Atendimento', '#36a46a'],
-  [T_LE + 1.0, 'Último salário depositado', 'Banco', '#2f7fd0'], [T_LE + 1.7, 'IA assume empregos no país', 'TV Notícias', '#e8484a']];
-function bolhaNotif(T, t0, i, titulo, sub, cor) { const k = E.back(inv(t0, t0 + .28, T)); if (k <= 0) return; X.setTransform(1, 0, 0, 1, 0, 0); X.save(); X.translate(W / 2, 330 + i * 124 * E.out(cl((T - t0) / .3))); const esc = (i === 0 && T < T_PEGA) ? 1.22 : 1; X.scale((.92 + .08 * k) * esc, (.92 + .08 * k) * esc); X.globalAlpha = cl(k);
-  X.shadowColor = 'rgba(10,6,20,.45)'; X.shadowBlur = 24; rr(-410, -54, 820, 108, 26, 'rgba(255,255,255,.97)', 0); X.shadowColor = 'transparent';
-  rr(-390, -36, 72, 72, 18, cor, 0); txt(sub, 30, -22, 30, '#6a5f80', { font: 'Inter,sans-serif', weight: '800' }); txt(titulo, 30, 18, 42, '#1d1428'); X.restore() }
-plano({ id: 'quarto', a: QA, b: LF('davi_demitido') + .4, leg: { y: 1380, alt: 560 }, desenha(T, tl) {
-  const tc = T - T0_CAMA, lendo = T >= T_LE, levantando = T >= T_LEVANTA;
-  // tempo do corpo: até sentar (2,9 s) segue a cama; parado sentado lendo; depois termina de levantar
-  let tCorpo = cl(tc, 0, ETAPAS_CAMA.giraIni); if (levantando) tCorpo = lerp(ETAPAS_CAMA.giraIni, ETAPAS_CAMA.fim, cl((T - T_LEVANTA) / 3.2));
-  const p = acordarLevantar(Math.max(0, tCorpo));
-  // pegar o celular da coberta (inclina e alcança), trazer ao peito, segurar enquanto levanta
-  const cel = [-120, -198], pega = inv(T_PEGA, T_PEGA + .55, T), traz = inv(T_PEGA + .55, T_LE, T);
-  if (T >= T_PEGA && !levantando) { p.inclTronco = (p.inclTronco || 0) + .38 * Math.sin(pega * PI / 2) * (1 - traz); p.maosMundo = [traz < 1 ? [lerp(lerp(30, cel[0], E.inOut(pega)), -40, E.inOut(traz)), lerp(lerp(-300, cel[1], E.inOut(pega)), -520, E.inOut(traz))] : null, p.maosMundo ? p.maosMundo[1] : null]; if (traz >= 1) p.maos = [[96, -420], p.maos ? p.maos[1] : undefined] }
+const QA = 0, T_ACORDA = LF('abertura') - .2, T0_CAMA = T_ACORDA - ETAPAS_CAMA.desperta;      // acorda logo depois de "vibrar"
+const T_SENTADO = T0_CAMA + ETAPAS_CAMA.pesChao, T_PEGA = T_SENTADO + .15, T_LE = T_PEGA + 1.0, T_LEVANTA = LI('davi_demitido') - .25;
+const CEL = [268, -234];                                                                              // celular em pé no criado-mudo
+// O acontecimento principal acontece no cenário (tela do celular) e é reforçado pela notificação grande na tela.
+const NOTIF = [{ t: .35, fim: T_PEGA, titulo: 'Sua vaga agora é de uma IA', sub: 'IA · Recursos Humanos', cor: '#7a3fb0', escala: 1.12 },
+  { t: T_LE, fim: T_LEVANTA + 1.2, titulo: 'Sua vaga agora é de uma IA', sub: 'IA · Recursos Humanos', cor: '#7a3fb0' },
+  { t: T_LE + .6, fim: T_LEVANTA + 1.2, titulo: 'Grupo do trabalho: 47 mensagens', sub: 'Equipe Atendimento', cor: '#36a46a' },
+  { t: T_LE + 1.2, fim: T_LEVANTA + 1.2, titulo: 'Último salário depositado', sub: 'Banco', cor: '#2f7fd0' },
+  { t: T_LE + 1.8, fim: T_LEVANTA + 1.2, titulo: 'IA assume empregos no país', sub: 'TV Notícias', cor: '#e8484a' }];
+plano({ id: 'quarto', a: QA, b: LF('davi_demitido') + .4, leg: { y: 1420, alt: 1420 }, desenha(T, tl) {
+  const tc = T - T0_CAMA, levantando = T >= T_LEVANTA, lendo = T >= T_LE;
+  let tCorpo = Math.min(Math.max(0, tc), ETAPAS_CAMA.levantaIni - .05);                                 // deita → senta → beira da cama
+  if (levantando) tCorpo = lerp(ETAPAS_CAMA.levantaIni, ETAPAS_CAMA.fim, cl((T - T_LEVANTA) / 1.9));
+  const p = acordarLevantar(tCorpo);
+  // pegar o celular: a mão vai do colchão ao criado-mudo e volta à frente do peito (nunca passa pelo rosto)
+  const kp = inv(T_PEGA, T_PEGA + 1.0, T), segura = T >= T_PEGA + .5;
+  if (T >= T_PEGA && !levantando) {
+    p.inclTronco = (p.inclTronco || 0) + .32 * Math.sin(Math.min(kp, .5) * PI) * (kp < .5 ? 1 : 1 - (kp - .5) * 2) + (kp >= 1 ? .1 : 0);
+    p.maosMundo = [caminhoMao(kp, [[50, -CAMA_TOPO - 4], [CEL[0], CEL[1] - 50], [118, -215]]), p.maosMundo ? p.maosMundo[1] : null];
+  }
   if (levantando) { p.maosMundo = [null, p.maosMundo ? p.maosMundo[1] : null]; p.maos = [[96, -420], p.maos ? p.maos[1] : undefined] }
-  const segura = T >= T_PEGA + .45;
-  // câmera: rosto dormindo -> relógio -> rosto -> recua ao sentar -> aproxima no celular -> acompanha o levantar
-  // começa no celular vibrando ao lado do rosto, passa pelo relógio (7:00) e volta ao rosto quando ele acorda
-  const cam = kf(T, [[QA, [-380, -300, 1.7]], [LI('abertura') + .2, [-385, -300, 1.75]], [PW('abertura', 2), [300, -320, 2.0], 'inOut'], [PW('abertura', 4), [-400, -300, 1.8], 'inOut'], [T_ACORDA - .35, [-420, -310, 1.9], 'inOut'],
-    [T_PEGA, [-260, -420, 1.35], 'inOut'], [T_LE + .3, [-170, -520, 1.7], 'inOut'], [T_LEVANTA, [-150, -540, 1.75]], [T_LEVANTA + 3.2, [40, -560, 1.35], 'inOut'], [T_LEVANTA + 5, [60, -560, 1.3]]]);
-  CAM.x = cam[0] + noise1(T * .7) * 8; CAM.y = cam[1] + noise1(T * .6 + 9) * 6; CAM.z = cam[2]; CAM.f = 1; CAM.ab = 18; camShake(T, [[NOTIFS[3][0], .2, 3]]);
+  // câmera: detalhe do celular e do relógio → rosto no travesseiro → acompanha sentar, pegar e ler → levantar
+  const cam = kf(T, [[0, [320, -280, 3.0]], [PW('abertura', 4), [320, -280, 3.05]], [PW('abertura', 7), [-470, -290, 2.0], 'inOut'], [T_ACORDA + .4, [-450, -300, 1.9]],
+    [T0_CAMA + ETAPAS_CAMA.giraIni, [-220, -400, 1.5], 'inOut'], [T_PEGA, [90, -380, 1.5], 'inOut'], [T_LE + .2, [60, -360, 1.9], 'inOut'], [T_LEVANTA, [60, -380, 1.85]], [T_LEVANTA + 2, [60, -560, 1.35], 'inOut']]);
+  CAM.x = cam[0] + noise1(T * .7) * 6; CAM.y = cam[1] + noise1(T * .6 + 9) * 5; CAM.z = cam[2]; CAM.f = 1; CAM.ab = 18; camShake(T, [[NOTIF[4].t, .2, 3]]);
   X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#2b263a'; X.fillRect(0, 0, W, H);
-  camada(.95, () => { X.drawImage(quartoDetalhado(), -1500, -1200); telaTV(330, -820, T, 1); X.save(); X.translate(840, -445); X.scale(.95, .95); telaNotebook(0, 0, T); X.restore(); luzPersiana(T, -1060, -980, 1) });
+  camada(.95, () => { X.drawImage(quartoDetalhado(), -1500, -1200); telaTV(450, -840, T, 1); X.save(); X.translate(840, -445); X.scale(.95, .95); telaNotebook(0, 0, T); X.restore(); luzPersiana(T, -1060, -980, 1) });
   camada(1, () => {
-    camaV2(0, 0); criadoMudo(330, 0); relogio(330, -230, T, T < T_ACORDA + 1);
-    if (!segura) celularMesa(cel[0], cel[1] + 2, T, T > .2 && T < T_PEGA + .4, 1);
-    pessoa(DAVI_CASA, { x: 0, y: 0, s: 1, yaw: .85, dir: 1, t: T, ...p,
-      ex: levantando ? expEm(T, [[T_LEVANTA, 'surpresa'], [PW('davi_demitido', 2) - .2, 'desespero']]) : lendo ? expEm(T, [[T_LE, 'curioso'], [NOTIFS[0][0] + .4, 'surpresa'], [NOTIFS[3][0], 'susto']]) : (EXP[p.ex] || EXP.neutro),
-      piscar: tc < ETAPAS_CAMA.desperta ? 1 : (p.piscar ?? piscada(T, 3)), boca: bocaFala(T, fon('davi_demitido')), olhar: lendo ? [.4, .5] : [0, 0],
-      formaMaos: segura ? ['segura', (p.formaMaos || [])[1] || 'relaxada'] : p.formaMaos, item: [segura ? () => { X.rotate(-.9); celular(4, -24, .42, 0, '', 1) } : null, null] });
+    camaV2(0, 0, { afunda: p.afunda, cabeca: tc < ETAPAS_CAMA.sentaIni ? p.cabecaX : undefined }); criadoMudo(330, 0); relogio(380, -230, T, T < T_ACORDA + 1);
+    if (!segura) celularEmPe(CEL[0], CEL[1] + 8, T, T > .2 && T < T_PEGA, T > .3 ? 'x' : '');
+    pessoa(DAVI_CASA, { x: 0, y: 0, s: 1, yaw: tc < ETAPAS_CAMA.giraIni ? .85 : .5, dir: 1, t: T, ...p,
+      ex: levantando ? expEm(T, [[T_LEVANTA, 'surpresa'], [PW('davi_demitido', 2) - .2, 'desespero']]) : lendo ? expEm(T, [[T_LE, 'curioso'], [T_LE + .5, 'surpresa'], [NOTIF[4].t, 'susto']]) : (EXP[p.ex] || EXP.neutro),
+      piscar: tc < ETAPAS_CAMA.desperta ? 1 : (p.piscar ?? piscada(T, 3)), boca: bocaFala(T, fon('davi_demitido')), olhar: segura ? [.35, .6] : [0, 0],
+      formaMaos: segura ? ['segura', (p.formaMaos || [])[1] || 'relaxada'] : p.formaMaos, item: [segura ? () => { X.rotate(-1.2); celular(0, -20, .42, 0, '', 1) } : null, null] });
     if (tc < ETAPAS_CAMA.giraIni) cobertor(0, 0, 1 - inv(ETAPAS_CAMA.sentaIni, ETAPAS_CAMA.giraIni, tc) * .9);
   });
-  // luz da TV pulsando no rosto e foco nas notificações
   X.setTransform(1, 0, 0, 1, 0, 0); X.globalCompositeOperation = 'soft-light'; X.fillStyle = `rgba(90,140,255,${.12 + .06 * Math.sin(T * 7)})`; X.fillRect(0, 0, W, H); X.globalCompositeOperation = 'source-over';
-  NOTIFS.forEach(([t0, a1, b1, c1], i) => { if ((!levantando || T < T_LEVANTA + 1.2) && (i > 0 || T < T_PEGA || T > T_LE)) bolhaNotif(T, i ? t0 : (T < T_PEGA ? t0 : T_LE), i, a1, b1, c1) });
+  pilhaNotificacoes(T, NOTIF.slice(0, 1), { y: 300 }); pilhaNotificacoes(T, NOTIF.slice(1), { y: 300 });
   POS.tinta = [255, 200, 150, .07]; POS.vinheta = .55; POS.bloom = .28; POS.contraste = 1.05;
 } });
 cue(.3, 'vibracao', { dur: T_PEGA + .3 });
-NOTIFS.forEach(([t0]) => cue(t0, 'notificacao')); cue(T_LE, 'tv_noticias', { dur: LI('davi_demitido') - T_LE }); cue(PWF('davi_demitido', 1) + .15, 'whoosh');
+NOTIF.forEach(n => cue(n.t, 'notificacao')); cue(T_LE, 'tv_noticias', { dur: LI('davi_demitido') - T_LE }); cue(PWF('davi_demitido', 1) + .15, 'whoosh');
 musica(QA, LF('davi_demitido') + .4, 'suspense', .4);
 
 // ================= todos: montagem por profissão (palavra a palavra) =================

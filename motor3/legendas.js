@@ -19,7 +19,8 @@ function legenda(T, yPref = 1300, yAlt = 560) {
   X.setTransform(1, 0, 0, 1, 0, 0); const tam = 66, esp = 26; X.font = `${tam}px "Archivo Black"`;
   const ws = bl.ix.map(i => PAL_LEG[i].w), wd = ws.map(w => X.measureText(w).width), tot = wd.reduce((a, b) => a + b, 0) + esp * (ws.length - 1);
   const maxW = SEGURA.x1 - SEGURA.x0 - 100, sc = Math.min(1, maxW / tot), bw = (tot + 80) * sc, bh = 112 * sc, cx = (SEGURA.x0 + SEGURA.x1) / 2;
-  const cobre = y => REG.rostos.some(r => Math.abs(r.y - y) < r.r + bh / 2 + 10 && Math.abs(r.x - cx) < r.r + bw / 2);
+  const cobre = y => REG.rostos.some(r => Math.abs(r.y - y) < r.r + bh / 2 + 10 && Math.abs(r.x - cx) < r.r + bw / 2) ||
+    (REG.areas || []).some(a => y + bh / 2 > a.y0 && y - bh / 2 < a.y1 && cx + bw / 2 > a.x0 && cx - bw / 2 < a.x1);
   let y = yPref; if (cobre(y)) y = cobre(yAlt) ? yPref : yAlt;
   y = cl(y, SEGURA.y0 + bh / 2, SEGURA.y1 - bh / 2);
   const k = E.back(inv(bl.a, bl.a + .12, T));
@@ -28,7 +29,7 @@ function legenda(T, yPref = 1300, yAlt = 560) {
   X.shadowColor = 'rgba(10,6,20,.45)'; X.shadowBlur = 26; X.shadowOffsetY = 10; rr(-tot / 2 - 40, -56, tot + 80, 112, 36, 'rgba(255,255,255,.96)', 0); X.shadowColor = 'transparent';
   rr(-tot / 2 - 40, -56, tot + 80, 112, 36, null, 5);
   let x = -tot / 2; bl.ix.forEach((wi, j) => { const p = PAL_LEG[wi], on = T >= p.s - .02, atual = on && (j === bl.ix.length - 1 || T < PAL_LEG[bl.ix[j + 1]].s - .02); const kc = CHAVES[chaveDe(p.w)];
-    X.save(); X.translate(x + wd[j] / 2, 4); if (atual) X.scale(1.05, 1.05); X.globalAlpha = on ? 1 : .42;
-    txt(p.w, 0, 0, tam, atual ? '#ffd23f' : (kc || '#1d1428'), atual ? { lw: 11, stroke: '#1d1428' } : {}); X.restore(); x += wd[j] + esp });
+    X.save(); X.translate(x + wd[j] / 2, 4); if (atual) X.scale(1.05, 1.05); X.globalAlpha = on ? 1 : .68;
+    txt(p.w, 0, 0, tam, atual ? '#ffd23f' : (on ? (kc || '#1d1428') : '#3a3150'), atual ? { lw: 11, stroke: '#1d1428' } : {}); X.restore(); x += wd[j] + esp });
   X.restore();
 }

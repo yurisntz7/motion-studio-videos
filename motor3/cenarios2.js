@@ -118,14 +118,39 @@ function quartoDetalhado() {
     poly([[700, -330], [980, -330], [1010, -310], [670, -310]], '#9aa6b2', 4); rr(720, -560, 240, 230, 10, '#2a3348', 5);
     copoVazio(1110, -330);
     rr(330, -520, 160, 26, 8, '#3a3048', 4); rr(340, -494, 20, 494, 6, '#2b2438', 3); rr(460, -494, 20, 494, 6, '#2b2438', 3); rr(330, -260, 160, 22, 6, '#3a3048', 4);
-    rr(320, -500, 180, 230, 30, '#2f8fd0', 5); rr(380, -470, 60, 80, 8, '#ffffff', 3); txt('DAVI', 410, -448, 16, '#2b2240'); txt('ATEND.', 410, -420, 12, '#7a6a8a');
+    poly([[330, -500], [490, -500], [530, -440], [505, -420], [480, -450], [480, -280], [340, -280], [340, -450], [315, -420], [290, -440]], '#2f8fd0', 5);
+    poly([[385, -500], [410, -470], [435, -500]], '#f4f4f4', 3); for (let i = 0; i < 4; i++) ci(410, -455 + i * 42, 5, '#e8eef6', 2);
+    line(410, -470, 410, -285, 3, '#246fa8'); rr(428, -440, 46, 62, 6, '#ffffff', 3); txt('DAVI', 451, -420, 13, '#2b2240'); txt('ATEND.', 451, -398, 10, '#7a6a8a');
     rr(-1300, -120, 160, 120, 12, '#7a3a8a', 4); rr(-1280, -150, 120, 40, 14, '#5e2a6e', 4);   // mochila
   });
 }
 function copoVazio(x, y) { X.save(); X.translate(x, y); poly([[-22, -70], [22, -70], [16, 0], [-16, 0]], '#f6f2fb', 4); rr(-24, -80, 48, 12, 5, '#6e3a86', 4); line(6, -80, 16, -118, 5, '#e8484a'); X.restore() }
-function camaV2(x, y) { X.save(); X.translate(x, y); rr(-580, -170, 640, 170, 18, '#6b4a32', 5); rr(-600, -330, 40, 330, 10, '#5a3f28', 5); rr(-570, -196, 630, 36, 16, '#efe9df', 4); rr(-555, -236, 170, 56, 24, '#ffffff', 4); X.restore() }
-function cobertor(x, y, k) { // k: 1 cobrindo; 0 afastado
-  X.save(); X.translate(x, y); X.beginPath(); X.moveTo(-380 + (1 - k) * 260, -200); X.quadraticCurveTo(-120, -260 + (1 - k) * 40, 70, -206); X.lineTo(70, -150); X.lineTo(-380 + (1 - k) * 260, -150); X.closePath(); fs('#5a8fd0', 5); X.restore() }
+// Cama em partes separadas e legíveis: cabeceira (atrás), estrado com pés, colchão grosso, lençol e travesseiro.
+// CAMA_TOPO = altura do topo do colchão (o corpo apoia aqui). o.afunda = [[x, peso 0..1], ...] afunda o colchão
+// sob o quadril/mãos; o.cabeca = x da cabeça para amassar o travesseiro. Nada atravessa: a pessoa é desenhada
+// depois da cama e o cobertor depois da pessoa (ordem de oclusão).
+const CAMA_TOPO = 150, CAMA_X0 = -700, CAMA_X1 = 90;
+function topoColchao(x, afunda) { let y = -CAMA_TOPO; for (const [ax, p] of afunda || []) y += 22 * p * Math.exp(-(((x - ax) / 110) ** 2)); return y }
+function camaV2(x, y, o = {}) { X.save(); X.translate(x, y);
+  rr(CAMA_X0 - 40, -380, 46, 380, 12, '#5a3f28', 5); rr(CAMA_X0 - 30, -370, 26, 120, 8, '#6e4e34', 0);                  // cabeceira
+  rr(CAMA_X0, -96, CAMA_X1 - CAMA_X0, 70, 12, '#6b4a32', 5);                                                              // estrado
+  for (const px of [CAMA_X0 + 20, CAMA_X1 - 40]) rr(px, -30, 22, 30, 4, '#4a3220', 3);                                    // pés
+  const af = o.afunda || [];
+  X.beginPath(); X.moveTo(CAMA_X0 + 6, -92);                                                                              // colchão (topo deformável)
+  for (let px = CAMA_X0 + 6; px <= CAMA_X1 - 6; px += 12) X.lineTo(px, topoColchao(px, af));
+  X.lineTo(CAMA_X1 - 6, -92); X.closePath(); fs('#efe9df', 5);
+  X.globalAlpha = .18; rr(CAMA_X0 + 10, -110, CAMA_X1 - CAMA_X0 - 20, 14, 6, '#8a7f72', 0); X.globalAlpha = 1;            // sombra lateral do colchão
+  X.beginPath(); X.moveTo(CAMA_X0 + 6, topoColchao(CAMA_X0 + 6, af) + 2);                                                  // lençol
+  for (let px = CAMA_X0 + 6; px <= CAMA_X1 - 6; px += 12) X.lineTo(px, topoColchao(px, af) + 2);
+  X.lineTo(CAMA_X1 - 6, -118); X.lineTo(CAMA_X0 + 6, -118); X.closePath(); fs('#d9e4f2', 0);
+  const amassa = o.cabeca !== undefined ? 1 : 0, cx = CAMA_X0 + 110;                                                       // travesseiro
+  X.beginPath(); X.moveTo(cx - 95, -CAMA_TOPO - 4); X.quadraticCurveTo(cx - 100, -CAMA_TOPO - 62, cx - 60, -CAMA_TOPO - 60);
+  X.quadraticCurveTo(cx, -CAMA_TOPO - 60 + 26 * amassa, cx + 60, -CAMA_TOPO - 60); X.quadraticCurveTo(cx + 100, -CAMA_TOPO - 62, cx + 95, -CAMA_TOPO - 4); X.closePath(); fs('#ffffff', 4);
+  X.restore() }
+function cobertor(x, y, k) { // k: 1 cobrindo; 0 afastado (desenhado DEPOIS da pessoa: cobre as pernas)
+  const t = -CAMA_TOPO; X.save(); X.translate(x, y); X.beginPath(); X.moveTo(-430 + (1 - k) * 300, t - 40); X.quadraticCurveTo(-150, t - 95 + (1 - k) * 45, CAMA_X1 + 10, t - 46);
+  X.lineTo(CAMA_X1 + 18, t + 40); X.lineTo(-430 + (1 - k) * 300, t + 40); X.closePath(); fs('#5a8fd0', 5);
+  X.globalAlpha = .25; X.beginPath(); X.moveTo(-300 + (1 - k) * 300, t - 30); X.quadraticCurveTo(-120, t - 70, 40, t - 30); X.strokeStyle = '#2f5f9e'; X.lineWidth = 5; X.stroke(); X.globalAlpha = 1; X.restore() }
 function criadoMudo(x, y) { X.save(); X.translate(x, y); rr(-90, -230, 180, 230, 10, '#6b4a32', 5); rr(-80, -150, 160, 50, 6, '#5a3f28', 3); ci(0, -125, 6, '#f2c230', 2); X.restore() }
 function relogio(x, y, T, pisca) { X.save(); X.translate(x, y); rr(-70, -70, 140, 70, 14, '#1d1428', 4); const on = !pisca || Math.floor(T * 2) % 2 === 0; if (on) txt('07:00', 0, -34, 40, '#ff5a5a', { font: '"Archivo Black",monospace' }); X.restore() }
 function celularMesa(x, y, T, vibra, brilho) { const dx = vibra ? Math.sin(T * 90) * 4 : 0; X.save(); X.translate(x + dx, y); X.rotate(-.04); rr(-46, -16, 92, 16, 6, '#1d1428', 3);
@@ -148,3 +173,10 @@ function luzPersiana(T, ox, oy, k = 1) {
   X.globalAlpha = .28 * k; for (let i = 0; i < 40; i++) { const x = ox + 300 + ((hash(i) * 900 + T * 14 * (hash(i + 3) - .5)) % 900), y = oy + 200 + ((hash(i + 7) * 700 + T * 10) % 700); ci(x, y, 2 + hash(i) * 2.5, '#fff1cf', 0) }
   X.restore();
 }
+
+// celular em pé, encostado no relógio: a tela fica visível (o acontecimento acontece DENTRO do cenário)
+function celularEmPe(x, y, T, vibra, texto, cor = '#7a3fb0', esc = .5) { const dx = vibra ? Math.sin(T * 90) * 3 : 0; X.save(); X.translate(x + dx, y); X.rotate(-.12); X.scale(esc, esc);
+  rr(-62, -230, 124, 230, 18, '#1d1428', 4); rr(-54, -218, 108, 206, 12, texto ? '#e9e4f5' : '#2a2340', 0);
+  if (texto) { rr(-48, -190, 96, 70, 10, '#ffffff', 0); rr(-42, -182, 22, 22, 6, cor, 0); X.fillStyle = '#1d1428'; X.fillRect(-14, -178, 52, 6); X.fillRect(-42, -150, 80, 6); X.fillRect(-42, -138, 60, 6);
+    if (vibra) { X.strokeStyle = 'rgba(255,255,255,.85)'; X.lineWidth = 4; for (const s of [-1, 1]) { X.beginPath(); X.arc(0, -115, 92 + Math.sin(T * 30) * 5, s > 0 ? -.45 : PI - .45, s > 0 ? .45 : PI + .45); X.stroke() } } }
+  X.restore() }

@@ -50,31 +50,33 @@ function sentar(k, cfg = {}) { const p = levantar(1 - k, cfg); p.estado = k >= 1
 // 2.9–3.9 · pés no chão 3.9–4.4 · levanta (fases de levantar) 4.4–6.0 · equilíbrio 6.0–6.4
 const ETAPAS_CAMA = { dormir: 0, desperta: .9, sentaIni: 1.7, giraIni: 2.9, pesChao: 3.9, levantaIni: 4.4, levantaFim: 6.0, fim: 6.4 };
 function acordarLevantar(t, cfg = {}) {
-  const h = cfg.colchao ?? 170, E_ = ETAPAS_CAMA, yL = quadrilEm(-h - 26), yS = quadrilEm(-h - 12), xL = cfg.xDeitado ?? -215;
-  const deitPes = [[xL + 286, -h - 8], [xL + 276, -h - 2]], pernasFora = [[160, 0], [128, 0]];
+  const h = cfg.colchao ?? (typeof CAMA_TOPO !== 'undefined' ? CAMA_TOPO : 170), E_ = ETAPAS_CAMA, yL = quadrilEm(-h - 30), yS = quadrilEm(-h - 10), xL = cfg.xDeitado ?? -330;
+  const deitPes = [[xL + 300, -h - 8], [xL + 290, -h - 2]], pernasFora = [[150, 0], [118, 0]];
   const sono = cl(1 - (t - E_.desperta) / .3);
   if (t < E_.sentaIni) {                                       // deitado de costas sobre o colchão; desperta e se espreguiça
     const est = inv(E_.desperta + .2, E_.desperta + .55, t) * (1 - inv(E_.sentaIni - .3, E_.sentaIni, t));
-    return { pelve: [xL, yL], pes: deitPes, inclTronco: -1.52 + est * .05, estado: 'deitado', apoios: { cama: -h },
+    const resp = Math.sin(t * 2.1) * (1 - est), reage = Math.exp(-((((t % 2.6) - .4) / .25) ** 2)) * (t < E_.desperta ? 1 : 0); // respira; se mexe com a vibração
+    return { pelve: [xL, yL + resp * 3], pes: deitPes, inclTronco: -1.52 + est * .05 + resp * .012 + reage * .03, estado: 'deitado', apoios: { cama: -h }, afunda: [[xL, 1], [xL - 150, .5]], cabecaX: xL - 260,
       // dormindo: braços ao longo do corpo, mãos apoiadas no colchão (antes as mãos no referencial do tronco
       // deitado faziam o cotovelo apontar para cima e o braço parecia levantado)
-      maosMundo: est > 0 ? null : [[xL + 60, -h - 14], [xL - 30, -h - 8]],
-      maos: est > 0 ? [[lerp(70, 40, est), lerp(-240, -720, est)], [lerp(-60, -40, est), lerp(-240, -720, est)]] : undefined,
-      formaMaos: est > .5 ? ['aberta', 'aberta'] : ['relaxada', 'relaxada'], piscar: sono, incCab: -.12 * (1 - est), ex: est > .3 ? 'alivio' : 'neutro' };
+      // ao despertar ele se espreguiça com os braços AO LONGO do corpo (antes os braços subiam e cobriam o rosto)
+      maosMundo: [[xL + 60 + 30 * est, -h - 14 - 26 * est], [xL - 30 + 20 * est, -h - 8 - 18 * est]],
+      formaMaos: est > .5 ? ['aberta', 'aberta'] : ['relaxada', 'relaxada'], piscar: sono, incCab: -.12 * (1 - est) + reage * .06 + Math.sin(t * .9) * .015, ex: est > .3 ? 'alivio' : 'neutro' };
   }
   if (t < E_.giraIni) {                                        // abdominal: o tronco sobe; a mão de trás empurra o colchão
     const u = E.inOut((t - E_.sentaIni) / (E_.giraIni - E_.sentaIni)), push = Math.sin(Math.min(1, u * 1.2) * PI);
-    return { pelve: [xL, lerp(yL, yS, u)], pes: deitPes, inclTronco: lerp(-1.52, -.05, u), estado: 'sentado', apoios: { cama: -h },
-      maosMundo: [null, [xL + lerp(-150, -60, u), -h - 6]], maos: [[70, -300 - push * 60], null], formaMaos: ['relaxada', 'aberta'], ex: 'neutro' };
+    return { pelve: [xL, lerp(yL, yS, u)], pes: deitPes, inclTronco: lerp(-1.52, -.05, u), estado: 'sentado', apoios: { cama: -h }, afunda: [[xL, 1], [xL - 150, .4 * push]],
+      // as duas mãos no colchão (no referencial do mundo): a de trás empurra; a da frente apoia ao lado do quadril
+      maosMundo: [[xL + 95, -h - 8 - push * 10], [xL + lerp(-150, -60, u), -h - 6]], formaMaos: ['aberta', 'aberta'], ex: 'neutro' };
   }
   if (t < E_.pesChao) {                                        // desliza até a beira com as mãos apoiadas e passa as pernas para fora
     const u = E.inOut((t - E_.giraIni) / (E_.pesChao - E_.giraIni)), px = lerp(xL, 0, u);
     const pes = deitPes.map((p, i) => { const q = pernasFora[i]; const arco = Math.sin(u * PI) * 30; return [lerp(p[0], q[0], u), lerp(p[1], q[1], E.in(u)) - arco] });
-    return { pelve: [px, yS], pes, inclTronco: lerp(-.05, .08, u), estado: 'sentado', apoios: { cama: -h }, maosMundo: [[px + 50, -h - 4], [px - 50, -h - 4]], formaMaos: ['aberta', 'aberta'], ex: 'neutro' };
+    return { pelve: [px, yS], pes, inclTronco: lerp(-.05, .08, u), estado: 'sentado', apoios: { cama: -h }, afunda: [[px, 1], [px + 50, .4], [px - 50, .4]], maosMundo: [[px + 50, -h - 4], [px - 50, -h - 4]], formaMaos: ['aberta', 'aberta'], ex: 'neutro' };
   }
-  if (t < E_.levantaIni) return { pelve: [0, yS], pes: pernasFora, inclTronco: .06, estado: 'sentado', apoios: { cama: -h }, maosMundo: [[50, -h - 4], [-50, -h - 4]], formaMaos: ['aberta', 'aberta'], ex: 'neutro' };
+  if (t < E_.levantaIni) return { pelve: [0, yS + Math.sin(t * 2.1) * 2], pes: pernasFora, inclTronco: .06 + Math.sin(t * 2.1) * .01, estado: 'sentado', apoios: { cama: -h }, afunda: [[0, 1]], maosMundo: [[50, -h - 4], [-50, -h - 4]], formaMaos: ['aberta', 'aberta'], ex: 'neutro' };
   const k = cl((t - E_.levantaIni) / (E_.fim - E_.levantaIni));
-  const p = levantar(k, { assento: h, pesX: 150 }); p.pes = pernasFora; p.apoios = { cama: -h };
+  const p = levantar(k, { assento: h, pesX: 150 }); p.pes = pernasFora; p.apoios = { cama: -h }; p.afunda = [[0, Math.max(0, 1 - k * 2)]];
   return p;
 }
 
@@ -121,3 +123,7 @@ function subirEscada(t, cfg) {
   return { x: (cfg.x0 || 0) + ox, pelve: [0, hipY - CORPO.quad], pes, inclTronco: .12, estado: 'subindo', yaw: .85, maos: [[50, -230 + Math.sin(u * PI) * 20], [-40, -220]] };
 }
 function escada(x0, y0, L, A, n, cor = '#c9b49a') { for (let j = 0; j < n; j++) { rr(x0 + j * L, y0 - A * (j + 1), L * (n - j) + 4, A, 2, j % 2 ? cor : shade(cor, -.06), 4) } }
+
+// caminho de mão em arco passando por pontos (ex.: repouso → objeto → frente do peito), sem cruzar o rosto
+function caminhoMao(k, pts) { const n = pts.length - 1, u = cl(k) * n, i = Math.min(n - 1, Math.floor(u)), f = E.inOut(u - i);
+  return [lerp(pts[i][0], pts[i + 1][0], f), lerp(pts[i][1], pts[i + 1][1], f) - Math.sin(f * PI) * 30] }

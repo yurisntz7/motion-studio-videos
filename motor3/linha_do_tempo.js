@@ -13,7 +13,7 @@ function musica(a, b, clima, intens = .5) { MUSICA.push({ a: +a.toFixed(3), b: +
 const _ta = tela(W, H);
 function _desenhaPlano(p, T) {
   X = G0; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.filter = 'none'; X.fillStyle = '#000'; X.fillRect(0, 0, W, H);
-  camSet({}); posReset(); REG.rostos = []; REG.corpo = []; LUZ.dx = -1; LUZ.dy = -1;
+  camSet({}); posReset(); REG.rostos = []; REG.corpo = []; REG.areas = []; LUZ.dx = -1; LUZ.dy = -1;
   X.save(); p.desenha(T, T - p.a); X.restore(); X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1;
   posProcessar(T);
 }
