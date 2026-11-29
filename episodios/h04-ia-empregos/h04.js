@@ -48,7 +48,7 @@ plano({ id: 'quarto', a: QA, b: LF('davi_demitido') + .4, leg: { y: 1420, alt: 1
   }
   if (levantando) { p.maosMundo = [null, p.maosMundo ? p.maosMundo[1] : null]; p.maos = [[96, -420], p.maos ? p.maos[1] : undefined] }
   // câmera: detalhe do celular e do relógio → rosto no travesseiro → acompanha sentar, pegar e ler → levantar
-  const cam = kf(T, [[0, [320, -280, 3.0]], [PW('abertura', 4), [320, -280, 3.05]], [PW('abertura', 7), [-470, -290, 2.0], 'inOut'], [T_ACORDA + .4, [-450, -300, 1.9]],
+  const cam = kf(T, [[0, [320, -280, 3.0]], [PW('abertura', 4), [320, -280, 3.05]], [PW('abertura', 7), [-540, -290, 2.0], 'inOut'], [T_ACORDA + .4, [-520, -300, 1.9]],
     [T0_CAMA + ETAPAS_CAMA.giraIni, [-220, -400, 1.5], 'inOut'], [T_PEGA, [90, -380, 1.5], 'inOut'], [T_LE + .2, [60, -360, 1.9], 'inOut'], [T_LEVANTA, [60, -380, 1.85]], [T_LEVANTA + 2, [60, -560, 1.35], 'inOut']]);
   CAM.x = cam[0] + noise1(T * .7) * 6; CAM.y = cam[1] + noise1(T * .6 + 9) * 5; CAM.z = cam[2]; CAM.f = 1; CAM.ab = 18; camShake(T, [[NOTIF[4].t, .2, 3]]);
   X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#2b263a'; X.fillRect(0, 0, W, H);
