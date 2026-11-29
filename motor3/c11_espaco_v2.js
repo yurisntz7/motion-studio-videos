@@ -466,7 +466,7 @@ const C111 = (() => {
             cloud
           );
 
-          const a = cloud[3] / 255;
+          const a = cloud[3] / 255 * (o.cloudOpacity ?? (mapaReal ? .32 : 1));   // C11.4: nuvens procedurais mais leves sobre mapa real
 
           cr = mix(cr, cloud[0], a);
           cg = mix(cg, cloud[1], a);
@@ -485,11 +485,12 @@ const C111 = (() => {
 
         const illumination =
           ambient +
-          (1 - ambient) * sun ** .8;
+          (1 - ambient) * sun ** (mapaReal && type === "earth" ? .65 : .8);   // C11.4: expoente .65 só na Terra real
 
-        cr *= illumination;
-        cg *= illumination;
-        cb *= illumination;
+        const exposicao = o.exposicao ?? (mapaReal && type === "earth" ? 1.22 : 1);   // C11.4: só na superfície, antes da atmosfera
+        cr = Math.min(255, cr * illumination * exposicao);
+        cg = Math.min(255, cg * illumination * exposicao);
+        cb = Math.min(255, cb * illumination * exposicao);
 
         if (type === "earth") {
 
