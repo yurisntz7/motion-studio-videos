@@ -1,4 +1,4 @@
-// C11.1 + C11.2 (fbm3 e background substituídos pelo ChatGPT) — escrito pelo ChatGPT; integrado pelo Claude sem alterações.
+// C11.1 + C11.2 (fbm3 e background) + C11.3 (texturaId em sprite e worldPlanet), alterações do ChatGPT — escrito pelo ChatGPT; integrado pelo Claude sem alterações.
 // Versão C11.1 aprovada guardada em motor3/referencia/c11_espaco_v2_C11.1.js (recuperação; não é carregada).
 // ==========================================================
 // C11.1 - Astronomia cinematográfica
@@ -384,15 +384,26 @@ const C111 = (() => {
 
     const mapWidth = o.mapWidth ?? 1024;
 
-    const map = makeMap(
+    const mapaReal = o.texturaId
+      ? C113.obter(o.texturaId)
+      : null;
+
+    if (o.texturaId && !mapaReal) {
+      throw new Error(
+        "Textura não preparada: " + o.texturaId
+      );
+    }
+
+    const map = mapaReal || makeMap(
       type,
       seed,
       mapWidth
     );
 
-    const clouds = type === "earth"
-      ? makeMap("clouds", seed + 1, mapWidth)
-      : null;
+    const clouds =
+      type === "earth" && o.clouds !== false
+        ? makeMap("clouds", seed + 1, mapWidth)
+        : null;
 
     const canvas = tela(size, size);
     const ctx = canvas.getContext("2d");
@@ -528,7 +539,8 @@ const C111 = (() => {
       1200
     ));
 
-    const image = o.type === "moon"
+    const image =
+      o.type === "moon" && !o.texturaId
       ? C11.planetSprite({
           ...o,
           resolution: Math.min(
