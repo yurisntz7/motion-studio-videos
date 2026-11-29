@@ -1,13 +1,55 @@
-{"idioma": "en", "voz": "am_michael", "linhas": [
- {"id": "abre", "texto": "Tonight, look up. Now imagine the Moon is simply gone."},
- {"id": "oceano", "texto": "The first thing you'd notice isn't in the sky. It's the ocean."},
- {"id": "forca", "texto": "Tides are driven mostly by the Moon. The Sun's pull on the oceans is less than half as strong."},
- {"id": "terco", "texto": "Without the Moon, the force that raises the tides would drop to roughly a third."},
- {"id": "costa", "texto": "Coastlines would barely breathe, and the tide pools full of life would shrink."},
- {"id": "noite", "texto": "Then comes the night."},
- {"id": "escuro", "texto": "A full Moon lights the ground about a hundred times more than starlight alone. Without it, every night would be a moonless night."},
- {"id": "corais", "texto": "Many corals time their spawning to the light of the Moon. They would lose their clock."},
- {"id": "eixo", "texto": "And over millions of years, not overnight, Earth's tilt could drift more than it does today, and our seasons with it."},
- {"id": "debate", "texto": "Scientists still debate how much. But one thing is clear."},
- {"id": "fecha", "texto": "The Moon isn't just a light in the sky. It's part of how our planet works."},
- {"id": "cta", "texto": "Would you want to live on a moonless Earth? Tell us in the comments."}]}
+{
+ "idioma": "en",
+ "voz": "am_michael",
+ "revisao": "ChatGPT, 29/11 (texto revisado, usado sem alterações)",
+ "linhas": [
+  {
+   "id": "abre",
+   "texto": "Imagine looking up tonight and discovering that the Moon has vanished."
+  },
+  {
+   "id": "oceano",
+   "texto": "One of the biggest changes would happen right here on Earth: in our oceans."
+  },
+  {
+   "id": "forca",
+   "texto": "The Moon is the main driver of Earth's tides. The Sun generates less than half as much tidal force."
+  },
+  {
+   "id": "terco",
+   "texto": "Without the Moon, only about a third of their combined tidal force at alignment would remain."
+  },
+  {
+   "id": "costa",
+   "texto": "Weaker tides could reshape coastal habitats and disrupt the creatures that depend on them."
+  },
+  {
+   "id": "noite",
+   "texto": "Then, darkness falls."
+  },
+  {
+   "id": "escuro",
+   "texto": "Without moonlight, even clear nights in remote places would become dramatically darker. Cities, however, would still glow."
+  },
+  {
+   "id": "corais",
+   "texto": "Many corals use lunar cycles to synchronize reproduction. Losing that signal could disrupt their spawning."
+  },
+  {
+   "id": "eixo",
+   "texto": "Over millions of years, Earth's axial tilt could become less stable, potentially changing the pattern of our seasons."
+  },
+  {
+   "id": "debate",
+   "texto": "Scientists still debate how dramatic those changes might be."
+  },
+  {
+   "id": "fecha",
+   "texto": "The Moon is more than a light in the sky. It helps shape the world we live in."
+  },
+  {
+   "id": "cta",
+   "texto": "Would you want to live on an Earth without the Moon?"
+  }
+ ]
+}
