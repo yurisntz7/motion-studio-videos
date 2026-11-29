@@ -6,12 +6,18 @@ Legenda: ✅ comprovado (com fonte) · 📊 estimativa · 💡 hipótese/recomen
 
 ## YouTube
 
-**Entrada no Programa de Parcerias (YPP), compartilhamento de anúncios.**
-- ✅ Página oficial (lida em 29/11/2026): **1.000 inscritos + 4.000 horas de exibição válidas em 12 meses**, OU **1.000 inscritos + 10 milhões de visualizações válidas de Shorts em 90 dias**. Horas de Shorts não contam para as 4.000.
-- ✅ A mesma página: a partir de **1º/02/2027** entram em vigor novos termos do YPP, que precisam ser aceitos no YouTube Studio até 31/01/2027.
-- ⚠️ A MediaPost noticiou que a entrada vai **dobrar** para 8.000 horas em 365 dias ou 20 milhões de views de Shorts em 90 dias, mantendo os 1.000 inscritos. A página oficial ainda não mostra esses números, e a data de vigor não foi confirmada.
-- ✅ (MediaPost) A partir de 1º/02/2027, para **continuar** recebendo a parte dos anúncios dos Shorts, o canal precisa manter 10 milhões de views de Shorts a cada 90 dias. Abaixo disso, continua no YPP e segue ganhando com os vídeos longos.
-- 💡 Consequência: **vídeo longo é o caminho mais seguro para monetizar**. Shorts trazem descoberta e inscritos; as horas de exibição vêm dos vídeos longos. Isso confirma a decisão do Yuri de tratar o YouTube longo como plataforma principal.
+**Programa de Parcerias (YPP): mudanças oficiais a partir de 1º/02/2027** (confirmado pelo ChatGPT e relido pelo Claude em 29/11/2026 na página oficial "Changes to the YouTube Partner Program")
+- ✅ **Entrada para canais novos (receita de anúncios e Premium):** 1.000 inscritos + **8.000 horas de exibição válidas em 365 dias** OU **20 milhões de views válidas de Shorts em 90 dias**. Quem já está no YPP não é afetado.
+- ✅ Até 31/01/2027 continua valendo a regra atual: 1.000 inscritos + 4.000 h em 12 meses, ou 10 milhões de views de Shorts em 90 dias. 💡 Quanto antes um canal nosso entrar, melhor: quem entrar antes de 1º/02/2027 fica com a regra atual.
+- ✅ **Nível inicial (apoio de fãs, parcerias e Shopping), sem mudança:** 500 inscritos + 3.000 h em 12 meses OU 3 milhões de views de Shorts em 90 dias.
+- ✅ **Manter a receita dos Shorts:** para receber do fundo dos Shorts em cada mês, o canal precisa manter 10 milhões de views válidas de Shorts nos últimos 90 dias. Abaixo disso, continua no YPP e segue ganhando com os vídeos longos.
+- ✅ **Canal ativo** (para não perder a monetização): 1.000 h em 365 dias, OU 1 milhão de views de Shorts em 90 dias, OU **2 vídeos longos ou 5 Shorts a cada 90 dias**.
+- ✅ Também a partir de 1º/02/2027:
+  - o Premium Lite chega a todos os países com Premium;
+  - a divisão é de 60% para o Premium Lite e 30% para as views do Premium;
+  - anúncios de Shorts direcionados a até 5 canais pagam 45% direto ao criador.
+- ✅ Os termos novos precisam ser aceitos no YouTube Studio até 31/01/2027.
+- 💡 Consequência: **o vídeo longo é o caminho mais seguro para monetizar**. Shorts trazem descoberta e inscritos; as horas de exibição vêm dos vídeos longos. Isso confirma a decisão do Yuri de tratar o YouTube longo como plataforma principal.
 
 **Conteúdo feito com IA: o maior risco das nossas marcas.**
 - ✅ Em 16/07/2026, o YouTube esclareceu a política de "conteúdo não autêntico" com três categorias não monetizáveis:
@@ -56,6 +62,7 @@ Legenda: ✅ comprovado (com fonte) · 📊 estimativa · 💡 hipótese/recomen
 - 💡 As plataformas pedem que conteúdo realista gerado por IA seja marcado. As nossas animações são claramente estilizadas, e a legenda já diz "🎬 Animação feita com IA". Beyond Reality (semirrealista) e The Final Choice (ficção) devem usar o selo de conteúdo alterado ou sintético quando a plataforma oferecer, e The Final Choice deve dizer "ficção" na descrição.
 
 ## Fontes
+- [YouTube: mudanças no Programa de Parcerias (1º/02/2027) — oficial](https://support.google.com/youtube/answer/12843009)
 - [YouTube Partner Program: visão geral e qualificação](https://support.google.com/youtube/answer/72851?hl=en)
 - [MediaPost: YouTube dobra os requisitos de qualificação](https://www.mediapost.com/publications/article/417147/youtube-doubles-eligibility-requirements-for-creator)
 - [Tubefilter: atualização da política de conteúdo não autêntico (13/07/2026)](https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/)
