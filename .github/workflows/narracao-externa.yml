@@ -1,0 +1,35 @@
+name: narracao-externa
+# Gera as falas de um episódio com um modelo de voz que precisa de PyTorch (Chatterbox ou VoxCPM2).
+# Dispara quando narracao_externa/pedido.json muda nesta branch. Repositório público: sem custo.
+on:
+  push:
+    branches: [avaliacao-voz]
+    paths: ['narracao_externa/pedido.json']
+permissions:
+  contents: write
+jobs:
+  falas:
+    if: ${{ !contains(github.event.head_commit.message, '[falas]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalar
+        run: |
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          M=$(python -c "import json;print(json.load(open('narracao_externa/pedido.json'))['modelo'])")
+          if [[ "$M" == voxcpm* ]]; then pip install voxcpm; else pip install chatterbox-tts; fi
+          pip install soundfile faster-whisper
+      - name: Gerar falas
+        run: python narracao_externa/gerar_episodio.py
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add narracao_externa/saida || true
+          git commit -m "[falas] episódio gerado" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin avaliacao-voz && git push && break; sleep $((i*7)); done
