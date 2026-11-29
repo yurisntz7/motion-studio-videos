@@ -77,7 +77,12 @@ function mercadoCena(T, o = {}) {
   prateleiraPersp(-940, 210, { semente: 3 }); prateleiraPersp(320, 210, { semente: 11 });
   const cx = caixaMercadoPersp(CX, CZ, { T });
   const borda = persp(0, -270, CZ + CP)[1], sc = cx.scanner.mundo, alvo = persp(sc[0], sc[1] - 60 - Math.max(0, Math.sin(T * 6)) * 25, sc[2]);
-  roboAtras(80, CP + 60, .9, T, (px, py, ks) => ({ dir: -1, bracos: [[(alvo[0] - px) / -ks, (alvo[1] - py) / ks], [-60, -210]] }), borda);
+  const passa = Math.max(0, Math.sin(T * 6));   // produto descendo sobre o scanner: o leitor acende quando ele passa
+  roboAtras(80, CP + 60, .9, T, (px, py, ks) => { const m = [(alvo[0] - px) / -ks, (alvo[1] - py) / ks]; return { dir: -1, bracos: [m, [-60, -210]], item: () => { X.translate(m[0], m[1]); rr(-22, -66, 44, 58, 6, CORES_PROD_C72[Math.floor(T * 6 / TAU) % 6], 3); rr(-16, -50, 32, 16, 2, '#f5eddb', 0) } } }, borda);
+  if (passa > .55) { X.save(); X.globalAlpha *= (passa - .55) * 2.2; X.globalCompositeOperation = 'screen'; const a = persp(sc[0] - 30, sc[1] - 2, sc[2] - 10), b = persp(sc[0] + 30, sc[1] - 2, sc[2] - 10), c = persp(sc[0], sc[1] - 70, sc[2]);
+    poly([a, b, c], 'rgba(255,70,60,.55)', 0); line(a[0], a[1], b[0], b[1], 4, '#ff5a50'); X.restore() }
+  if (!o.semLuminarias) for (const lx of [-560, 0, 560]) planoLocalC7(lx, -1180, 120, () => { line(0, 0, 0, 170, 4, '#6a6f78'); poly([[-70, 230], [70, 230], [36, 170], [-36, 170]], '#3e4a5c', 3);   // luminárias pendentes
+    X.save(); X.globalAlpha *= .22; X.globalCompositeOperation = 'screen'; poly([[-62, 230], [62, 230], [210, 620], [-210, 620]], '#fff3cf', 0); X.restore(); el(0, 232, 52, 8, '#fff6d8', 0) });
   if (o.depois) o.depois();
 }
 function consultorioCena(T, o = {}) {
@@ -142,10 +147,12 @@ plano({ id: 'todos', a: PT, b: LF('todos') + .3, trans: { tipo: 'chicote', d: .3
   X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#000'; X.fillRect(0, 0, W, H);
   if (seg === 0) { CAM.x = -100 + tl * 60; CAM.y = -480; CAM.z = 1; rua(T, { p1: () => { andar(POVO[0], T, -700, 90, .95, 40, EXP.neutro, {}, PT); andar(POVO[1], T, 600, -80, .95, 40, EXP.neutro, {}, PT); andar(DAVI, T, -200, 70, 1, 40, EXP.tristeza, {}, PT) } }) }
   else if (seg === 1) { CAM.x = -300 + u * 900; CAM.y = 200; CAM.z = 1.4; CAM.f = 1.08; CAM.ab = 14; rua(T, { rua: () => rastro(dt => carroAutonomo(-500 + (u + dt) * 900, 470, 1, (u + dt) * 20, '#e8484a'), 3, .02) }) }
-  else if (seg === 2) { CAM.x = 0; CAM.y = -420; CAM.z = 1.2 + u * .05; CAM.ab = 10; interiorPersp(T, mercadoParede(), { cena: () => mercadoCena(T, { depois: () => andar(POVO[2], T, -600, 120, .95, 40, EXP.neutro, {}, T - u) }) }) }
-  else if (seg === 3) { CAM.x = 0; CAM.y = -420; CAM.z = 1.15 + u * .05; CAM.ab = 10; interiorPersp(T, consultorioParede(), { parede: '#e8f3f2', piso: '#bfd4d2', cena: () => consultorioCena(T, { pessoas: () => {
+  else if (seg === 2) { CAM.x = 0; CAM.y = -400; CAM.z = 1.3 + u * .05; CAM.ab = 10; interiorPersp(T, mercadoParede(), { cena: () => mercadoCena(T, { depois: () => andar(POVO[2], T, -600, 120, .95, 40, EXP.neutro, {}, T - u) }) }) }
+  else if (seg === 3) { CAM.x = 120; CAM.y = -380; CAM.z = 1.38 + u * .05; CAM.ab = 10; interiorPersp(T, consultorioParede(), { parede: '#e8f3f2', piso: '#bfd4d2', cena: () => consultorioCena(T, { pessoas: () => {
       const [px, py, k] = posPersp(340, 20); pessoa(POVO[3], { x: px, y: py, s: .95 * k, yaw: .4, dir: -1, t: T, ...sentar(1, { assento: 200, pesX: 120 }), ex: EXP.surpresa, piscar: piscada(T, 5) });   // paciente sentado na beira da maca
-      const [rx, ry, rk] = posPersp(-60, -40); robo(rx, ry, .95 * rk, T, { dir: 1, bracos: [[175, -300 + Math.sin(T * 2) * 8], [-60, -220]] }) } }) }) }
+      const [rx, ry, rk] = posPersp(90, -40), rs = .95 * rk, peito = [292 + Math.sin(T * 1.6) * 6, -372 + Math.cos(T * 1.6) * 8];   // robô-médico ausculta o peito do paciente
+      robo(rx, ry, rs, T, { dir: 1, bracos: [[(peito[0] - rx) / rs, (peito[1] - ry) / rs], [30, -250]] });
+      const ouvido = [rx + 40 * rs, ry - 470 * rs]; X.beginPath(); X.moveTo(ouvido[0], ouvido[1]); X.bezierCurveTo(ouvido[0] + 60, ouvido[1] + 140, peito[0] - 90, peito[1] + 120, peito[0], peito[1]); X.strokeStyle = '#2b2f3a'; X.lineWidth = 6; X.stroke(); ci(peito[0], peito[1], 13, '#c9d3df', 3); ci(ouvido[0], ouvido[1], 7, '#2b2f3a', 0) } }) }) }
   else { CAM.x = 0; CAM.y = -300; CAM.z = 1.3 + u * .06; CAM.ab = 14; X.setTransform(1, 0, 0, 1, 0, 0); camada(.95, () => X.drawImage(dataCenter(T), -1300, -1100)); camada(1, () => { notebook(-160, -60, 1.0, T); robo(300, 40, .8, T, { dir: -1, bracos: [[150, -250], [-60, -210]] }) }) ; X.setTransform(1, 0, 0, 1, 0, 0); camLayer(.95); X.translate(220, 0); luzesServidor(T); X.setTransform(1, 0, 0, 1, 0, 0) }
 } });
 cue(PW('todos', 6), 'carro_passa', { perto: 1 }); cue(PW('todos', 7), 'bip_caixa'); cue(PW('todos', 8), 'bip_monitor'); cue(PW('todos', 9), 'teclado', { dur: 1.5 }); cue(PT, 'whoosh');
@@ -194,7 +201,7 @@ cue(PW('renda', 12), 'moedas', { dur: 3.5 }); musica(P1a, LF('renda') + .4, 'esp
 const P2a = LF('renda') + .4;
 plano({ id: 'donos', a: P2a, b: LF('donos') + .45, trans: { tipo: 'chicote', d: .3 }, desenha(T, tl) {
   const w = [PW('donos', 10), PW('donos', 12), PW('donos', 15), 1e9].map(x => x - .1); const seg = T < w[0] ? 0 : T < w[1] ? 1 : T < w[2] ? 2 : 3, u = T - [this.a, ...w][seg];
-  if (seg === 0) { CAM.x = lerp(-80, 40, u / 2) + 120; CAM.y = -430; CAM.z = 1.2 + u * .05; CAM.ab = 12;
+  if (seg === 0) { CAM.x = lerp(-80, 40, u / 2) + 160; CAM.y = -340; CAM.z = 1.42 + u * .05; CAM.ab = 12;
     interiorPersp(T, cobertura(T), { zf: 520, parede: '#2b2f3a', piso: '#3a2f2a', cena: () => {
       // o dono sentado na cadeira executiva, ATRÁS da mesa; o robô entrega a bandeja pela frente
       cadeiraExecutivaPersp(180, 300, { etapa: 'fundo' });
@@ -202,7 +209,9 @@ plano({ id: 'donos', a: P2a, b: LF('donos') + .45, trans: { tipo: 'chicote', d: 
       cadeiraExecutivaPersp(180, 300, { etapa: 'frente' });
       const mesa = mesaExecutivoPersp(-120, 0); monitorPerspC72(mesa.monitor.mundo[0], -270, mesa.monitor.mundo[2]);
       const mo = mesa.moedas.p; pilhaMoedas(mo[0], mo[1], 6 + Math.floor(u * 8)); pilhaMoedas(mo[0] + 80, mo[1], 4 + Math.floor(u * 6));
-      const [rx, ry, rk] = posPersp(470, -120), bandeja = persp(330, -300, 60); robo(rx, ry, .8 * rk, T, { dir: -1, bracos: [[(bandeja[0] - rx) / (-.8 * rk), (bandeja[1] - ry) / (.8 * rk)], [-60, -210]], item: () => { X.translate((bandeja[0] - rx) / (-.8 * rk), (bandeja[1] - ry) / (.8 * rk)); rr(-50, -10, 100, 14, 4, '#c9d3df', 3) } });
+      const desce = E.inOut(inv(this.a + .3, this.a + 1.1, T)), by = lerp(-330, -272, desce), bE = persp(150, by, 30), bD = persp(270, by, 30);   // a bandeja desce e pousa no tampo
+      tampoC72(150, by, 30, 120, 70, '#c9d3df', 3); for (let i = 0; i < 3; i++) { const m = persp(180 + i * 30, by - 4, 60); el(m[0], m[1] - 6, 14, 5, '#ffcf3a', 2) }
+      const [rx, ry, rk] = posPersp(390, -150), rs = .78 * rk; robo(rx, ry, rs, T, { dir: -1, bracos: [[(bD[0] - rx) / -rs, (bD[1] - ry) / rs], [(bE[0] + 60 - rx) / -rs, (bE[1] - ry) / rs]] });
     } }) }
   else if (seg === 1) { CAM.x = u * 60; CAM.y = -420; CAM.z = 1.1 + u * .04; CAM.ab = 10; X.setTransform(1, 0, 0, 1, 0, 0); camada(.95, () => X.drawImage(dataCenter(T), -1300, -1100)); X.setTransform(1, 0, 0, 1, 0, 0); camLayer(.95); luzesServidor(T); X.setTransform(1, 0, 0, 1, 0, 0) }
   else if (seg === 2) { CAM.x = u * 80; CAM.y = -500; CAM.z = .7; CAM.ab = 3; desenhaCeu(PALETAS.manha, [800, 400, 70]); camada(.5, () => { for (let i = 0; i < 6; i++) turbina(-1400 + i * 520, 0, .9, T) }); camada(1, () => { rr(-2600, 0, 5200, 1400, 0, '#7fb35a', 0); for (let i = 0; i < 10; i++) painelSolar(-1300 + i * 280, 120, 1) }) }
@@ -229,7 +238,8 @@ const PV = LF('nada') + .55;
 plano({ id: 'virada', a: PV, b: LF('virada') + .3, trans: { tipo: 'fusao', d: .5 }, desenha(T, tl) {
   const w = [PW('virada', 9), PW('virada', 10), PW('virada', 11)].map(x => x - .1);
   CAM.x = lerp(-200, 200, tl / 8); CAM.y = -500; CAM.z = 1.12; CAM.ab = 8;   // o MESMO mercado da montagem 'todos'
-  interiorPersp(T, mercadoParede(), { cena: () => { mercadoCena(T); const it = [['R$ 30', 'R$ 3'], ['R$ 120', 'R$ 12'], ['R$ 80', 'R$ 8']]; it.forEach(([de, pa], i) => etiqueta(-400 + i * 400, -520 + Math.sin(T * 2 + i) * 8, de, pa, cl((T - w[i]) / .5), 1.4));
+  interiorPersp(T, mercadoParede(), { cena: () => { mercadoCena(T, { semLuminarias: true });   // sem luminárias: o título e as etiquetas ocupam o alto
+    const it = [['R$ 30', 'R$ 3'], ['R$ 120', 'R$ 12'], ['R$ 80', 'R$ 8']]; it.forEach(([de, pa], i) => etiqueta(CAM.x + (i - 1) * 300, -800 + Math.sin(T * 2 + i) * 8, de, pa, cl((T - w[i]) / .5), 1.2));   // dentro do quadro e acima das cabeças
     for (let i = 0; i < 3; i++) { const x = ((T * 260 + i * 700) % 2600) - 1300, y = -900 + i * 90; X.save(); X.translate(x, y); rr(-60, -14, 120, 28, 10, '#2a3348', 4); for (const k of [-1, 1]) { line(k * 50, -14, k * 70, -40, 5, '#2a3348'); el(k * 70, -44, 40 * Math.abs(Math.sin(T * 40 + i)), 6, '#9aa6b2', 0) } rr(-34, 14, 68, 50, 6, '#c8a06a', 4); X.restore() }
     pessoa(POVO[1], { x: -200, y: 40, s: .95, yaw: .3, dir: 1, t: T, ex: EXP.alegria, piscar: piscada(T, 14) }) } });
   titulo(T, PW('virada', 3), PW('virada', 8), [['A VIRADA']], 380, 70, '#7fe0a8'); POS.tinta = PALETAS.manha.tinta;
@@ -239,7 +249,7 @@ cue(PW('virada', 3), 'brilho'); for (let i = 0; i < 3; i++) cue(PW('virada', 9 +
 // ================= tempo livre: praça — cuidar, criar, conversar =================
 const PL = LF('virada') + .3;
 plano({ id: 'tempo', a: PL, b: LF('tempo') + .55, trans: { tipo: 'chicote', d: .3 }, desenha(T, tl) {
-  CAM.x = lerp(-450, 450, E.inOut(tl / 7.5)); CAM.y = -440; CAM.z = 1; CAM.ab = 8;
+  CAM.x = lerp(-450, 430, E.inOut(tl / 7.5)); CAM.y = lerp(-440, -400, inv(5.5, 7.5, tl)); CAM.z = lerp(1, 1.18, E.inOut(inv(5.5, 7.5, tl))); CAM.ab = 8;   // aproxima da conversa no fim
   desenhaCeu(PALETAS.tarde, [300, 640, 90]); camada(.1, () => nuvens(T, 6, -1300, 600, 25, 1.3)); camada(.62, () => X.drawImage(predioMeio(), -2100, -1010));
   camada(.92, () => { for (const x of [-1300, -500, 700, 1500]) arvore(x, 0, 1.1, Math.sin(T * 1.3 + x) * .02, (x / 100) & 3, T) });
   camada(1, () => { rr(-2600, 0, 5200, 1400, 0, '#8cc46a', 0); rr(-2600, 30, 5200, 60, 0, '#d9c49a', 0);
@@ -249,12 +259,13 @@ plano({ id: 'tempo', a: PL, b: LF('tempo') + .55, trans: { tipo: 'chicote', d: .
     // criar: pintura
     perspDef({ hz: -560, fx: CAM.x, d: 1600 });
     const cav = cavaletePersp(60, Z_FRENTE, { cor: '#ff7a3d' }), pin = cav.pintura(75, 60 + Math.sin(T * 3) * 25).p;   // pincel encostado na tela
-    pessoa(POVO[0], { x: 280, y: 40, s: .95, yaw: .5, dir: -1, t: T, ex: EXP.curioso, piscar: piscada(T, 17), maos: [[(pin[0] - 280) / -.95, (pin[1] - 40) / .95], [-86, -203]], formaMaos: ['segura', 'relaxada'] });
+    X.save(); X.lineCap = 'round'; X.strokeStyle = '#2f7fd0'; X.lineWidth = 7; X.beginPath(); for (let k = 0; k <= 14; k++) { const tt = T - 1.6 + k * .11, q = cav.pintura(75 - k * 2.2, 60 + Math.sin(tt * 3) * 25).p; k ? X.lineTo(q[0], q[1]) : X.moveTo(q[0], q[1]) } X.stroke(); X.restore();   // o traço segue o pincel
+    pessoa(POVO[0], { x: 280, y: 40, s: .95, yaw: .5, dir: -1, t: T, ex: EXP.curioso, piscar: piscada(T, 17), maos: [[(pin[0] - 280) / -.95 + 26, (pin[1] - 40) / .95 + 6], [-86, -203]], formaMaos: ['segura', 'relaxada'], item: [() => { X.rotate(-.5); line(0, 0, -34, -4, 5, '#8a5a3a'); line(-34, -4, -46, -5, 6, '#c9c3cf'); ci(-50, -5, 5, '#2f7fd0', 0) }, null] });
     // conversar
-    bancoPersp(540, 0, { etapa: 'fundo' }); const sb = sentar(1, { assento: 170, pesX: 110 });   // conversa sentados no banco
-    { const [px, py, k] = posPersp(620, 60); pessoa(POVO[2], { x: px, y: py, s: .92 * k, yaw: .4, dir: 1, t: T, ...sb, ex: EXP.alegria, piscar: piscada(T, 18), boca: VIS[['A', 'E', 'rest', 'O'][Math.floor(T * 6) % 4]], maos: [[60, -250], [-50, -250]] }) }
-    { const [px, py, k] = posPersp(900, 60); pessoa(POVO[3], { x: px, y: py, s: .95 * k, yaw: .4, dir: -1, t: T, ...sb, ex: EXP.alegria, piscar: piscada(T, 19), item: [() => violao(.7), null], maos: [[80, -300], [-60, -280]], maosMundo: null }) }
-    bancoPersp(540, 0, { etapa: 'frente' }) });
+    bancoPersp(470, 0, { etapa: 'fundo' }); const sb = sentar(1, { assento: 170, pesX: 110 });   // conversa sentados no banco
+    { const [px, py, k] = posPersp(550, 60); pessoa(POVO[2], { x: px, y: py, s: .92 * k, yaw: .4, dir: 1, t: T, ...sb, ex: EXP.alegria, piscar: piscada(T, 18), boca: VIS[['A', 'E', 'rest', 'O'][Math.floor(T * 6) % 4]], maos: [[60, -250], [-50, -250]] }) }
+    { const [px, py, k] = posPersp(820, 60); pessoa(POVO[3], { x: px, y: py, s: .95 * k, yaw: .4, dir: -1, t: T, ...sb, ex: EXP.alegria, piscar: piscada(T, 19), item: [() => violao(.7), null], maos: [[80, -300], [-60, -280]], maosMundo: null }) }
+    bancoPersp(470, 0, { etapa: 'frente' }) });
   POS.tinta = PALETAS.tarde.tinta; POS.raios = [300, 640, .35, '#ffc58a'];
 } });
 cue(PL, 'passaros', { dur: 6 }); cue(PL + .5, 'violao', { dur: 5 }); musica(PL, LF('tempo') + .55, 'esperanca', .45);
