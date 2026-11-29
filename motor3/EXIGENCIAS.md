@@ -170,3 +170,11 @@ consistentes · página sem erros · física corporal (A1–A5).
 6. Movimento contínuo de câmera (`corte: false`) ainda não foi usado em episódio.
 7. Pose deitada com esqueleto próprio; "tubo" do ombro ao segurar o celular; troca gradual da boca (o → tensa).
 8. Voz do Davi diferente da do narrador quando as falas vierem separadas.
+
+## Regra de colaboração (a partir do h05)
+- Cada episódio começa com a divisão de responsabilidades já definida entre ChatGPT e Claude. Ninguém faz tudo sozinho enquanto o outro só revisa.
+- Já combinado para o próximo episódio:
+  - **ChatGPT:** olhos em perfil e três quartos (C9). O pacote do código facial está em `revisao/motor-olhos/etapa-1`.
+  - **Claude:** física corporal, pontos de apoio, pose deitada e ombros.
+- Todos os recursos dos módulos C1–C8.1, `cenas_persp.js` e as correções de determinismo são requisitos permanentes do motor.
+- Rodadas curtas: uma folha representativa e um relatório curto. O episódio inteiro só é renderizado quando a narração estiver escolhida.
