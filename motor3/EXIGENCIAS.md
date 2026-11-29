@@ -160,3 +160,13 @@ consistentes · página sem erros · física corporal (A1–A5).
    intencional.
 5. **Novos testes do auditor:** bordas pretas, clarões, repetição de enquadramento, pose ou expressão, personagem
    estático com câmera em movimento, colisões, raccord, tamanho das notificações, fato em ≤ 3 s.
+
+## Melhorias futuras registradas no fechamento do h04 (não bloqueiam a produção)
+1. **Olho de lado (pedido do Yuri):** em 3/4 (yaw de .5 a .6) o olho de trás aparece cortado pelo contorno e ainda parece estranho. Desenhar um olho próprio para a vista 3/4/perfil, em forma de amêndoa e de lado, em vez de cortar o olho frontal.
+2. Pontos de apoio no quarto em z = 0: o celular e o relógio ficam na borda do criado-mudo, e o Davi deita na beira do colchão. O certo é z ≈ 60–150, com `apoio(dx, dz)`.
+3. O auditor conta planos, não tomadas. Fazer a C8 registrar as tomadas para o teste de ritmo e para `DIRECAO.auditar()`.
+4. Chão liso da renda e das ruas: há vazio na parte de baixo dos planos gerais (detalhar o piso ou mudar o cenário).
+5. Seguir alguém numa multidão não considera quem passa na frente.
+6. Movimento contínuo de câmera (`corte: false`) ainda não foi usado em episódio.
+7. Pose deitada com esqueleto próprio; "tubo" do ombro ao segurar o celular; troca gradual da boca (o → tensa).
+8. Voz do Davi diferente da do narrador quando as falas vierem separadas.

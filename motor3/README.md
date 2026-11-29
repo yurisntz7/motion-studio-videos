@@ -83,3 +83,22 @@ O 2.5D com camadas, paralaxe, desfoque por profundidade e física dá profundida
 2. Gravar o MP4 aprovado na branch `videos` e acrescentar o item em `publicacao/fila.json` (formato da
    `infra-publicacao`: deduplicação por id + sha256, sequência, novas tentativas e alertas preservados).
 3. Só então desligar a postagem pelo Windsor para não postar duas vezes. Vídeo reprovado nunca entra na fila.
+
+## Recursos permanentes do motor (desenvolvidos com o ChatGPT no h04)
+
+Todos são carregados por `montar.py`, então qualquer episódio novo já pode usar.
+
+| módulo | autor | o que oferece |
+|---|---|---|
+| `personagens.js` (C1–C6) | ChatGPT + correções do Claude | rosto com 3 vistas, cabelos, celular na mão, expressões com boca tensa, mãos com dedos. O rosto de lado tem nariz único, olho de trás escondido pelo contorno e orelha de trás ocultada |
+| `perspectiva.js` | Claude | `perspDef/persp/posPersp/caixaPersp`: perspectiva de um ponto, com `fx = CAM.x` |
+| `moveis_persp.js` (C7.1) | ChatGPT | cama, criado-mudo, escrivaninha, cadeira, uniforme, notebook (âncoras do teclado) e TV em perspectiva |
+| `moveis_persp_c72.js` (C7.2) | ChatGPT | prateleiras, caixa com esteira e scanner, monitor, mesa e cadeira executivas, maca, mesa médica, banco e cavalete |
+| `cenas_persp.js` | Claude | `quartoC7` (quarto do Davi, um único ambiente), `interiorPersp` (parede no fundo + piso em perspectiva), `mercadoCena`, `consultorioCena`, `roboAtras`, `paraLocal`, `AREA_LEG/AREA_TIT` |
+| `direcao.js` (C8) | ChatGPT | `tomadas()`: geral, médio, close e detalhe sincronizados com palavras; dolly; transições pela intenção (`DIRECAO.transicao`) |
+| `direcao_c81.js` (C8.1) | ChatGPT | `tomadasC81()`: âncoras 3D com `z`, áreas reservadas (títulos e legenda), presets por ambiente (`rua`, `interior`, `mercado`, `praca`, `multidao`, `quarto`) e diagnóstico de conflito |
+| `luz.js` | Claude | o buffer do bloom é limpo a cada quadro, então o render sai idêntico em qualquer ordem |
+| `efeitos.js` | Claude | `titulo()` aceita `'TEXTO'`, `['TEXTO']` ou partes coloridas (antes `['TEXTO']` mostrava só a 1ª letra) |
+
+Testes: `testes/teste_direcao.js` (9) e `testes/teste_direcao_c81.js` (10).
+Regra de uso da câmera: chamar `tomadas`/`tomadasC81` com o tempo absoluto `T`, sem mexer em `CAM` depois. Âncoras em cenário com perspectiva usam `z` (nunca `persp()`, que depende do quadro anterior). Títulos, notificações e legenda são declarados como áreas antes do desenho.
