@@ -4,7 +4,7 @@ uso: python motor3/montar.py episodios/h02-v3/h02v3.js saida/voz/tempos.json sai
 import argparse, json
 from pathlib import Path
 AQUI = Path(__file__).resolve().parent
-MODULOS = ['nucleo.js', 'camera.js', 'direcao.js', 'direcao_c81.js', 'formato.js', 'luz.js', 'perspectiva.js', 'personagens.js', 'acoes.js', 'cenarios.js', 'cenarios2.js', 'moveis_persp.js', 'moveis_persp_c72.js', 'cenas_persp.js', 'c11_espaco.js', 'fisica.js', 'efeitos.js', 'legendas.js', 'linha_do_tempo.js']
+MODULOS = ['nucleo.js', 'camera.js', 'direcao.js', 'direcao_c81.js', 'formato.js', 'luz.js', 'perspectiva.js', 'personagens.js', 'acoes.js', 'cenarios.js', 'cenarios2.js', 'moveis_persp.js', 'moveis_persp_c72.js', 'cenas_persp.js', 'c11_espaco.js', 'c11_espaco_v2.js', 'fisica.js', 'efeitos.js', 'legendas.js', 'linha_do_tempo.js']
 def montar(ep_js, tempos_json, saida, cauda=1.2, formato='1080x1920'):
     fw, fh = (int(v) for v in formato.lower().split('x'))
     t = json.loads(Path(tempos_json).read_text()); t['duracao'] = round(t['duracao'] + cauda, 3)
