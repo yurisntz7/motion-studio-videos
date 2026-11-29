@@ -17,8 +17,8 @@ Legenda: ✅ comprovado · 📊 estimativa (com a conta) · 💡 hipótese · �
 
 ## ⚠️ Três riscos de custo ou capacidade a resolver antes de escalar
 1. **O plano de teste do Windsor vai acabar.** Hoje o Instagram (e o TikTok, em teste) saem pelo Windsor, e o estado.json registra "cache do plano trial". Quando o teste terminar, a postagem automática e as métricas param ou passam a custar. **Decisão do Yuri:** pagar o Windsor ou validar o servidor grátis (Postiz) antes do fim do teste. Preciso da data de fim, que aparece na conta dele.
-2. **O tamanho do repositório no GitHub.** Cada vídeo final tem ~55 MB (o h04 tem 56,7 MB, e o GitHub recomenda arquivos de até 50 MB). 📊 16 vídeos por semana × 55 MB ≈ **880 MB por semana ≈ 3,5 GB por mês**. O GitHub recomenda repositórios bem menores, e o clone completo fica lento. 💡 Saídas sem custo:
-   - publicar o MP4 de postagem com bitrate um pouco menor (~6–8 Mb/s em 60 FPS cabe em ~25 MB para 90 s; o auditor exige pelo menos 3 Mb/s);
+2. **O tamanho do repositório no GitHub.** Cada vídeo final tem ~55 MB (o h04 tem 56,7 MB, e o GitHub recomenda arquivos de até 50 MB). 📊 16 vídeos por semana × 55 MB ≈ **880 MB por semana ≈ 3,8 GB por mês** (880 MB × 4,3 semanas). O GitHub recomenda repositórios bem menores, e o clone completo fica lento. 💡 Saídas sem custo:
+   - publicar o MP4 com o bitrate mínimo do auditor (3 Mb/s: 90 s ≈ 34 MB, contra 56 MB a 5 Mb/s). Ajuda pouco sozinho;
    - guardar os vídeos em **Releases** do GitHub, que aceitam arquivos de até 2 GB e não pesam no clone; usar um repositório de vídeos separado para cada marca;
    - nunca versionar os quadros intermediários.
 3. **O tempo de render.** ✅ Medido no h04: ~8 quadros/s; 90 s a 60 FPS = 5.433 quadros ≈ **12–13 min por short**. 📊 16 shorts por semana ≈ **3,5 h de render por semana**. Um vídeo longo de 10 min a 60 FPS = 36.000 quadros ≈ **75 min**. Isso cabe nas tarefas agendadas se cada execução renderizar um vídeo (ou um capítulo) por vez. Render em blocos é obrigatório para os vídeos longos (ver `04_arquitetura.md`).
