@@ -1,0 +1,2219 @@
+{
+ "duracao": 89.35,
+ "linhas": [
+  {
+   "linha": 0,
+   "id": "abertura",
+   "personagem": "narrador",
+   "ini": 0.25,
+   "fim": 4.11,
+   "texto": "Sete da manhã. O celular do Davi não para de vibrar."
+  },
+  {
+   "linha": 1,
+   "id": "acorda",
+   "personagem": "narrador",
+   "ini": 4.66,
+   "fim": 10.32,
+   "texto": "Ele acorda, pega o aparelho e lê: a vaga dele agora é de uma inteligência artificial."
+  },
+  {
+   "linha": 2,
+   "id": "davi_demitido",
+   "personagem": "davi",
+   "ini": 10.82,
+   "fim": 13.17,
+   "texto": "Como assim? Trocado por um robô?",
+   "fonemas": [
+    [
+     "k",
+     10.88,
+     10.902
+    ],
+    [
+     "ˌ",
+     10.902,
+     10.947
+    ],
+    [
+     "o",
+     10.947,
+     10.992
+    ],
+    [
+     "m",
+     10.992,
+     11.038
+    ],
+    [
+     "ʊ",
+     11.038,
+     11.06
+    ],
+    [
+     " ",
+     11.06,
+     11.105
+    ],
+    [
+     "a",
+     11.105,
+     11.172
+    ],
+    [
+     "s",
+     11.172,
+     11.263
+    ],
+    [
+     "ˈ",
+     11.263,
+     11.33
+    ],
+    [
+     "i",
+     11.33,
+     11.398
+    ],
+    [
+     "ŋ",
+     11.398,
+     11.51
+    ],
+    [
+     "?",
+     11.51,
+     11.548
+    ],
+    [
+     "t",
+     11.81,
+     11.855
+    ],
+    [
+     "r",
+     11.855,
+     11.878
+    ],
+    [
+     "ˌ",
+     11.878,
+     11.923
+    ],
+    [
+     "o",
+     11.923,
+     11.99
+    ],
+    [
+     "k",
+     11.99,
+     12.058
+    ],
+    [
+     "ˈ",
+     12.058,
+     12.148
+    ],
+    [
+     "a",
+     12.148,
+     12.193
+    ],
+    [
+     "d",
+     12.193,
+     12.238
+    ],
+    [
+     "ʊ",
+     12.238,
+     12.283
+    ],
+    [
+     " ",
+     12.283,
+     12.351
+    ],
+    [
+     "p",
+     12.351,
+     12.396
+    ],
+    [
+     "o",
+     12.396,
+     12.441
+    ],
+    [
+     "ɾ",
+     12.441,
+     12.464
+    ],
+    [
+     " ",
+     12.464,
+     12.486
+    ],
+    [
+     "u",
+     12.486,
+     12.509
+    ],
+    [
+     "̃",
+     12.509,
+     12.531
+    ],
+    [
+     "ŋ",
+     12.531,
+     12.554
+    ],
+    [
+     " ",
+     12.554,
+     12.599
+    ],
+    [
+     "x",
+     12.599,
+     12.667
+    ],
+    [
+     "o",
+     12.667,
+     12.757
+    ],
+    [
+     "b",
+     12.757,
+     12.825
+    ],
+    [
+     "ˈ",
+     12.825,
+     12.915
+    ],
+    [
+     "o",
+     12.915,
+     13.05
+    ],
+    [
+     "?",
+     13.05,
+     13.05
+    ]
+   ]
+  },
+  {
+   "linha": 3,
+   "id": "todos",
+   "personagem": "narrador",
+   "ini": 13.72,
+   "fim": 20.57,
+   "texto": "E não foi só ele. Motorista, caixa, médico, programador. Todo mundo, no mesmo dia."
+  },
+  {
+   "linha": 4,
+   "id": "fmi",
+   "personagem": "narrador",
+   "ini": 21.07,
+   "fim": 28.91,
+   "texto": "Na vida real, o Fundo Monetário Internacional calcula que a inteligência artificial pode afetar uns quarenta por cento dos empregos do mundo."
+  },
+  {
+   "linha": 5,
+   "id": "hipotese",
+   "personagem": "narrador",
+   "ini": 29.26,
+   "fim": 35.3,
+   "texto": "Mas imagina se fossem todos, de uma vez. A primeira coisa que o Davi pensa é: e o aluguel?"
+  },
+  {
+   "linha": 6,
+   "id": "renda",
+   "personagem": "narrador",
+   "ini": 36.15,
+   "fim": 43.08,
+   "texto": "A ideia mais discutida é uma renda básica: cobrar impostos de quem usa as máquinas e dividir com todo mundo."
+  },
+  {
+   "linha": 7,
+   "id": "donos",
+   "personagem": "narrador",
+   "ini": 43.58,
+   "fim": 49.14,
+   "texto": "E quem ficaria rico? Quem é dono das máquinas, dos servidores, da energia e da terra."
+  },
+  {
+   "linha": 8,
+   "id": "nada",
+   "personagem": "narrador",
+   "ini": 49.64,
+   "fim": 56.98,
+   "texto": "Já quem não tem nada disso dependeria totalmente dessa divisão. Se ela não acontecer, a desigualdade explode."
+  },
+  {
+   "linha": 9,
+   "id": "virada",
+   "personagem": "narrador",
+   "ini": 57.58,
+   "fim": 64.88,
+   "texto": "Mas tem uma virada: com máquinas fazendo tudo, comida, transporte e remédios poderiam ficar muito mais baratos."
+  },
+  {
+   "linha": 10,
+   "id": "tempo",
+   "personagem": "narrador",
+   "ini": 65.33,
+   "fim": 72.28,
+   "texto": "E com tanto tempo livre, talvez a gente valorizasse o que só gente faz: cuidar, criar e conversar."
+  },
+  {
+   "linha": 11,
+   "id": "real",
+   "personagem": "narrador",
+   "ini": 72.98,
+   "fim": 79.03,
+   "texto": "Por enquanto, a inteligência artificial muda tarefas. Ela não acaba com todos os empregos de uma vez."
+  },
+  {
+   "linha": 12,
+   "id": "davi_fim",
+   "personagem": "davi",
+   "ini": 79.53,
+   "fim": 83.41,
+   "texto": "Então dá tempo de aprender a usar a inteligência artificial a meu favor!",
+   "fonemas": [
+    [
+     "A",
+     79.59,
+     79.635
+    ],
+    [
+     "ŋ",
+     79.635,
+     79.703
+    ],
+    [
+     "t",
+     79.703,
+     79.749
+    ],
+    [
+     "ˈ",
+     79.749,
+     79.772
+    ],
+    [
+     "ɐ",
+     79.772,
+     79.794
+    ],
+    [
+     "̃",
+     79.794,
+     79.817
+    ],
+    [
+     "ʊ",
+     79.817,
+     79.84
+    ],
+    [
+     "̃",
+     79.84,
+     79.862
+    ],
+    [
+     " ",
+     79.862,
+     79.908
+    ],
+    [
+     "d",
+     79.908,
+     79.93
+    ],
+    [
+     "ˈ",
+     79.93,
+     79.976
+    ],
+    [
+     "a",
+     79.976,
+     80.021
+    ],
+    [
+     " ",
+     80.021,
+     80.067
+    ],
+    [
+     "t",
+     80.067,
+     80.112
+    ],
+    [
+     "ˈ",
+     80.112,
+     80.157
+    ],
+    [
+     "A",
+     80.157,
+     80.203
+    ],
+    [
+     "m",
+     80.203,
+     80.248
+    ],
+    [
+     "p",
+     80.248,
+     80.294
+    ],
+    [
+     "ʊ",
+     80.294,
+     80.316
+    ],
+    [
+     " ",
+     80.316,
+     80.339
+    ],
+    [
+     "ʤ",
+     80.339,
+     80.362
+    ],
+    [
+     "j",
+     80.362,
+     80.384
+    ],
+    [
+     " ",
+     80.384,
+     80.407
+    ],
+    [
+     "ˌ",
+     80.407,
+     80.43
+    ],
+    [
+     "a",
+     80.43,
+     80.475
+    ],
+    [
+     "p",
+     80.475,
+     80.521
+    ],
+    [
+     "r",
+     80.521,
+     80.566
+    ],
+    [
+     "A",
+     80.566,
+     80.634
+    ],
+    [
+     "ŋ",
+     80.634,
+     80.68
+    ],
+    [
+     "d",
+     80.68,
+     80.725
+    ],
+    [
+     "ˈ",
+     80.725,
+     80.793
+    ],
+    [
+     "e",
+     80.793,
+     80.838
+    ],
+    [
+     "ɾ",
+     80.838,
+     80.975
+    ],
+    [
+     " ",
+     80.975,
+     81.043
+    ],
+    [
+     "a",
+     81.043,
+     81.065
+    ],
+    [
+     " ",
+     81.065,
+     81.111
+    ],
+    [
+     "u",
+     81.111,
+     81.179
+    ],
+    [
+     "z",
+     81.179,
+     81.247
+    ],
+    [
+     "ˈ",
+     81.247,
+     81.315
+    ],
+    [
+     "a",
+     81.315,
+     81.361
+    ],
+    [
+     "ɾ",
+     81.361,
+     81.383
+    ],
+    [
+     " ",
+     81.383,
+     81.406
+    ],
+    [
+     "a",
+     81.406,
+     81.429
+    ],
+    [
+     " ",
+     81.429,
+     81.451
+    ],
+    [
+     "ˌ",
+     81.451,
+     81.474
+    ],
+    [
+     "i",
+     81.474,
+     81.497
+    ],
+    [
+     "ŋ",
+     81.497,
+     81.542
+    ],
+    [
+     "t",
+     81.542,
+     81.588
+    ],
+    [
+     "e",
+     81.588,
+     81.633
+    ],
+    [
+     "l",
+     81.633,
+     81.678
+    ],
+    [
+     "i",
+     81.678,
+     81.746
+    ],
+    [
+     "ʒ",
+     81.746,
+     81.792
+    ],
+    [
+     "ˈ",
+     81.792,
+     81.837
+    ],
+    [
+     "A",
+     81.837,
+     81.883
+    ],
+    [
+     "ŋ",
+     81.883,
+     81.928
+    ],
+    [
+     "s",
+     81.928,
+     81.973
+    ],
+    [
+     "j",
+     81.973,
+     81.996
+    ],
+    [
+     "æ",
+     81.996,
+     82.019
+    ],
+    [
+     " ",
+     82.019,
+     82.042
+    ],
+    [
+     "ˌ",
+     82.042,
+     82.064
+    ],
+    [
+     "a",
+     82.064,
+     82.087
+    ],
+    [
+     "ɾ",
+     82.087,
+     82.11
+    ],
+    [
+     "ə",
+     82.11,
+     82.155
+    ],
+    [
+     "ʧ",
+     82.155,
+     82.2
+    ],
+    [
+     "i",
+     82.2,
+     82.246
+    ],
+    [
+     "f",
+     82.246,
+     82.269
+    ],
+    [
+     "ˌ",
+     82.269,
+     82.291
+    ],
+    [
+     "i",
+     82.291,
+     82.359
+    ],
+    [
+     "s",
+     82.359,
+     82.427
+    ],
+    [
+     "i",
+     82.427,
+     82.473
+    ],
+    [
+     "ˈ",
+     82.473,
+     82.564
+    ],
+    [
+     "W",
+     82.564,
+     82.609
+    ],
+    [
+     " ",
+     82.609,
+     82.632
+    ],
+    [
+     "a",
+     82.632,
+     82.654
+    ],
+    [
+     " ",
+     82.654,
+     82.677
+    ],
+    [
+     "m",
+     82.677,
+     82.722
+    ],
+    [
+     "e",
+     82.722,
+     82.768
+    ],
+    [
+     "ʊ",
+     82.768,
+     82.813
+    ],
+    [
+     " ",
+     82.813,
+     82.859
+    ],
+    [
+     "f",
+     82.859,
+     82.927
+    ],
+    [
+     "a",
+     82.927,
+     82.995
+    ],
+    [
+     "v",
+     82.995,
+     83.04
+    ],
+    [
+     "ˈ",
+     83.04,
+     83.108
+    ],
+    [
+     "o",
+     83.108,
+     83.176
+    ],
+    [
+     "r",
+     83.176,
+     83.29
+    ],
+    [
+     "!",
+     83.29,
+     83.29
+    ]
+   ]
+  },
+  {
+   "linha": 13,
+   "id": "cta",
+   "personagem": "narrador",
+   "ini": 83.91,
+   "fim": 89.0,
+   "texto": "E você? Trocaria seu emprego por uma renda básica? Comenta: sim ou não."
+  }
+ ],
+ "palavras": [
+  {
+   "texto": "Sete",
+   "ini": 0.29,
+   "fim": 0.548,
+   "linha": 0
+  },
+  {
+   "texto": "da",
+   "ini": 0.584,
+   "fim": 0.676,
+   "linha": 0
+  },
+  {
+   "texto": "manhã.",
+   "ini": 0.713,
+   "fim": 1.21,
+   "linha": 0
+  },
+  {
+   "texto": "O",
+   "ini": 1.69,
+   "fim": 1.758,
+   "linha": 0
+  },
+  {
+   "texto": "celular",
+   "ini": 1.848,
+   "fim": 2.299,
+   "linha": 0
+  },
+  {
+   "texto": "do",
+   "ini": 2.344,
+   "fim": 2.434,
+   "linha": 0
+  },
+  {
+   "texto": "Davi",
+   "ini": 2.479,
+   "fim": 2.885,
+   "linha": 0
+  },
+  {
+   "texto": "não",
+   "ini": 2.975,
+   "fim": 3.111,
+   "linha": 0
+  },
+  {
+   "texto": "para",
+   "ini": 3.133,
+   "fim": 3.268,
+   "linha": 0
+  },
+  {
+   "texto": "de",
+   "ini": 3.314,
+   "fim": 3.381,
+   "linha": 0
+  },
+  {
+   "texto": "vibrar.",
+   "ini": 3.426,
+   "fim": 3.99,
+   "linha": 0
+  },
+  {
+   "texto": "Ele",
+   "ini": 4.72,
+   "fim": 4.898,
+   "linha": 1
+  },
+  {
+   "texto": "acorda,",
+   "ini": 4.924,
+   "fim": 5.484,
+   "linha": 1
+  },
+  {
+   "texto": "pega",
+   "ini": 5.611,
+   "fim": 5.942,
+   "linha": 1
+  },
+  {
+   "texto": "o",
+   "ini": 5.942,
+   "fim": 5.993,
+   "linha": 1
+  },
+  {
+   "texto": "aparelho",
+   "ini": 5.967,
+   "fim": 6.527,
+   "linha": 1
+  },
+  {
+   "texto": "e",
+   "ini": 6.578,
+   "fim": 6.629,
+   "linha": 1
+  },
+  {
+   "texto": "lê:",
+   "ini": 6.68,
+   "fim": 6.96,
+   "linha": 1
+  },
+  {
+   "texto": "a",
+   "ini": 7.34,
+   "fim": 7.385,
+   "linha": 1
+  },
+  {
+   "texto": "vaga",
+   "ini": 7.431,
+   "fim": 7.68,
+   "linha": 1
+  },
+  {
+   "texto": "dele",
+   "ini": 7.726,
+   "fim": 7.885,
+   "linha": 1
+  },
+  {
+   "texto": "agora",
+   "ini": 7.907,
+   "fim": 8.43,
+   "linha": 1
+  },
+  {
+   "texto": "é",
+   "ini": 8.498,
+   "fim": 8.543,
+   "linha": 1
+  },
+  {
+   "texto": "de",
+   "ini": 8.588,
+   "fim": 8.634,
+   "linha": 1
+  },
+  {
+   "texto": "uma",
+   "ini": 8.657,
+   "fim": 8.747,
+   "linha": 1
+  },
+  {
+   "texto": "inteligência",
+   "ini": 8.77,
+   "fim": 9.337,
+   "linha": 1
+  },
+  {
+   "texto": "artificial.",
+   "ini": 9.36,
+   "fim": 10.2,
+   "linha": 1
+  },
+  {
+   "texto": "Como",
+   "ini": 10.88,
+   "fim": 11.06,
+   "linha": 2
+  },
+  {
+   "texto": "assim?",
+   "ini": 11.105,
+   "fim": 11.51,
+   "linha": 2
+  },
+  {
+   "texto": "Trocado",
+   "ini": 11.81,
+   "fim": 12.283,
+   "linha": 2
+  },
+  {
+   "texto": "por",
+   "ini": 12.351,
+   "fim": 12.464,
+   "linha": 2
+  },
+  {
+   "texto": "um",
+   "ini": 12.486,
+   "fim": 12.554,
+   "linha": 2
+  },
+  {
+   "texto": "robô?",
+   "ini": 12.599,
+   "fim": 13.05,
+   "linha": 2
+  },
+  {
+   "texto": "E",
+   "ini": 13.78,
+   "fim": 13.819,
+   "linha": 3
+  },
+  {
+   "texto": "não",
+   "ini": 13.857,
+   "fim": 13.993,
+   "linha": 3
+  },
+  {
+   "texto": "foi",
+   "ini": 14.051,
+   "fim": 14.187,
+   "linha": 3
+  },
+  {
+   "texto": "só",
+   "ini": 14.245,
+   "fim": 14.381,
+   "linha": 3
+  },
+  {
+   "texto": "ele.",
+   "ini": 14.419,
+   "fim": 14.71,
+   "linha": 3
+  },
+  {
+   "texto": "Motorista,",
+   "ini": 15.05,
+   "fim": 15.848,
+   "linha": 3
+  },
+  {
+   "texto": "caixa,",
+   "ini": 15.944,
+   "fim": 16.55,
+   "linha": 3
+  },
+  {
+   "texto": "médico,",
+   "ini": 16.678,
+   "fim": 17.157,
+   "linha": 3
+  },
+  {
+   "texto": "programador.",
+   "ini": 17.252,
+   "fim": 18.21,
+   "linha": 3
+  },
+  {
+   "texto": "Todo",
+   "ini": 18.63,
+   "fim": 18.966,
+   "linha": 3
+  },
+  {
+   "texto": "mundo,",
+   "ini": 19.022,
+   "fim": 19.442,
+   "linha": 3
+  },
+  {
+   "texto": "no",
+   "ini": 19.498,
+   "fim": 19.582,
+   "linha": 3
+  },
+  {
+   "texto": "mesmo",
+   "ini": 19.638,
+   "fim": 19.974,
+   "linha": 3
+  },
+  {
+   "texto": "dia.",
+   "ini": 20.03,
+   "fim": 20.45,
+   "linha": 3
+  },
+  {
+   "texto": "Na",
+   "ini": 21.13,
+   "fim": 21.226,
+   "linha": 4
+  },
+  {
+   "texto": "vida",
+   "ini": 21.274,
+   "fim": 21.49,
+   "linha": 4
+  },
+  {
+   "texto": "real,",
+   "ini": 21.538,
+   "fim": 21.922,
+   "linha": 4
+  },
+  {
+   "texto": "o",
+   "ini": 22.018,
+   "fim": 22.066,
+   "linha": 4
+  },
+  {
+   "texto": "Fundo",
+   "ini": 22.163,
+   "fim": 22.379,
+   "linha": 4
+  },
+  {
+   "texto": "Monetário",
+   "ini": 22.427,
+   "fim": 22.883,
+   "linha": 4
+  },
+  {
+   "texto": "Internacional",
+   "ini": 22.907,
+   "fim": 23.675,
+   "linha": 4
+  },
+  {
+   "texto": "calcula",
+   "ini": 23.747,
+   "fim": 24.18,
+   "linha": 4
+  },
+  {
+   "texto": "que",
+   "ini": 24.228,
+   "fim": 24.276,
+   "linha": 4
+  },
+  {
+   "texto": "a",
+   "ini": 24.3,
+   "fim": 24.324,
+   "linha": 4
+  },
+  {
+   "texto": "inteligência",
+   "ini": 24.348,
+   "fim": 24.948,
+   "linha": 4
+  },
+  {
+   "texto": "artificial",
+   "ini": 24.972,
+   "fim": 25.86,
+   "linha": 4
+  },
+  {
+   "texto": "pode",
+   "ini": 25.957,
+   "fim": 26.125,
+   "linha": 4
+  },
+  {
+   "texto": "afetar",
+   "ini": 26.149,
+   "fim": 26.533,
+   "linha": 4
+  },
+  {
+   "texto": "uns",
+   "ini": 26.557,
+   "fim": 26.677,
+   "linha": 4
+  },
+  {
+   "texto": "quarenta",
+   "ini": 26.725,
+   "fim": 27.181,
+   "linha": 4
+  },
+  {
+   "texto": "por",
+   "ini": 27.229,
+   "fim": 27.373,
+   "linha": 4
+  },
+  {
+   "texto": "cento",
+   "ini": 27.445,
+   "fim": 27.709,
+   "linha": 4
+  },
+  {
+   "texto": "dos",
+   "ini": 27.733,
+   "fim": 27.829,
+   "linha": 4
+  },
+  {
+   "texto": "empregos",
+   "ini": 27.854,
+   "fim": 28.31,
+   "linha": 4
+  },
+  {
+   "texto": "do",
+   "ini": 28.334,
+   "fim": 28.382,
+   "linha": 4
+  },
+  {
+   "texto": "mundo.",
+   "ini": 28.43,
+   "fim": 28.79,
+   "linha": 4
+  },
+  {
+   "texto": "Mas",
+   "ini": 29.32,
+   "fim": 29.478,
+   "linha": 5
+  },
+  {
+   "texto": "imagina",
+   "ini": 29.501,
+   "fim": 30.044,
+   "linha": 5
+  },
+  {
+   "texto": "se",
+   "ini": 30.09,
+   "fim": 30.18,
+   "linha": 5
+  },
+  {
+   "texto": "fossem",
+   "ini": 30.271,
+   "fim": 30.633,
+   "linha": 5
+  },
+  {
+   "texto": "todos,",
+   "ini": 30.723,
+   "fim": 31.063,
+   "linha": 5
+  },
+  {
+   "texto": "de",
+   "ini": 31.108,
+   "fim": 31.154,
+   "linha": 5
+  },
+  {
+   "texto": "uma",
+   "ini": 31.176,
+   "fim": 31.312,
+   "linha": 5
+  },
+  {
+   "texto": "vez.",
+   "ini": 31.357,
+   "fim": 31.81,
+   "linha": 5
+  },
+  {
+   "texto": "A",
+   "ini": 32.31,
+   "fim": 32.35,
+   "linha": 5
+  },
+  {
+   "texto": "primeira",
+   "ini": 32.391,
+   "fim": 32.734,
+   "linha": 5
+  },
+  {
+   "texto": "coisa",
+   "ini": 32.795,
+   "fim": 33.139,
+   "linha": 5
+  },
+  {
+   "texto": "que",
+   "ini": 33.179,
+   "fim": 33.24,
+   "linha": 5
+  },
+  {
+   "texto": "o",
+   "ini": 33.26,
+   "fim": 33.28,
+   "linha": 5
+  },
+  {
+   "texto": "Davi",
+   "ini": 33.301,
+   "fim": 33.523,
+   "linha": 5
+  },
+  {
+   "texto": "pensa",
+   "ini": 33.584,
+   "fim": 34.008,
+   "linha": 5
+  },
+  {
+   "texto": "é:",
+   "ini": 34.089,
+   "fim": 34.19,
+   "linha": 5
+  },
+  {
+   "texto": "e",
+   "ini": 34.51,
+   "fim": 34.647,
+   "linha": 5
+  },
+  {
+   "texto": "o",
+   "ini": 34.647,
+   "fim": 34.682,
+   "linha": 5
+  },
+  {
+   "texto": "aluguel?",
+   "ini": 34.682,
+   "fim": 35.18,
+   "linha": 5
+  },
+  {
+   "texto": "A",
+   "ini": 36.21,
+   "fim": 36.262,
+   "linha": 6
+  },
+  {
+   "texto": "ideia",
+   "ini": 36.289,
+   "fim": 36.629,
+   "linha": 6
+  },
+  {
+   "texto": "mais",
+   "ini": 36.682,
+   "fim": 36.917,
+   "linha": 6
+  },
+  {
+   "texto": "discutida",
+   "ini": 36.97,
+   "fim": 37.73,
+   "linha": 6
+  },
+  {
+   "texto": "é",
+   "ini": 37.808,
+   "fim": 37.835,
+   "linha": 6
+  },
+  {
+   "texto": "uma",
+   "ini": 37.861,
+   "fim": 38.044,
+   "linha": 6
+  },
+  {
+   "texto": "renda",
+   "ini": 38.097,
+   "fim": 38.385,
+   "linha": 6
+  },
+  {
+   "texto": "básica:",
+   "ini": 38.437,
+   "fim": 39.04,
+   "linha": 6
+  },
+  {
+   "texto": "cobrar",
+   "ini": 39.32,
+   "fim": 39.589,
+   "linha": 6
+  },
+  {
+   "texto": "impostos",
+   "ini": 39.613,
+   "fim": 40.126,
+   "linha": 6
+  },
+  {
+   "texto": "de",
+   "ini": 40.175,
+   "fim": 40.224,
+   "linha": 6
+  },
+  {
+   "texto": "quem",
+   "ini": 40.273,
+   "fim": 40.444,
+   "linha": 6
+  },
+  {
+   "texto": "usa",
+   "ini": 40.493,
+   "fim": 40.688,
+   "linha": 6
+  },
+  {
+   "texto": "as",
+   "ini": 40.737,
+   "fim": 40.835,
+   "linha": 6
+  },
+  {
+   "texto": "máquinas",
+   "ini": 40.908,
+   "fim": 41.47,
+   "linha": 6
+  },
+  {
+   "texto": "e",
+   "ini": 41.519,
+   "fim": 41.543,
+   "linha": 6
+  },
+  {
+   "texto": "dividir",
+   "ini": 41.592,
+   "fim": 42.032,
+   "linha": 6
+  },
+  {
+   "texto": "com",
+   "ini": 42.081,
+   "fim": 42.227,
+   "linha": 6
+  },
+  {
+   "texto": "todo",
+   "ini": 42.276,
+   "fim": 42.52,
+   "linha": 6
+  },
+  {
+   "texto": "mundo.",
+   "ini": 42.569,
+   "fim": 42.96,
+   "linha": 6
+  },
+  {
+   "texto": "E",
+   "ini": 43.64,
+   "fim": 43.682,
+   "linha": 7
+  },
+  {
+   "texto": "quem",
+   "ini": 43.723,
+   "fim": 43.889,
+   "linha": 7
+  },
+  {
+   "texto": "ficaria",
+   "ini": 43.931,
+   "fim": 44.325,
+   "linha": 7
+  },
+  {
+   "texto": "rico?",
+   "ini": 44.367,
+   "fim": 44.72,
+   "linha": 7
+  },
+  {
+   "texto": "Quem",
+   "ini": 45.05,
+   "fim": 45.259,
+   "linha": 7
+  },
+  {
+   "texto": "é",
+   "ini": 45.319,
+   "fim": 45.378,
+   "linha": 7
+  },
+  {
+   "texto": "dono",
+   "ini": 45.438,
+   "fim": 45.677,
+   "linha": 7
+  },
+  {
+   "texto": "das",
+   "ini": 45.707,
+   "fim": 45.916,
+   "linha": 7
+  },
+  {
+   "texto": "máquinas,",
+   "ini": 45.975,
+   "fim": 46.692,
+   "linha": 7
+  },
+  {
+   "texto": "dos",
+   "ini": 46.751,
+   "fim": 46.901,
+   "linha": 7
+  },
+  {
+   "texto": "servidores,",
+   "ini": 46.96,
+   "fim": 47.617,
+   "linha": 7
+  },
+  {
+   "texto": "da",
+   "ini": 47.677,
+   "fim": 47.736,
+   "linha": 7
+  },
+  {
+   "texto": "energia",
+   "ini": 47.766,
+   "fim": 48.274,
+   "linha": 7
+  },
+  {
+   "texto": "e",
+   "ini": 48.304,
+   "fim": 48.333,
+   "linha": 7
+  },
+  {
+   "texto": "da",
+   "ini": 48.363,
+   "fim": 48.483,
+   "linha": 7
+  },
+  {
+   "texto": "terra.",
+   "ini": 48.542,
+   "fim": 49.02,
+   "linha": 7
+  },
+  {
+   "texto": "Já",
+   "ini": 49.7,
+   "fim": 49.852,
+   "linha": 8
+  },
+  {
+   "texto": "quem",
+   "ini": 49.903,
+   "fim": 50.055,
+   "linha": 8
+  },
+  {
+   "texto": "não",
+   "ini": 50.08,
+   "fim": 50.232,
+   "linha": 8
+  },
+  {
+   "texto": "tem",
+   "ini": 50.257,
+   "fim": 50.384,
+   "linha": 8
+  },
+  {
+   "texto": "nada",
+   "ini": 50.409,
+   "fim": 50.637,
+   "linha": 8
+  },
+  {
+   "texto": "disso",
+   "ini": 50.713,
+   "fim": 51.195,
+   "linha": 8
+  },
+  {
+   "texto": "dependeria",
+   "ini": 51.271,
+   "fim": 51.879,
+   "linha": 8
+  },
+  {
+   "texto": "totalmente",
+   "ini": 51.955,
+   "fim": 52.563,
+   "linha": 8
+  },
+  {
+   "texto": "dessa",
+   "ini": 52.614,
+   "fim": 52.867,
+   "linha": 8
+  },
+  {
+   "texto": "divisão.",
+   "ini": 52.918,
+   "fim": 53.45,
+   "linha": 8
+  },
+  {
+   "texto": "Se",
+   "ini": 53.76,
+   "fim": 53.847,
+   "linha": 8
+  },
+  {
+   "texto": "ela",
+   "ini": 53.876,
+   "fim": 54.079,
+   "linha": 8
+  },
+  {
+   "texto": "não",
+   "ini": 54.108,
+   "fim": 54.281,
+   "linha": 8
+  },
+  {
+   "texto": "acontecer,",
+   "ini": 54.31,
+   "fim": 55.18,
+   "linha": 8
+  },
+  {
+   "texto": "a",
+   "ini": 55.267,
+   "fim": 55.324,
+   "linha": 8
+  },
+  {
+   "texto": "desigualdade",
+   "ini": 55.382,
+   "fim": 56.107,
+   "linha": 8
+  },
+  {
+   "texto": "explode.",
+   "ini": 56.136,
+   "fim": 56.86,
+   "linha": 8
+  },
+  {
+   "texto": "Mas",
+   "ini": 57.64,
+   "fim": 57.823,
+   "linha": 9
+  },
+  {
+   "texto": "tem",
+   "ini": 57.86,
+   "fim": 57.988,
+   "linha": 9
+  },
+  {
+   "texto": "uma",
+   "ini": 58.006,
+   "fim": 58.134,
+   "linha": 9
+  },
+  {
+   "texto": "virada:",
+   "ini": 58.171,
+   "fim": 58.61,
+   "linha": 9
+  },
+  {
+   "texto": "com",
+   "ini": 58.9,
+   "fim": 59.028,
+   "linha": 9
+  },
+  {
+   "texto": "máquinas",
+   "ini": 59.08,
+   "fim": 59.491,
+   "linha": 9
+  },
+  {
+   "texto": "fazendo",
+   "ini": 59.543,
+   "fim": 59.928,
+   "linha": 9
+  },
+  {
+   "texto": "tudo,",
+   "ini": 60.031,
+   "fim": 60.493,
+   "linha": 9
+  },
+  {
+   "texto": "comida,",
+   "ini": 60.596,
+   "fim": 61.187,
+   "linha": 9
+  },
+  {
+   "texto": "transporte",
+   "ini": 61.29,
+   "fim": 61.933,
+   "linha": 9
+  },
+  {
+   "texto": "e",
+   "ini": 61.984,
+   "fim": 62.01,
+   "linha": 9
+  },
+  {
+   "texto": "remédios",
+   "ini": 62.061,
+   "fim": 62.601,
+   "linha": 9
+  },
+  {
+   "texto": "poderiam",
+   "ini": 62.652,
+   "fim": 63.064,
+   "linha": 9
+  },
+  {
+   "texto": "ficar",
+   "ini": 63.115,
+   "fim": 63.475,
+   "linha": 9
+  },
+  {
+   "texto": "muito",
+   "ini": 63.526,
+   "fim": 63.758,
+   "linha": 9
+  },
+  {
+   "texto": "mais",
+   "ini": 63.809,
+   "fim": 64.04,
+   "linha": 9
+  },
+  {
+   "texto": "baratos.",
+   "ini": 64.092,
+   "fim": 64.76,
+   "linha": 9
+  },
+  {
+   "texto": "E",
+   "ini": 65.39,
+   "fim": 65.438,
+   "linha": 10
+  },
+  {
+   "texto": "com",
+   "ini": 65.486,
+   "fim": 65.653,
+   "linha": 10
+  },
+  {
+   "texto": "tanto",
+   "ini": 65.701,
+   "fim": 65.94,
+   "linha": 10
+  },
+  {
+   "texto": "tempo",
+   "ini": 65.988,
+   "fim": 66.251,
+   "linha": 10
+  },
+  {
+   "texto": "livre,",
+   "ini": 66.299,
+   "fim": 66.801,
+   "linha": 10
+  },
+  {
+   "texto": "talvez",
+   "ini": 66.921,
+   "fim": 67.304,
+   "linha": 10
+  },
+  {
+   "texto": "a",
+   "ini": 67.351,
+   "fim": 67.399,
+   "linha": 10
+  },
+  {
+   "texto": "gente",
+   "ini": 67.447,
+   "fim": 67.71,
+   "linha": 10
+  },
+  {
+   "texto": "valorizasse",
+   "ini": 67.758,
+   "fim": 68.38,
+   "linha": 10
+  },
+  {
+   "texto": "o",
+   "ini": 68.404,
+   "fim": 68.428,
+   "linha": 10
+  },
+  {
+   "texto": "que",
+   "ini": 68.476,
+   "fim": 68.571,
+   "linha": 10
+  },
+  {
+   "texto": "só",
+   "ini": 68.619,
+   "fim": 68.763,
+   "linha": 10
+  },
+  {
+   "texto": "gente",
+   "ini": 68.811,
+   "fim": 69.098,
+   "linha": 10
+  },
+  {
+   "texto": "faz:",
+   "ini": 69.169,
+   "fim": 69.6,
+   "linha": 10
+  },
+  {
+   "texto": "cuidar,",
+   "ini": 69.92,
+   "fim": 70.542,
+   "linha": 10
+  },
+  {
+   "texto": "criar",
+   "ini": 70.636,
+   "fim": 71.071,
+   "linha": 10
+  },
+  {
+   "texto": "e",
+   "ini": 71.133,
+   "fim": 71.196,
+   "linha": 10
+  },
+  {
+   "texto": "conversar.",
+   "ini": 71.258,
+   "fim": 72.16,
+   "linha": 10
+  },
+  {
+   "texto": "Por",
+   "ini": 73.04,
+   "fim": 73.163,
+   "linha": 11
+  },
+  {
+   "texto": "enquanto,",
+   "ini": 73.187,
+   "fim": 73.727,
+   "linha": 11
+  },
+  {
+   "texto": "a",
+   "ini": 73.825,
+   "fim": 73.85,
+   "linha": 11
+  },
+  {
+   "texto": "inteligência",
+   "ini": 73.874,
+   "fim": 74.487,
+   "linha": 11
+  },
+  {
+   "texto": "artificial",
+   "ini": 74.512,
+   "fim": 75.174,
+   "linha": 11
+  },
+  {
+   "texto": "muda",
+   "ini": 75.223,
+   "fim": 75.444,
+   "linha": 11
+  },
+  {
+   "texto": "tarefas.",
+   "ini": 75.493,
+   "fim": 76.18,
+   "linha": 11
+  },
+  {
+   "texto": "Ela",
+   "ini": 76.45,
+   "fim": 76.611,
+   "linha": 11
+  },
+  {
+   "texto": "não",
+   "ini": 76.652,
+   "fim": 76.773,
+   "linha": 11
+  },
+  {
+   "texto": "acaba",
+   "ini": 76.793,
+   "fim": 77.196,
+   "linha": 11
+  },
+  {
+   "texto": "com",
+   "ini": 77.236,
+   "fim": 77.398,
+   "linha": 11
+  },
+  {
+   "texto": "todos",
+   "ini": 77.478,
+   "fim": 77.781,
+   "linha": 11
+  },
+  {
+   "texto": "os",
+   "ini": 77.821,
+   "fim": 77.882,
+   "linha": 11
+  },
+  {
+   "texto": "empregos",
+   "ini": 77.902,
+   "fim": 78.325,
+   "linha": 11
+  },
+  {
+   "texto": "de",
+   "ini": 78.345,
+   "fim": 78.386,
+   "linha": 11
+  },
+  {
+   "texto": "uma",
+   "ini": 78.406,
+   "fim": 78.527,
+   "linha": 11
+  },
+  {
+   "texto": "vez.",
+   "ini": 78.567,
+   "fim": 78.91,
+   "linha": 11
+  },
+  {
+   "texto": "Então",
+   "ini": 79.59,
+   "fim": 79.862,
+   "linha": 12
+  },
+  {
+   "texto": "dá",
+   "ini": 79.908,
+   "fim": 80.021,
+   "linha": 12
+  },
+  {
+   "texto": "tempo",
+   "ini": 80.067,
+   "fim": 80.316,
+   "linha": 12
+  },
+  {
+   "texto": "de",
+   "ini": 80.339,
+   "fim": 80.384,
+   "linha": 12
+  },
+  {
+   "texto": "aprender",
+   "ini": 80.407,
+   "fim": 80.975,
+   "linha": 12
+  },
+  {
+   "texto": "a",
+   "ini": 81.043,
+   "fim": 81.065,
+   "linha": 12
+  },
+  {
+   "texto": "usar",
+   "ini": 81.111,
+   "fim": 81.383,
+   "linha": 12
+  },
+  {
+   "texto": "a",
+   "ini": 81.406,
+   "fim": 81.429,
+   "linha": 12
+  },
+  {
+   "texto": "inteligência",
+   "ini": 81.451,
+   "fim": 82.019,
+   "linha": 12
+  },
+  {
+   "texto": "artificial",
+   "ini": 82.042,
+   "fim": 82.609,
+   "linha": 12
+  },
+  {
+   "texto": "a",
+   "ini": 82.632,
+   "fim": 82.654,
+   "linha": 12
+  },
+  {
+   "texto": "meu",
+   "ini": 82.677,
+   "fim": 82.813,
+   "linha": 12
+  },
+  {
+   "texto": "favor!",
+   "ini": 82.859,
+   "fim": 83.29,
+   "linha": 12
+  },
+  {
+   "texto": "E",
+   "ini": 83.97,
+   "fim": 84.011,
+   "linha": 13
+  },
+  {
+   "texto": "você?",
+   "ini": 84.052,
+   "fim": 84.48,
+   "linha": 13
+  },
+  {
+   "texto": "Trocaria",
+   "ini": 84.74,
+   "fim": 85.215,
+   "linha": 13
+  },
+  {
+   "texto": "seu",
+   "ini": 85.258,
+   "fim": 85.366,
+   "linha": 13
+  },
+  {
+   "texto": "emprego",
+   "ini": 85.388,
+   "fim": 85.819,
+   "linha": 13
+  },
+  {
+   "texto": "por",
+   "ini": 85.862,
+   "fim": 85.949,
+   "linha": 13
+  },
+  {
+   "texto": "uma",
+   "ini": 85.97,
+   "fim": 86.1,
+   "linha": 13
+  },
+  {
+   "texto": "renda",
+   "ini": 86.143,
+   "fim": 86.38,
+   "linha": 13
+  },
+  {
+   "texto": "básica?",
+   "ini": 86.424,
+   "fim": 86.92,
+   "linha": 13
+  },
+  {
+   "texto": "Comenta:",
+   "ini": 87.19,
+   "fim": 88.25,
+   "linha": 13
+  },
+  {
+   "texto": "sim",
+   "ini": 88.44,
+   "fim": 88.557,
+   "linha": 13
+  },
+  {
+   "texto": "ou",
+   "ini": 88.601,
+   "fim": 88.675,
+   "linha": 13
+  },
+  {
+   "texto": "não.",
+   "ini": 88.704,
+   "fim": 88.88,
+   "linha": 13
+  }
+ ],
+ "verificacao": [
+  {
+   "linha": 0,
+   "wer": 0.182,
+   "asr": "7 da manhã. O semular do David não para de vibrar.",
+   "ok": false
+  },
+  {
+   "linha": 1,
+   "wer": 0.0,
+   "asr": "Ele acorda, pega o aparelho e lê. A vaga dele agora é de uma inteligência artificial.",
+   "ok": true
+  },
+  {
+   "linha": 2,
+   "wer": 0.0,
+   "asr": "Como assim? Trocado por um robô?",
+   "ok": true
+  },
+  {
+   "linha": 3,
+   "wer": 0.071,
+   "asr": "E não for só ele. Motorista, caixa, médico, programador, todo mundo no mesmo dia.",
+   "ok": true
+  },
+  {
+   "linha": 4,
+   "wer": 0.0,
+   "asr": "Na vida real, o Fundo Monetário Internacional calcula que a inteligência artificial pode afetar uns 40% dos empregos do mundo.",
+   "ok": true
+  },
+  {
+   "linha": 5,
+   "wer": 0.0,
+   "asr": "Mas imagina se fossem todos de uma vez. A primeira coisa que o Davi pensa é \"e o aluguel?\"",
+   "ok": true
+  },
+  {
+   "linha": 6,
+   "wer": 0.05,
+   "asr": "A ideia mais discutida é uma renda básica, cobrar impostos de quem usa as máquinas e dividir com todo o mundo.",
+   "ok": true
+  },
+  {
+   "linha": 7,
+   "wer": 0.125,
+   "asr": "E quem ficaria rico? Tenha dono das máquinas, dos servidores, da energia e da terra.",
+   "ok": true
+  },
+  {
+   "linha": 8,
+   "wer": 0.0,
+   "asr": "Já quem não tem nada disso dependeria totalmente dessa divisão. Se ela não acontecer, a desigualdade explode.",
+   "ok": true
+  },
+  {
+   "linha": 9,
+   "wer": 0.0,
+   "asr": "Mas tem uma virada. Com máquinas fazendo tudo, comida, transporte e remédios poderiam ficar muito mais baratos.",
+   "ok": true
+  },
+  {
+   "linha": 10,
+   "wer": 0.056,
+   "asr": "E com tanto tempo livre, talvez a gente valorizasse o que só a gente faz, cuidar, criar e conversar.",
+   "ok": true
+  },
+  {
+   "linha": 11,
+   "wer": 0.0,
+   "asr": "Por enquanto, a inteligência artificial muda tarefas. Ela não acaba com todos os empregos de uma vez.",
+   "ok": true
+  },
+  {
+   "linha": 12,
+   "wer": 0.0,
+   "asr": "Então dá tempo de aprender a usar a inteligência artificial a meu favor.",
+   "ok": true
+  },
+  {
+   "linha": 13,
+   "wer": 0.0,
+   "asr": "E você, trocaria seu emprego por uma renda básica? Comenta \"sim\" ou \"não\".",
+   "ok": true
+  }
+ ],
+ "alinhamento": [
+  {
+   "linha": 0,
+   "id": "abertura",
+   "duracao": 3.86,
+   "alinhamento": "1 de 1 pausas casadas"
+  },
+  {
+   "linha": 1,
+   "id": "acorda",
+   "duracao": 5.66,
+   "alinhamento": "1 de 1 pausas casadas"
+  },
+  {
+   "linha": 2,
+   "id": "davi_demitido",
+   "duracao": 2.35,
+   "alinhamento": "1 pausas casadas"
+  },
+  {
+   "linha": 3,
+   "id": "todos",
+   "duracao": 6.85,
+   "alinhamento": "2 pausas casadas"
+  },
+  {
+   "linha": 4,
+   "id": "fmi",
+   "duracao": 7.84,
+   "alinhamento": "linear"
+  },
+  {
+   "linha": 5,
+   "id": "hipotese",
+   "duracao": 6.04,
+   "alinhamento": "2 pausas casadas"
+  },
+  {
+   "linha": 6,
+   "id": "renda",
+   "duracao": 6.93,
+   "alinhamento": "1 de 1 pausas casadas"
+  },
+  {
+   "linha": 7,
+   "id": "donos",
+   "duracao": 5.56,
+   "alinhamento": "1 pausas casadas"
+  },
+  {
+   "linha": 8,
+   "id": "nada",
+   "duracao": 7.34,
+   "alinhamento": "1 de 1 pausas casadas"
+  },
+  {
+   "linha": 9,
+   "id": "virada",
+   "duracao": 7.3,
+   "alinhamento": "1 de 1 pausas casadas"
+  },
+  {
+   "linha": 10,
+   "id": "tempo",
+   "duracao": 6.95,
+   "alinhamento": "1 de 1 pausas casadas"
+  },
+  {
+   "linha": 11,
+   "id": "real",
+   "duracao": 6.05,
+   "alinhamento": "1 pausas casadas"
+  },
+  {
+   "linha": 12,
+   "id": "davi_fim",
+   "duracao": 3.88,
+   "alinhamento": "linear"
+  },
+  {
+   "linha": 13,
+   "id": "cta",
+   "duracao": 5.09,
+   "alinhamento": "3 de 3 pausas casadas"
+  }
+ ]
+}
