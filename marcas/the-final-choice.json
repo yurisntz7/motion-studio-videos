@@ -35,9 +35,43 @@
   "playlists por temporada"
  ],
  "arte": {
-  "paleta": "(ChatGPT)",
+  "paleta": {
+   "fundo": "#17131C",
+   "vinho": "#913B51",
+   "luz": "#E8B880",
+   "texto": "#F4EFE9",
+   "frio": "#526579"
+  },
   "direcao_c81_ambiente_padrao": "interior",
-  "elenco": "(ChatGPT: 4–6 personagens)"
+  "elenco": [
+   {
+    "nome": "Ethan",
+    "papel": "protagonista, técnico"
+   },
+   {
+    "nome": "Maya",
+    "papel": "irmã, médica"
+   },
+   {
+    "nome": "Nora",
+    "papel": "amiga, jornalista"
+   },
+   {
+    "nome": "Victor",
+    "papel": "empresário"
+   },
+   {
+    "nome": "Leo",
+    "papel": "vizinho"
+   }
+  ],
+  "fontes": [
+   "DM Sans",
+   "Libre Baskerville"
+  ],
+  "legenda": "diálogo branco, nome opcional sem cobrir expressões",
+  "logo": "porta entreaberta com dois caminhos",
+  "direcao": "drama com close, silêncio e continuidade"
  },
  "voz": {
   "narrador": {

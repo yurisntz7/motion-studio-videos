@@ -35,9 +35,21 @@
   "sem logos reais desenhados como se fossem do vídeo; citar marcas como referência factual"
  ],
  "arte": {
-  "paleta": "(ChatGPT, item 4)",
-  "fontes": "(ChatGPT)",
-  "direcao_c81_ambiente_padrao": "interior"
+  "paleta": {
+   "fundo": "#111E24",
+   "verde": "#39C49A",
+   "ouro": "#E7B65B",
+   "texto": "#F5F2E9",
+   "alerta": "#E87A69"
+  },
+  "fontes": [
+   "Manrope",
+   "Source Sans 3"
+  ],
+  "direcao_c81_ambiente_padrao": "interior",
+  "legenda": "branca com números em verde, 2 linhas",
+  "logo": "duas camadas de moeda revelando um gráfico",
+  "direcao": "editorial, gráficos com unidade e fonte, sem ostentação"
  },
  "voz": {
   "narrador": {

@@ -1,0 +1,20 @@
+{
+  "id": "beyond-reality",
+  "arte": {
+    "paleta": {
+      "fundo": "#081321",
+      "azul": "#40C5E8",
+      "luz": "#F6B86A",
+      "texto": "#EAF2FF",
+      "sombra": "#283752"
+    },
+    "fontes": [
+      "Space Grotesk",
+      "Inter"
+    ],
+    "legenda": "branca com termos em ciano, caixa escura discreta",
+    "direcao_c81_ambiente_padrao": "multidao",
+    "logo": "anel orbital aberto com horizonte luminoso",
+    "direcao": "semirrealismo estilizado, escalas, diagramas e luz direcional, distinguir simulação de registro real"
+  }
+}

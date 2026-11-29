@@ -35,8 +35,21 @@
   "selo de conteúdo sintético quando realista"
  ],
  "arte": {
-  "paleta": "(ChatGPT)",
-  "direcao_c81_ambiente_padrao": "multidao"
+  "paleta": {
+   "fundo": "#081321",
+   "azul": "#40C5E8",
+   "luz": "#F6B86A",
+   "texto": "#EAF2FF",
+   "sombra": "#283752"
+  },
+  "direcao_c81_ambiente_padrao": "multidao",
+  "fontes": [
+   "Space Grotesk",
+   "Inter"
+  ],
+  "legenda": "branca com termos em ciano, caixa escura discreta",
+  "logo": "anel orbital aberto com horizonte luminoso",
+  "direcao": "semirrealismo estilizado, escalas, diagramas e luz direcional, distinguir simulação de registro real"
  },
  "voz": {
   "narrador": {

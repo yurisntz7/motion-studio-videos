@@ -1,0 +1,20 @@
+{
+  "id": "por-tras-do-dinheiro",
+  "arte": {
+    "paleta": {
+      "fundo": "#111E24",
+      "verde": "#39C49A",
+      "ouro": "#E7B65B",
+      "texto": "#F5F2E9",
+      "alerta": "#E87A69"
+    },
+    "fontes": [
+      "Manrope",
+      "Source Sans 3"
+    ],
+    "legenda": "branca com números em verde, 2 linhas",
+    "direcao_c81_ambiente_padrao": "interior",
+    "logo": "duas camadas de moeda revelando um gráfico",
+    "direcao": "editorial, gráficos com unidade e fonte, sem ostentação"
+  }
+}
