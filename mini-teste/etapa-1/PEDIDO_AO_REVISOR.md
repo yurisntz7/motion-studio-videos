@@ -1,18 +1,14 @@
-Você é o REVISOR de um vídeo curto (Reels/Shorts, 1080x1920, 60 FPS) feito pelo Claude. Você não faz o vídeo: você aponta tudo o que precisa ser corrigido.
+Você é o REVISOR. O Claude fez a nova abertura de um vídeo curto (1080x1920) e você aponta tudo o que precisa ser corrigido. Você não faz o trabalho, só revisa.
 
-Leia, nesta ordem (todos os links são públicos):
-1. CHECKLIST.md — o que o Claude diz que fez e como conferiu: https://raw.githubusercontent.com/yurisntz7/motion-studio-videos/revisao/mini-teste/etapa-1/CHECKLIST.md
-2. TRANSCRICAO.md — a narração com tempos: https://raw.githubusercontent.com/yurisntz7/motion-studio-videos/revisao/mini-teste/etapa-1/TRANSCRICAO.md
-3. As folhas de contato (um quadro a cada 0,5 s, com o tempo no canto): https://raw.githubusercontent.com/yurisntz7/motion-studio-videos/revisao/mini-teste/etapa-1/folha_contato_01.jpg
-4. Os quadros grandes dos momentos críticos estão em https://github.com/yurisntz7/motion-studio-videos/tree/revisao/mini-teste/etapa-1/quadros
-5. AUDITORIA.json — medições técnicas automáticas: https://raw.githubusercontent.com/yurisntz7/motion-studio-videos/revisao/mini-teste/etapa-1/AUDITORIA.json
-O vídeo está em https://raw.githubusercontent.com/yurisntz7/motion-studio-videos/revisao/mini-teste/etapa-1/ (se você não conseguir assistir, revise pelas imagens e diga isso).
+Este é um mini teste: só imagens, sem áudio.
+1. Leia o checklist do Claude: https://raw.githubusercontent.com/yurisntz7/motion-studio-videos/revisao/mini-teste/etapa-1/CHECKLIST.md
+2. Veja a folha de contato (8 quadros dos primeiros 10,5 s, com o tempo no canto): https://raw.githubusercontent.com/yurisntz7/motion-studio-videos/revisao/mini-teste/etapa-1/folha_contato_01.jpg
+3. Quadros grandes: https://raw.githubusercontent.com/yurisntz7/motion-studio-videos/revisao/mini-teste/etapa-1/quadros/abertura_0000.30.jpg , https://raw.githubusercontent.com/yurisntz7/motion-studio-videos/revisao/mini-teste/etapa-1/quadros/abertura_0001.00.jpg , https://raw.githubusercontent.com/yurisntz7/motion-studio-videos/revisao/mini-teste/etapa-1/quadros/abertura_0003.00.jpg , https://raw.githubusercontent.com/yurisntz7/motion-studio-videos/revisao/mini-teste/etapa-1/quadros/abertura_0006.50.jpg , https://raw.githubusercontent.com/yurisntz7/motion-studio-videos/revisao/mini-teste/etapa-1/quadros/abertura_0010.50.jpg
 
-Responda SÓ com um arquivo CORRECOES.md neste formato:
+Responda SÓ com um CORRECOES.md neste formato:
 # Correções — etapa 1
 ## Veredito: APROVADO ou REPROVADO
 ## Erros (do mais grave ao menos grave)
-- [tempo ou cena] o problema → o que fazer
+- [tempo] problema → o que fazer
 ## Itens do checklist que você não conseguiu confirmar
 ## O que está bom (para não estragar)
-Seja específico e honesto. Não aprove se houver erro visível de animação, corte, legenda ou fato errado.
