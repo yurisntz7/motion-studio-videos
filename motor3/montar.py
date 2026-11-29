@@ -4,7 +4,7 @@ uso: python motor3/montar.py episodios/h02-v3/h02v3.js saida/voz/tempos.json sai
 import argparse, json
 from pathlib import Path
 AQUI = Path(__file__).resolve().parent
-MODULOS = ['nucleo.js', 'camera.js', 'direcao.js', 'direcao_c81.js', 'formato.js', 'luz.js', 'perspectiva.js', 'personagens.js', 'acoes.js', 'cenarios.js', 'cenarios2.js', 'moveis_persp.js', 'moveis_persp_c72.js', 'cenas_persp.js', 'c11_espaco.js', 'c11_espaco_v2.js', 'c11_texturas.js', 'c11_ciencia.js', 'oceano.js', 'fisica.js', 'efeitos.js', 'legendas.js', 'linha_do_tempo.js']
+MODULOS = ['nucleo.js', 'camera.js', 'direcao.js', 'direcao_c81.js', 'formato.js', 'luz.js', 'perspectiva.js', 'personagens.js', 'acoes.js', 'cenarios.js', 'cenarios2.js', 'moveis_persp.js', 'moveis_persp_c72.js', 'cenas_persp.js', 'c11_espaco.js', 'c11_espaco_v2.js', 'c11_texturas.js', 'c11_ciencia.js', 'oceano.js', 'litoral_vida.js', 'fisica.js', 'efeitos.js', 'legendas.js', 'linha_do_tempo.js']
 def _texturas(pasta):
     """Texturas reais (C11.3): embute as imagens do manifesto.json como data URL (file:// não permite ler pixels de
     imagens externas) e registra no C113 antes do primeiro quadro; render.py/quadro.py esperam window.TEXTURAS_OK."""
