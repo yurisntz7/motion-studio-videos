@@ -2,7 +2,7 @@
 // Três cenas em coordenadas de MUNDO (dentro de camada()), para a direção C8.1 enquadrar nos dois formatos:
 //   cenaMares(T, o)        litoral em corte, com régua de maré; o.semLua 0→1 reduz a amplitude para ~1/3
 //   forcaMares(T, o)       barras das forças geradoras de maré (Lua 1,00 · Sol ~0,46; sem a Lua sobra ~1/3 da soma)
-//   cenaInclinacao(T, o)   Terra com eixo inclinado 23,4° e o Sol; o.semLua 0→1 faz o eixo "vagar" (ilustrativo)
+//   cenaInclinacao(T, o)   Terra com eixo inclinado 23,4° e o Sol; o.semLua 0→1 faz o eixo "vagar" (ilustrativo); o.texturaId opcional (mapa real)
 // Ciência (NOAA, "Tides and Water Levels — Variations"): a força geradora de maré do Sol é ~46% da da Lua.
 // "Um terço" = 0,46 / (1 + 0,46) ≈ 0,32 da força combinada nas sizígias. É aproximação das forças, não previsão de
 // altura de maré (que depende da costa). O texto na tela diz isso.
@@ -53,7 +53,7 @@ function cenaInclinacao(T, o = {}) {        // Terra no centro (0,0) do mundo, S
   camada(.6, () => { const sx = -900, g = X.createRadialGradient(sx, 0, 0, sx, 0, 260); g.addColorStop(0, '#fff3cf'); g.addColorStop(.3, CIEN.luz); g.addColorStop(1, 'rgba(246,184,106,0)'); X.fillStyle = g; X.beginPath(); X.arc(sx, 0, 260, 0, TAU); X.fill(); ci(sx, 0, 80, '#ffe7a8', 0) });
   camada(1, () => {
     X.save(); X.translate(0, 0); X.rotate(tilt);
-    const spr = C111.sprite({ type: 'earth', seed: 37, time: T, resolution: Math.round(cl(2 * R * Math.pow(CAM.z, 1), 160, 900)), light: [-1, Math.sin(tilt) * .3, .25], rotationSpeed: .02 });
+    const spr = C111.sprite({ type: 'earth', seed: 37, time: T, ...(o.texturaId ? { texturaId: o.texturaId } : {}), resolution: Math.round(cl(2 * R * Math.pow(CAM.z, 1), 160, 900)), light: [-1, Math.sin(tilt) * .3, .25], rotationSpeed: .02 });
     X.drawImage(spr, -R, -R, 2 * R, 2 * R);
     X.setLineDash([14, 10]); line(0, -R * 1.55, 0, R * 1.55, 5, CIEN.azul); X.setLineDash([]);
     poly([[0, -R * 1.62], [-14, -R * 1.5], [14, -R * 1.5]], CIEN.azul, 0);
@@ -61,6 +61,7 @@ function cenaInclinacao(T, o = {}) {        // Terra no centro (0,0) do mundo, S
     X.setLineDash([6, 10]); line(0, -R * 1.55, 0, R * 1.55, 2, 'rgba(234,242,255,.35)'); X.setLineDash([]);       // vertical de referência
     X.beginPath(); X.arc(0, 0, R * 1.25, -PI / 2, -PI / 2 + tilt, tilt < 0); X.strokeStyle = CIEN.luz; X.lineWidth = 4; X.stroke();
     txt((tilt * 180 / PI).toFixed(1) + '°', Math.sin(tilt / 2) * R * 1.45, -Math.cos(tilt / 2) * R * 1.45 - 10, 44, CIEN.luz, { font: 'Inter,sans-serif', weight: '800' });
-    txt(k > .3 ? 'Without the Moon, the tilt could slowly vary over millions of years — not overnight (illustrative)' : 'Earth’s tilt: 23.4° — the reason we have seasons', 0, R * 1.95, 30, CIEN.texto, { font: 'Inter,sans-serif', weight: '600' });
+    { const ls = k > .3 ? ['Without the Moon, the tilt could slowly vary', 'over millions of years — not overnight (illustrative)'] : ['Earth’s tilt: 23.4°', 'the reason we have seasons'];   // 2 linhas: cabe no vertical
+      ls.forEach((l, i) => txt(l, 0, R * 1.85 + i * 40, 30, CIEN.texto, { font: 'Inter,sans-serif', weight: '600' })) }
   });
 }

@@ -1,0 +1,72 @@
+{
+ "episodio": "en01-earth-without-a-moon",
+ "marca": "beyond-reality",
+ "idioma": "en",
+ "voz": "am_michael",
+ "personagem_narrador": "narrador",
+ "revisao": "ChatGPT, 29/11 (texto revisado, usado sem alterações)",
+ "linhas": [
+  {
+   "id": "abre",
+   "texto": "Imagine looking up tonight and discovering that the Moon has vanished.",
+   "emocao": "suspense",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "oceano",
+   "texto": "One of the biggest changes would happen right here on Earth: in our oceans.",
+   "pausa_depois": 0.4
+  },
+  {
+   "id": "forca",
+   "texto": "The Moon is the main driver of Earth's tides. The Sun generates less than half as much tidal force."
+  },
+  {
+   "id": "terco",
+   "texto": "Without the Moon, only about a third of their combined tidal force at alignment would remain."
+  },
+  {
+   "id": "costa",
+   "texto": "Weaker tides could reshape coastal habitats and disrupt the creatures that depend on them.",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "noite",
+   "texto": "Then, darkness falls.",
+   "emocao": "suspense",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "escuro",
+   "texto": "Without moonlight, even clear nights in remote places would become dramatically darker. Cities, however, would still glow.",
+   "emocao": "calmo",
+   "pausa_depois": 0.45
+  },
+  {
+   "id": "corais",
+   "texto": "Many corals use lunar cycles to synchronize reproduction. Losing that signal could disrupt their spawning.",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "eixo",
+   "texto": "Over millions of years, Earth's axial tilt could become less stable, potentially changing the pattern of our seasons.",
+   "pausa_depois": 0.4
+  },
+  {
+   "id": "debate",
+   "texto": "Scientists still debate how dramatic those changes might be.",
+   "pausa_depois": 0.45
+  },
+  {
+   "id": "fecha",
+   "texto": "The Moon is more than a light in the sky. It helps shape the world we live in.",
+   "emocao": "calmo",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "cta",
+   "texto": "Would you want to live on an Earth without the Moon?",
+   "emocao": "curioso"
+  }
+ ]
+}
