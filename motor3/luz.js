@@ -34,7 +34,7 @@ function posProcessar(T) {
   if (POS.tinta) { const [r, g, b, a] = POS.tinta; X.globalCompositeOperation = 'soft-light'; X.fillStyle = `rgba(${r},${g},${b},${a * 4})`; X.fillRect(0, 0, W, H); X.globalCompositeOperation = 'source-over' }
   if (POS.raios) { const [x, y, a, cor] = POS.raios; X.globalCompositeOperation = 'screen'; const g = X.createRadialGradient(x, y, 20, x, y, H * .9); g.addColorStop(0, rgba(cor || '#fff1c8', a)); g.addColorStop(.35, rgba(cor || '#fff1c8', a * .25)); g.addColorStop(1, rgba(cor || '#fff1c8', 0)); X.fillStyle = g; X.fillRect(0, 0, W, H); X.globalCompositeOperation = 'source-over' }
   if (POS.bloom > 0) { // brilho difuso: reduz, desfoca, soma
-    const b = _bl.getContext('2d'); b.setTransform(1, 0, 0, 1, 0, 0); b.filter = 'blur(3px) brightness(1.1)'; b.drawImage(CV, 0, 0, W / 8, H / 8); b.filter = 'none';
+    const b = _bl.getContext('2d'); b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, _bl.width, _bl.height); b.filter = 'blur(3px) brightness(1.1)'; b.drawImage(CV, 0, 0, W / 8, H / 8); b.filter = 'none';
     X.globalCompositeOperation = 'screen'; X.globalAlpha = POS.bloom; X.imageSmoothingQuality = 'high'; X.drawImage(_bl, 0, 0, W, H); X.globalAlpha = 1; X.globalCompositeOperation = 'source-over';
   }
   if (POS.aberr > 0) { const o = POS.aberr; const t = _tmp.getContext('2d'); t.setTransform(1, 0, 0, 1, 0, 0); t.clearRect(0, 0, W, H); t.drawImage(CV, 0, 0); X.globalCompositeOperation = 'screen'; X.globalAlpha = .35; X.drawImage(_tmp, o, 0); X.drawImage(_tmp, -o, 0); X.globalAlpha = 1; X.globalCompositeOperation = 'source-over' }
