@@ -13,7 +13,7 @@ function renderAt(T) { X = G0; X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '
     if (cel) { p.maosMundo = [[104, -232], p.maosMundo ? p.maosMundo[1] : null] }
     if (nome.startsWith('colocando')) chinelosChao(150, 0, DAVI_CASA.sapato);
     pessoa({ ...DAVI_CASA, calcado: t < 3.8 ? 'descalco' : 'chinelo' }, { x: 0, y: 0, s: 1, yaw: t < 2.9 ? .85 : .5, dir: 1, t, ...p, ex: cel ? EXP.surpresa : (EXP[p.ex] || EXP.neutro), piscar: p.piscar || 0,
-      cotovelo: cel ? [[-.2, 1], null] : undefined, formaMaos: cel ? ['celular', 'aberta'] : p.formaMaos, item: [cel ? () => celularNaMao(-1.1) : null, null], olhar: cel ? [.35, .6] : [0, 0] });
+      cotovelo: cel ? [[-.2, 1], null] : undefined, formaMaos: cel ? ['celular', 'aberta'] : p.formaMaos, item: [cel ? () => celularNaMao(-1.1, true, DAVI_CASA.pele) : null, null], olhar: cel ? [.35, .6] : [0, 0] });
     if (t < 2.9) { travesseiroFrente(0, 0, 1); cobertor(0, 0, 1, {}) }
     X.restore(); txt(nome, cx + 260, cy + 240, 24, '#3a2f4a', { font: 'Inter,sans-serif', weight: '800' }) });
 }
