@@ -1,0 +1,88 @@
+{
+ "episodio": "h04-ia-empregos",
+ "personagem_narrador": "narrador",
+ "linhas": [
+  {
+   "id": "abertura",
+   "texto": "Sete da manhã. O celular do Davi não para de vibrar.",
+   "emocao": "suspense",
+   "pausa_depois": 0.3
+  },
+  {
+   "id": "acorda",
+   "texto": "Ele acorda, pega o aparelho e lê: a vaga dele agora é de uma inteligência artificial.",
+   "emocao": "grave"
+  },
+  {
+   "id": "davi_demitido",
+   "texto": "Como assim? Trocado por um robô?",
+   "emocao": "surpresa",
+   "personagem": "davi",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "todos",
+   "texto": "E não foi só ele. Motorista, caixa, médico, programador. Todo mundo, no mesmo dia.",
+   "emocao": "tensao",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "fmi",
+   "texto": "Na vida real, o Fundo Monetário Internacional calcula que a inteligência artificial pode afetar uns quarenta por cento dos empregos do mundo.",
+   "emocao": "neutro"
+  },
+  {
+   "id": "hipotese",
+   "texto": "Mas imagina se fossem todos, de uma vez. A primeira coisa que o Davi pensa é: e o aluguel?",
+   "emocao": "suspense",
+   "pausa_depois": 0.6
+  },
+  {
+   "id": "renda",
+   "texto": "A ideia mais discutida é uma renda básica: cobrar impostos de quem usa as máquinas e dividir com todo mundo.",
+   "emocao": "neutro",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "donos",
+   "texto": "E quem ficaria rico? Quem é dono das máquinas, dos servidores, da energia e da terra.",
+   "emocao": "tensao",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "nada",
+   "texto": "Já quem não tem nada disso dependeria totalmente dessa divisão. Se ela não acontecer, a desigualdade explode.",
+   "emocao": "tensao",
+   "pausa_depois": 0.6
+  },
+  {
+   "id": "virada",
+   "texto": "Mas tem uma virada: com máquinas fazendo tudo, comida, transporte e remédios poderiam ficar muito mais baratos.",
+   "emocao": "alivio"
+  },
+  {
+   "id": "tempo",
+   "texto": "E com tanto tempo livre, talvez a gente valorizasse o que só gente faz: cuidar, criar e conversar.",
+   "emocao": "calmo",
+   "pausa_depois": 0.6
+  },
+  {
+   "id": "real",
+   "texto": "Por enquanto, a inteligência artificial muda tarefas. Ela não acaba com todos os empregos de uma vez.",
+   "emocao": "calmo",
+   "pausa_depois": 0.4
+  },
+  {
+   "id": "davi_fim",
+   "texto": "Então dá tempo de aprender a usar a inteligência artificial a meu favor!",
+   "emocao": "empolgado",
+   "personagem": "davi",
+   "pausa_depois": 0.5
+  },
+  {
+   "id": "cta",
+   "texto": "E você? Trocaria seu emprego por uma renda básica? Comenta: sim ou não.",
+   "emocao": "empolgado"
+  }
+ ]
+}
