@@ -1,0 +1,27 @@
+{
+ "gerado_em": "2026-11-29T09:41:43.445308Z",
+ "arquivos": {
+  "terra_bmng_jan_4096.jpg": {
+   "id": "terra_bmng_jan",
+   "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x5400x2700.jpg",
+   "pagina": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+   "credito": "NASA Earth Observatory — Blue Marble: Next Generation",
+   "licenca": "NASA Images and Media Usage Guidelines: geralmente sem copyright nos EUA; creditar a NASA; sem sugerir endosso; sem logos da NASA",
+   "dimensoes_original": "5400x2700",
+   "sha256_original": "99f5faad74efe985fbf1714c8be7296ca9999759a1215b65f99b7f1df278dde5",
+   "sha256": "9d7cac72b9946ccc692e2386a96e46fc8e559853baca65830d99b88f57366a7c",
+   "bytes": 1217933
+  },
+  "lua_cgimoonkit_2048.jpg": {
+   "id": "lua_cgimoonkit_2k",
+   "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_2k.jpg",
+   "pagina": "https://svs.gsfc.nasa.gov/4720/",
+   "credito": "NASA's Scientific Visualization Studio — CGI Moon Kit (dados LRO/LROC)",
+   "licenca": "NASA Images and Media Usage Guidelines: geralmente sem copyright nos EUA; creditar a NASA; sem sugerir endosso; sem logos da NASA",
+   "dimensoes_original": "2048x1024",
+   "sha256_original": "f7130a1822681fa7512d7dcfd40db8c10b9ba4f06777910348698260ed7a2170",
+   "sha256": "f7130a1822681fa7512d7dcfd40db8c10b9ba4f06777910348698260ed7a2170",
+   "bytes": 457942
+  }
+ }
+}
