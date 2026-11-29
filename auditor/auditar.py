@@ -95,12 +95,12 @@ def t_audio(mp4):
             item('variação de loudness (LRA)', lra <= 12, f'{lra} LU', '≤ 12 LU', grave=False)]
 
 
-def t_narracao(mp4, tempos, modelos):
+def t_narracao(mp4, tempos, modelos, idioma='pt'):
     from narracao.avaliar.asr_whisper import Whisper, carregar_audio, wer
     w = Whisper(Path(modelos) / 'sherpa-onnx-whisper-small', filtros_npz=Path(modelos) / 'mel_filters.npz')
     au = carregar_audio(str(mp4)); res = []
     for l in tempos['linhas']:
-        a = au[max(0, int((l['ini'] - .1) * 16000)):int((l['fim'] + .15) * 16000)]; h = w.transcrever(a)
+        a = au[max(0, int((l['ini'] - .1) * 16000)):int((l['fim'] + .15) * 16000)]; h = w.transcrever(a, idioma=idioma)
         res.append({'linha': l['id'], 'wer': round(wer(l['texto'], h), 3), 'asr': h})
     ruins = [r for r in res if r['wer'] > .15]; media = float(np.mean([r['wer'] for r in res]))
     return [item('pronúncia/inteligibilidade no vídeo final (Whisper)', not ruins, {'wer_medio': round(media, 4), 'linhas_acima_15pct': ruins}, 'nenhuma linha > 15% (mede clareza, não emoção)')], res
@@ -193,7 +193,7 @@ ARTISTICO = ['Identidade visual (meta 9)', 'Personagens: anatomia, expressões, 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('mp4'); ap.add_argument('html'); ap.add_argument('tempos'); ap.add_argument('eventos')
-    ap.add_argument('--saida', required=True); ap.add_argument('--modelos', default=str(RAIZ / 'narracao' / 'modelos'))
+    ap.add_argument('--saida', required=True); ap.add_argument('--idioma', default='pt'); ap.add_argument('--modelos', default=str(RAIZ / 'narracao' / 'modelos'))
     a = ap.parse_args(); out = Path(a.saida); out.mkdir(parents=True, exist_ok=True)
     tempos = json.loads(Path(a.tempos).read_text()); ev = json.loads(Path(a.eventos).read_text())
     rel = {'video': str(a.mp4), 'tecnico': [], 'artistico_humano': [{'item': x, 'nota': None, 'aprovado': None} for x in ARTISTICO]}
@@ -202,7 +202,7 @@ def main():
     r, e = t_movimento(a.mp4, ev['pausas'], ev['planos'], dur); rel['tecnico'] += r; np.save(out / 'energia.npy', e)
     rel['tecnico'] += t_preto(a.mp4, dur)
     rel['tecnico'] += t_audio(a.mp4)
-    r, rel['narracao_por_linha'] = t_narracao(a.mp4, tempos, a.modelos); rel['tecnico'] += r
+    r, rel['narracao_por_linha'] = t_narracao(a.mp4, tempos, a.modelos, a.idioma); rel['tecnico'] += r
     rel['tecnico'] += t_legendas(a.html, tempos)
     rel['tecnico'] += t_fisica_corporal(a.html, dur, ev['planos'])
     bloq = [t for t in rel['tecnico'] if not t['ok'] and t['bloqueia']]

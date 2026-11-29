@@ -25,7 +25,8 @@ def montar(ep_js, tempos_json, saida, cauda=1.2, formato='1080x1920', texturas=N
             '<style>html,body{margin:0;background:#000}canvas{display:block;height:100vh;margin:auto}</style></head><body>'
             f'<canvas id="c" width="{fw}" height="{fh}"></canvas>'
             f'<script>const TEMPOS={json.dumps(t, ensure_ascii=False)};window.FORMATO={{w:{fw},h:{fh}}};</script>' + tex_pre +
-            f'<script>{js}\n{Path(ep_js).read_text()}\nrenderAt(0);</script>' + tex_pos + '</body></html>')
+            f'<script>{js}\n{Path(ep_js).read_text()}\n' + ('' if texturas else 'renderAt(0);') + '</script>'   # com texturas, o 1º quadro espera o C113 (sem aquecimento)
+             + tex_pos + '</body></html>')
     Path(saida).write_text(html); return t['duracao']
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('ep'); a.add_argument('tempos'); a.add_argument('saida'); a.add_argument('--cauda', type=float, default=1.2); a.add_argument('--formato', default='1080x1920'); a.add_argument('--texturas', default=None)
